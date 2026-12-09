@@ -167,7 +167,7 @@
   .mark { width: 30px; height: 30px; display: block; flex: none; }
   .wordmark { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
   .menu-btn {
-    width: 32px; height: 28px;
+    width: 44px; height: 44px;
     display: grid; place-items: center;
     border: 0; background: transparent; border-radius: 4px; cursor: pointer;
     color: var(--ink);
@@ -221,7 +221,7 @@
     transform: translate(-50%, -50%) rotateX(52deg) rotateZ(45deg);
     transform-style: preserve-3d;
   }
-  .grid {
+  .plane .grid {
     display: grid;
     grid-template-columns: repeat(14, var(--cell));
     grid-auto-rows: var(--cell);
@@ -310,7 +310,7 @@
     width: min(526px, calc(100% - 44px));
     padding: 42px 20px 24px;
     border-radius: var(--r-sm);
-    background: rgba(236, 239, 234, .55);
+    background: rgba(246, 247, 244, .92);
     -webkit-backdrop-filter: blur(16px) saturate(1.05);
     backdrop-filter: blur(16px) saturate(1.05);
     box-shadow:
@@ -326,7 +326,7 @@
     letter-spacing: -0.022em;
     color: var(--ink-display);
   }
-  .hero-panel h1 .soft { color: var(--ink-3); white-space: nowrap; }
+  .hero-panel h1 .soft { color: var(--spruce-700); }
   .hero-panel .w { display: inline-block; }
   .hero-panel p {
     margin: 14px 0 0;
@@ -339,7 +339,8 @@
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    margin: 36px 0 0 18px;
+    margin: 22px 0 0;
+    min-height: 44px;
     padding: 4px 12px 4px 4px;
     background: var(--paper);
     border-radius: 4px;
@@ -470,42 +471,6 @@
     transition: transform .9s var(--ease) var(--d), opacity .4s ease-out var(--d);
   }
 
-  /* ---------------- INTRO ---------------- */
-  .loader {
-    position: fixed; inset: 0; z-index: 50;
-    display: grid; place-items: center;
-    background-color: var(--stone);
-    pointer-events: none;
-    animation: loaderBg .2s 1s linear forwards;
-  }
-  .loader b { display: grid; animation: shrink .5s .9s linear forwards; }
-  .loader i {
-    position: relative;
-    width: 72px; height: 72px;
-    border-radius: 16px;
-    background: linear-gradient(135deg, #f0b46e, #2a8a79, #0b3b36, #ec8a72, #f0b46e) 0 0 / 300% 300%;
-    animation: flow 3s linear infinite alternate, breathe .5s ease-in-out infinite alternate;
-  }
-  .loader i::after {
-    content: "";
-    position: absolute; inset: 23%;
-    border-radius: 50%;
-    border: 5px solid #f4f2ec;
-    background: radial-gradient(circle, #f4f2ec 0 24%, transparent 27%);
-  }
-  @keyframes flow { to { background-position: 100% 100%; } }
-  @keyframes breathe { from { transform: scale(.96) rotate(-3deg); } to { transform: scale(1.04) rotate(3deg); } }
-  @keyframes shrink { to { transform: scale(0); } }
-  @keyframes loaderBg { to { background-color: transparent; } }
-  @keyframes fadeIn { from { opacity: 0; } }
-  @keyframes tilt { from { transform: translate(-50%, -50%) scale(1.15) rotateX(0deg) rotateZ(45deg); } }
-  @keyframes cardIn { from { transform: scale(0); } }
-  .intro .surface { animation: fadeIn .2s 1s both; }
-  .intro .plane { animation: tilt .6s 1.05s var(--reveal) both; }
-  .intro .brand-card { transform-origin: 0 0; animation: cardIn .18s 1.55s var(--reveal) both; }
-  .intro .top-nav { animation: fadeIn .1s 1.9s both; }
-  .intro .hero-panel:not(.in) { visibility: hidden; }
-
   /* ---------------- STEPS ---------------- */
   .steps {
     background: var(--sage-50);
@@ -603,33 +568,17 @@
   .mobile-menu {
     position: fixed;
     inset: 0 0 0 auto;
-    width: min(320px, 85vw);
+    margin: 0 0 0 auto;
+    border: 0;
+    padding: 20px;
+    width: min(340px, 90vw);
+    height: 100%;
+    max-height: 100%;
     background: var(--paper);
-    box-shadow: -24px 0 48px -24px rgba(20, 30, 26, .35);
-    transform: translateX(100%);
-    transition: transform .4s var(--ease), opacity .4s var(--ease);
-    opacity: 0;
-    z-index: 100;
-    pointer-events: none;
-    display: flex;
-    flex-direction: column;
+    color: var(--ink);
   }
-  .mobile-menu.open {
-    transform: translateX(0);
-    opacity: 1;
-    pointer-events: auto;
-  }
-  .mobile-menu::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    background: rgba(20, 30, 26, .45);
-    opacity: 0;
-    transition: opacity .3s var(--ease);
-    pointer-events: none;
-    z-index: -1;
-  }
-  .mobile-menu.open::before { opacity: 1; pointer-events: auto; }
+  .mobile-menu::backdrop { background: rgba(4, 25, 26, .55); }
+  .menu-close { display: block; margin-left: auto; padding: 12px 16px; border: 0; border-radius: var(--r-sm); background: var(--sage-50); color: var(--ink); cursor: pointer; }
   .mobile-nav { display: flex; flex-direction: column; padding: 24px 20px 32px; gap: 8px; }
   .mobile-nav a {
     display: block;
@@ -650,7 +599,7 @@
     font-weight: 600;
   }
   .mobile-cta:hover { background: var(--verdigris) !important; color: #fff !important; }
-  @media (min-width: 721px) { .mobile-menu { display: none !important; } }
+  @media (min-width: 721px) { .menu-btn { display: none; } }
 
   @media (max-width: 860px) {
     .step-grid { grid-template-columns: 1fr; }
@@ -934,7 +883,7 @@
   }
   #portfolio .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 24px;
     margin-top: 56px;
   }
@@ -1434,7 +1383,8 @@
     color: #c0392b;
     display: none;
   }
-  #contact field:invalid:not(:placeholder-shown) + .error-msg { display: block; }
+  #contact [aria-invalid="true"] + .error-msg { display: block; }
+  #contact [aria-invalid="true"] { border-color: #a63222; }
   #contact .submit-row {
     display: flex;
     gap: 12px;
@@ -1455,23 +1405,6 @@
   }
   #contact .btn-submit:hover { opacity: .92; transform: translateY(-2px); }
   #contact .btn-submit:active { transform: translateY(0) scale(.97); }
-  #contact .btn-whatsapp {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    padding: 14px 20px;
-    border-radius: var(--r-sm);
-    background: #25D366;
-    color: #fff;
-    font-size: 15px;
-    font-weight: 500;
-    text-decoration: none;
-    transition: transform .45s var(--ease), opacity .45s var(--ease);
-  }
-  #contact .btn-whatsapp:hover { opacity: .9; }
-  #contact .btn-whatsapp:active { transform: translateY(0) scale(.97); }
-  #contact .btn-whatsapp svg { width: 20px; height: 20px; }
   #contact .success-msg {
     display: none;
     padding: 20px;
@@ -1495,6 +1428,15 @@
     #contact .form-card { padding: 24px 20px; }
   }
 
+  #enquiry-form { scroll-margin-top: 24px; }
+  #portfolio .project-note { grid-column: 1 / -1; }
+  #portfolio .project-note .card-tags { margin-bottom: 0; }
+  #contact .contact-email { display: inline-block; padding: 12px 0; color: var(--spruce-700); text-decoration: underline; text-underline-offset: 4px; }
+  #form-error { color: #862b20; line-height: 1.5; }
+  @media (max-width: 720px) {
+    #portfolio .grid { grid-template-columns: minmax(0, 1fr); }
+    #portfolio, #templates, #contact, #faq { padding: 64px 20px; }
+  }
 </style>
 </head>
 <body>
@@ -1520,26 +1462,29 @@
           <div class="brand-card">
             <svg class="mark" aria-hidden="true"><use href="#logo"></use></svg>
             <a class="wordmark" href=".">Vertex Studio</a>
-            <button class="menu-btn" type="button" aria-label="Open menu"><span></span></button>
+            <button class="menu-btn" type="button" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false"><span></span></button>
           </div>
           <nav class="top-nav" aria-label="Primary">
             <a href="#about">About</a>
             <a href="#up-plans">Packages</a>
             <a href="#ecommerce-plans">E-Commerce</a>
             <a href="#portfolio">Portfolio</a>
+            <a href="#templates">Templates</a>
             <a href="#contact">Contact</a>
           </nav>
         </div>
         <!-- Mobile Menu Panel -->
-        <div class="mobile-menu" id="mobile-menu" role="dialog" aria-label="Navigation menu" aria-hidden="true">
+        <dialog class="mobile-menu" id="mobile-menu" aria-label="Navigation menu">
+          <button class="menu-close" type="button">Close menu</button>
           <nav class="mobile-nav" aria-label="Primary mobile">
             <a href="#about">About & Process</a>
             <a href="#up-plans">Website Packages</a>
             <a href="#ecommerce-plans">E-Commerce</a>
             <a href="#portfolio">Portfolio</a>
+            <a href="#templates">Templates</a>
             <a href="#contact">Contact</a>
           </nav>
-        </div>
+        </dialog>
       </header>
 
       <section class="hero" aria-labelledby="hero-h">
@@ -1566,8 +1511,8 @@
 
         <div class="hero-panel">
           <h1 id="hero-h"><span class="w" style="--i:0">From</span> <span class="w" style="--i:1">Vision</span> <span class="w" style="--i:2">to</span> <span class="soft"><span class="w" style="--i:3">Digital</span> <span class="w" style="--i:4">Dominance.</span></span></h1>
-          <p>We transform ambitious ideas into powerful digital experiences. From high-performance websites to innovative digital solutions, we help businesses build a strong online presence, stand out from the competition, and turn their vision into lasting digital success.</p>
-          <a class="btn-start" href="#up-plans"><svg class="mark" aria-hidden="true"><use href="#logo"></use></svg>Start building</a>
+          <p>We design portfolios, business websites and online stores. Explore our work or choose a website package starting at ₹6,999.</p>
+          <a class="btn-start" href="#up-plans"><svg class="mark" aria-hidden="true"><use href="#logo"></use></svg>View website packages</a>
         </div>
       </section>
 
@@ -1662,7 +1607,7 @@
               <li>7 days of post-launch bug-fix support</li>
             </ul>
             <div class="up-cta">
-              <a class="up-btn up-btn--ghost" href="#" data-up-wa="Hello Vertex Studio, I am interested in the Normal website package priced at ₹6,999. I would like to discuss my requirements.">Get Started</a>
+              <a class="up-btn up-btn--ghost" href="#enquiry-form" data-service="Normal Package (₹6,999)">Get Started</a>
             </div>
           </article>
 
@@ -1688,7 +1633,7 @@
               <li>14 days of post-launch bug-fix support</li>
             </ul>
             <div class="up-cta">
-              <a class="up-btn up-btn--primary" href="#" data-up-wa="Hello Vertex Studio, I am interested in the Standard website package priced at ₹9,999. I would like to discuss my requirements.">Choose Standard</a>
+              <a class="up-btn up-btn--primary" href="#enquiry-form" data-service="Standard Package (₹9,999)">Choose Standard</a>
             </div>
           </article>
 
@@ -1713,7 +1658,7 @@
               <li>30 days of post-launch bug-fix support</li>
             </ul>
             <div class="up-cta">
-              <a class="up-btn up-btn--ghost" href="#" data-up-wa="Hello Vertex Studio, I am interested in the Advance website package priced at ₹12,999. I would like to discuss my requirements.">Choose Advance</a>
+              <a class="up-btn up-btn--ghost" href="#enquiry-form" data-service="Advance Package (₹12,999)">Choose Advance</a>
             </div>
           </article>
 
@@ -1846,7 +1791,7 @@
               <p class="plan-desc">Essential online store setup for small catalogs and boutique brands entering e-commerce.</p>
               <p class="price"><span class="cur">₹</span><span class="amount">24,999</span></p>
               <p class="note">Up to 25 products • Razorpay / Cashfree Payment Gateway • WhatsApp order notification • Basic inventory setup • Mobile responsive store • 14 days post-launch support</p>
-              <a class="btn-cta btn-ghost" href="#contact" data-up-wa="Hello Vertex Studio, I am interested in the Starter Shop E-commerce package (₹24,999).">Inquire Now</a>
+              <a class="btn-cta btn-ghost" href="#enquiry-form" data-service="E-Commerce Starter (₹24,999)">Inquire Now</a>
             </div>
           </article>
 
@@ -1856,7 +1801,7 @@
               <p class="plan-desc">Comprehensive e-commerce platform for growing brands with expanding product lines.</p>
               <p class="price"><span class="cur">₹</span><span class="amount">39,999</span></p>
               <p class="note">Up to 100 products • Custom UI design • Multiple payment gateways • Coupon & discount engine • Order management dashboard • Basic SEO setup • 30 days post-launch support</p>
-              <a class="btn-cta btn-primary" href="#contact" data-up-wa="Hello Vertex Studio, I am interested in the Professional Store E-commerce package (₹39,999).">Inquire Now</a>
+              <a class="btn-cta btn-primary" href="#enquiry-form" data-service="E-Commerce Professional (₹39,999)">Inquire Now</a>
             </div>
           </article>
 
@@ -1866,7 +1811,7 @@
               <p class="plan-desc">Custom e-commerce architectures, ERP/CRM integrations, and high-volume scalability.</p>
               <p class="price"><span class="cur">₹</span><span class="amount">59,999+</span></p>
               <p class="note">Unlimited products • Custom workflow integrations • Advanced analytics • Automated invoice generation • Multi-currency/location support • Dedicated project manager</p>
-              <a class="btn-cta btn-ghost" href="#contact" data-up-wa="Hello Vertex Studio, I am interested in the Advanced Enterprise E-commerce package (₹59,999+).">Contact for Quote</a>
+              <a class="btn-cta btn-ghost" href="#enquiry-form" data-service="E-Commerce Enterprise (₹59,999+)">Contact for Quote</a>
             </div>
           </article>
 
@@ -1884,7 +1829,7 @@
         </header>
 
         <div class="grid">
-          <!-- Note to site owner: Cards 1 and 2 are live projects (eraryankumar.vercel.app, portfolio-x2yc.onrender.com). Replace card 3 with a real screenshot when ready. -->
+
 
           <article class="card" data-up-reveal style="--up-d:0s">
             <div class="card-img">
@@ -1920,13 +1865,7 @@
             </div>
           </article>
 
-          <article class="card" data-up-reveal style="--up-d:.16s">
-            <div class="card-img">
-              <div style="text-align:center; padding:20px;">
-                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-                <p style="margin:8px 0 0; font-size:12px;">Web Application Screenshot</p>
-              </div>
-            </div>
+          <article class="card project-note" data-up-reveal style="--up-d:.16s">
             <div class="card-body">
               <p class="card-category">AI / Digital Product</p>
               <h3 class="card-title">Interactive Customer Assistant</h3>
@@ -1948,12 +1887,12 @@
       <div class="wrap">
         <div class="panel">
           <div>
-            <p class="eyebrow">Start With Inspiration</p>
+            <p class="eyebrow">Website Templates</p>
             <h2 id="templates-h">Find a look for your website</h2>
-            <p class="sub">Explore our website templates, pick a design you like, and tell us what you would change. We can use your choice as a starting point for a site that fits your brand and goals.</p>
+            <p class="sub">Choose a starting design from the Vertex Studio collection. We’ll adapt the layout and content to your business.</p>
             <div class="actions">
               <a class="gallery-link" href="https://vertexstudio-templates.onrender.com/" target="_blank" rel="noopener noreferrer">Explore Templates ↗</a>
-              <a class="contact-link" href="#contact">Tell us what you have in mind</a>
+              <a class="contact-link" href="#enquiry-form">Discuss a template</a>
             </div>
           </div>
           <ol class="template-steps" aria-label="How to choose a website design">
@@ -2057,29 +1996,9 @@
         <div class="info" data-up-reveal>
           <p class="eyebrow">Get In Touch</p>
           <h2 id="contact-h">Let's Discuss Your Project</h2>
-          <p class="sub">Have a project in mind or need guidance on choosing the right package? Send us a message or connect directly via WhatsApp.</p>
+          <p class="sub">Tell us about your project. If you picked a template, include its name or link and the changes you have in mind.</p>
 
-          <div class="methods">
-            <div class="method">
-              <div class="method-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              </div>
-              <div class="method-text">
-                <h3>Direct Consultation</h3>
-                <p>Quick response via WhatsApp or Phone call.</p>
-              </div>
-            </div>
-
-            <div class="method">
-              <div class="method-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-              </div>
-              <div class="method-text">
-                <h3>Detailed Quotation</h3>
-                <p>Fill out the enquiry form for a structured proposal.</p>
-              </div>
-            </div>
-          </div>
+          <a class="contact-email" href="mailto:vertexstudiobusiness5@gmail.com">Email Vertex Studio directly</a>
         </div>
 
         <div class="form-card" data-up-reveal>
@@ -2087,24 +2006,24 @@
           <form id="enquiry-form" novalidate>
             <div class="field">
               <label for="f-name">Full Name <span class="req">*</span></label>
-              <input type="text" id="f-name" name="name" required placeholder="e.g. Rahul Sharma">
+              <input type="text" id="f-name" autocomplete="name" name="name" required placeholder="e.g. Rahul Sharma">
               <div class="error-msg">Please enter your full name.</div>
             </div>
 
             <div class="field">
               <label for="f-business">Business Name <span style="color:var(--ink-3); font-weight:normal">(Optional)</span></label>
-              <input type="text" id="f-business" name="business" placeholder="e.g. Sharma Enterprises">
+              <input type="text" id="f-business" autocomplete="organization" name="business" placeholder="e.g. Sharma Enterprises">
             </div>
 
             <div class="field">
               <label for="f-email">Email Address <span class="req">*</span></label>
-              <input type="email" id="f-email" name="email" required placeholder="e.g. rahul@example.com">
+              <input type="email" id="f-email" autocomplete="email" name="email" required placeholder="e.g. rahul@example.com">
               <div class="error-msg">Please enter a valid email address.</div>
             </div>
 
             <div class="field">
               <label for="f-phone">Phone / WhatsApp Number <span class="req">*</span></label>
-              <input type="tel" id="f-phone" name="phone" required placeholder="e.g. +91 98765 43210">
+              <input type="tel" id="f-phone" autocomplete="tel" name="phone" required placeholder="e.g. +91 98765 43210">
               <div class="error-msg">Please enter your contact number.</div>
             </div>
 
@@ -2133,19 +2052,15 @@
 
             <div class="submit-row">
               <button class="btn-submit" type="submit">Send Enquiry</button>
-              <a class="btn-whatsapp" href="#" id="form-wa-btn" target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
-                Chat on WhatsApp
-              </a>
             </div>
 
-            <div class="success-msg" id="form-success">
-              <strong>Thank you for your enquiry!</strong><br>
-              We have received your details and will get back to you within 24 hours.
-            </div>
-
-            <p class="note">🔒 Your details are kept confidential. We will never share your email or phone number with third parties.</p>
+            <p id="form-error" role="alert" hidden>We couldn’t send your enquiry. Your details are still here. Try again or email us directly.</p>
           </form>
+          <div class="success-msg" id="form-success" role="status" tabindex="-1">
+            <strong>Enquiry received</strong>
+            <p>Thank you for sharing your project details. We'll get back to you within 24 hours.</p>
+            <button type="button" class="btn-submit" id="new-enquiry">Start another enquiry</button>
+          </div>
         </div>
       </div>
     </section>
@@ -2371,71 +2286,32 @@
   measure();
   if (motion) {
     p = ph = clamp((scrollY - top0) / span, 0, 1);
-    let lastY = scrollY, dir = 1, stall = 0;
-    addEventListener('scroll', () => {
-      const y = scrollY; if (y !== lastY) dir = y > lastY ? 1 : -1; lastY = y;
-      kick();
-      clearTimeout(stall);
-      stall = setTimeout(() => {
-        const pp = (scrollY - top0) / span;
-        if (pp > .25 && pp < .75) scrollTo({ top: top0 + (dir > 0 ? span : 0), behavior: 'smooth' });
-      }, 240);
-    }, { passive: true });
+    addEventListener('scroll', kick, { passive: true });
     addEventListener('resize', () => { measure(); kick(); });
     kick();
 
-    // intro: skipped for automation unless #intro is asked for
-    if (!navigator.webdriver || location.hash === '#intro') {
-      root.classList.add('intro');
-      const L = document.createElement('div');
-      L.className = 'loader'; L.setAttribute('aria-hidden', 'true'); L.innerHTML = '<b><i></i></b>';
-      document.body.appendChild(L);
-      setTimeout(() => L.remove(), 1500);
-      setTimeout(panelIn, 2050);
-      setTimeout(() => root.classList.remove('intro'), 2700);
-    }
   }
 })();
 
-  // Mobile menu
-  (() => {
-    const btn = document.querySelector('.menu-btn');
-    const menu = document.getElementById('mobile-menu');
-    if (!btn || !menu) return;
-    const links = menu.querySelectorAll('a');
-    let lastFocus = null;
-    function openMenu() {
-      lastFocus = document.activeElement;
-      menu.classList.add('open');
-      menu.setAttribute('aria-hidden', 'false');
-      btn.setAttribute('aria-label', 'Close menu');
-      btn.setAttribute('aria-expanded', 'true');
-      document.body.style.overflow = 'hidden';
-      links[0]?.focus();
-    }
-    function closeMenu() {
-      menu.classList.remove('open');
-      menu.setAttribute('aria-hidden', 'true');
-      btn.setAttribute('aria-label', 'Open menu');
-      btn.setAttribute('aria-expanded', 'false');
-      document.body.style.overflow = '';
-      lastFocus?.focus();
-    }
-    btn.addEventListener('click', () => {
-      menu.classList.contains('open') ? closeMenu() : openMenu();
-    });
-    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
-    menu.addEventListener('click', e => { if (e.target === menu) closeMenu(); });
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && menu.classList.contains('open')) closeMenu();
-      if (e.key === 'Tab' && menu.classList.contains('open')) {
-        const focusable = [...links];
-        const first = focusable[0], last = focusable[focusable.length - 1];
-        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-      }
-    });
-  })();
+  const menu = document.getElementById('mobile-menu');
+  const menuButton = document.querySelector('.menu-btn');
+  menuButton.addEventListener('click', () => {
+    menu.showModal();
+    menuButton.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  });
+  menu.addEventListener('close', () => {
+    menuButton.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  });
+  menu.querySelector('.menu-close').addEventListener('click', () => menu.close());
+  menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => menu.close()));
+  menu.addEventListener('click', event => {
+    if (event.target === menu && event.clientX < menu.getBoundingClientRect().left) menu.close();
+  });
+  matchMedia('(min-width: 721px)').addEventListener('change', event => {
+    if (event.matches && menu.open) menu.close();
+  });
 
 /* ================= GLOBAL REVEAL OBSERVER =================
    Observes all [data-up-reveal] and [data-reveal] across the page.
@@ -2461,71 +2337,14 @@
   targets.forEach(el => io.observe(el));
 })();
 
-/* ================= PRICING (UNIXARK) — additive script =================
-   Self-contained: observes only #unixark-pricing [data-up-reveal] and
-   rewrites only this section's CTAs. Touches nothing else on the page. */
-(() => {
-  "use strict";
-
-  /* ---- smooth in-page navigation for all anchor links (additive) ---- */
-  const navReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  document.querySelectorAll("a[href^=\"#\"]").forEach(a => {
-    a.addEventListener("click", e => {
-      const target = document.querySelector(a.getAttribute("href"));
-      if (!target) return;
-      e.preventDefault();
-      target.scrollIntoView({ behavior: navReduced ? "auto" : "smooth", block: "start" });
-      if (history.replaceState) history.replaceState(null, "", a.getAttribute("href"));
-    });
+// Carry the selected package into the project enquiry.
+document.querySelectorAll('[data-service]').forEach(link => {
+  link.addEventListener('click', () => {
+    const service = document.getElementById('f-service');
+    service.value = link.dataset.service;
+    service.dispatchEvent(new Event('input', { bubbles: true }));
   });
-
-  const root = document.getElementById("unixark-pricing");
-  if (!root) return;
-
-  /* ---- CTA wiring (spec §8) ---------------------------------------
-     Set your VERIFIED WhatsApp number in international format, digits
-     only (e.g. "919876543210"). Left empty, CTAs fall back to the
-     page's existing CTA behaviour (href=".") — no invented numbers. */
-  const WHATSAPP_NUMBER = "";
-
-  const waLinks = root.querySelectorAll("[data-up-wa]");
-  if (WHATSAPP_NUMBER) {
-    waLinks.forEach(a => {
-      a.href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(a.getAttribute("data-up-wa") || "");
-      a.target = "_blank";
-      a.rel = "noopener";
-    });
-  } else if (waLinks.length) {
-    waLinks.forEach(a => {
-      a.removeAttribute("target");
-      a.removeAttribute("rel");
-      a.setAttribute("data-up-wa-fallback", "");
-      a.href = ".";
-    });
-    console.warn("[unixark-pricing] WHATSAPP_NUMBER not set — pricing CTAs fall back to the page CTA (href=\".\"). Set your verified number (digits only) at the top of the pricing script.");
-  }
-
-  /* ---- reveal on scroll --------------------------------------------
-     Additive IntersectionObserver scoped to this section only, so it
-     cannot drive or conflict with the page's existing dive/scroll
-     script. Respects prefers-reduced-motion. */
-  const revealables = root.querySelectorAll("[data-up-reveal]");
-  const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const show = el => el.classList.add("up-in");
-
-  if (reduced || !("IntersectionObserver" in window)) {
-    revealables.forEach(show);
-    return;
-  }
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(en => {
-      if (!en.isIntersecting) return;
-      show(en.target);
-      io.unobserve(en.target);
-    });
-  }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
-  revealables.forEach(el => io.observe(el));
-})();
+});
 
 /* ================= FAQ ACCORDION ================= */
 (() => {
@@ -2552,7 +2371,7 @@
   const form = document.getElementById("enquiry-form");
   if (!form) return;
 
-  const waBtn = document.getElementById("form-wa-btn");
+  const errorMsg = document.getElementById("form-error");
   const successMsg = document.getElementById("form-success");
 
   /* --- EMAIL DELIVERY (Web3Forms) ------------------------------------
@@ -2563,62 +2382,22 @@
   const ACCESS_KEY = "157c2951-a1c6-422a-84fa-138c780a131a";
 
 
-  // --- CONFIG: Put your verified WhatsApp number here (digits only, e.g. "919876543210")
-  const WHATSAPP_NUMBER = "";
+  const requiredFields = [...form.querySelectorAll("[required]")];
 
-  // Build WhatsApp message from form data
-  function buildWaMessage(data) {
-    return `Hello Vertex Studio, I'd like to discuss a project.\n\nName: ${data.name}\n${data.business ? `Business: ${data.business}\n` : ""}Email: ${data.email}\nPhone: ${data.phone}\nService: ${data.service}\nMessage: ${data.message}`;
-  }
-
-  // Set WhatsApp link on form WhatsApp button
-  function updateWaButton(data) {
-    if (!waBtn) return;
-    if (WHATSAPP_NUMBER) {
-      waBtn.href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(buildWaMessage(data));
-      waBtn.target = "_blank";
-      waBtn.rel = "noopener";
-    } else {
-      waBtn.href = "#";
-      waBtn.removeAttribute("target");
-      waBtn.removeAttribute("rel");
-    }
-  }
-
-  // Validation
-  function validateForm() {
-    let valid = true;
-    form.querySelectorAll("[required]").forEach(field => {
-      const errorMsg = field.parentElement.querySelector(".error-msg");
-      if (!field.value.trim()) {
-        field.setAttribute("aria-invalid", "true");
-        if (errorMsg) errorMsg.style.display = "block";
-        valid = false;
-      } else {
-        field.removeAttribute("aria-invalid");
-        if (errorMsg) errorMsg.style.display = "none";
-      }
-      // Email format check
-      if (field.type === "email" && field.value.trim()) {
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!emailRegex.test(field.value.trim())) {
-          field.setAttribute("aria-invalid", "true");
-          if (errorMsg) { errorMsg.textContent = "Please enter a valid email address."; errorMsg.style.display = "block"; }
-          valid = false;
-        }
-      }
-    });
+  function validateField(field) {
+    const value = field.value.trim();
+    const valid = Boolean(value) && field.validity.valid &&
+      (field.type !== "email" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value));
+    field.setAttribute("aria-invalid", String(!valid));
     return valid;
   }
 
-  // Real-time validation clearing
-  form.querySelectorAll("input, select, textarea").forEach(field => {
+  requiredFields.forEach(field => {
+    const help = field.parentElement.querySelector(".error-msg");
+    help.id = field.id + "-error";
+    field.setAttribute("aria-describedby", help.id);
     field.addEventListener("input", () => {
-      if (field.value.trim()) {
-        field.removeAttribute("aria-invalid");
-        const errorMsg = field.parentElement.querySelector(".error-msg");
-        if (errorMsg) errorMsg.style.display = "none";
-      }
+      if (field.getAttribute("aria-invalid") === "true") validateField(field);
     });
   });
 
@@ -2626,7 +2405,12 @@
   form.addEventListener("submit", async e => {
     e.preventDefault();
 
-    if (!validateForm()) return;
+    if (form.querySelector(".btn-submit").disabled) return;
+    requiredFields.forEach(validateField);
+    if (form.querySelector('[aria-invalid="true"]')) {
+      form.querySelector('[aria-invalid="true"]').focus();
+      return;
+    }
 
     const formData = new FormData(form);
     const data = {
@@ -2638,9 +2422,7 @@
       message: formData.get("message").trim(),
     };
 
-    // Update WhatsApp button with current form data
-    updateWaButton(data);
-
+    errorMsg.hidden = true;
     const submitBtn = form.querySelector(".btn-submit");
     const originalText = submitBtn.textContent;
     submitBtn.disabled = true;
@@ -2659,22 +2441,31 @@
       });
       const out = await res.json().catch(() => ({}));
       if (!res.ok || out.success !== true) throw new Error(out.message || "Submission failed");
-      // Show success
-      form.style.display = "none";
+      form.hidden = true;
       successMsg.classList.add("show");
-      // Optional: reset form after delay
-      // setTimeout(() => { form.reset(); form.style.display = "block"; successMsg.classList.remove("show"); }, 5000);
+      successMsg.focus();
     } catch (err) {
       console.error("[enquiry-form] Submission error:", err);
-      alert("There was an issue submitting your enquiry. Please try again or contact us via WhatsApp.");
+      errorMsg.hidden = false;
     } finally {
       submitBtn.disabled = false;
       submitBtn.textContent = originalText;
     }
   });
 
-  // Initialize WhatsApp button with empty data (will be updated on submit)
-  updateWaButton({ name: "", business: "", email: "", phone: "", service: "", message: "" });
+  function reopenForm() {
+    if (!form.hidden) return;
+    form.reset();
+    successMsg.classList.remove("show");
+    form.hidden = false;
+  }
+  document.querySelectorAll('a[href="#enquiry-form"]').forEach(link => {
+    link.addEventListener("click", reopenForm, { capture: true });
+  });
+  document.getElementById("new-enquiry").addEventListener("click", () => {
+    reopenForm();
+    document.getElementById("f-name").focus();
+  });
 })();
 </script>
 
