@@ -95,7 +95,9 @@
 <link rel="preload" as="font" href="manrope.woff2" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="sections.css">
 <link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="motion.css">
 <script defer src="site.js"></script>
+<script type="module" src="motion.js"></script>
 <script type="module" src="sculpture.js"></script>
 </head>
 <body>
@@ -120,6 +122,11 @@
           <div class="brand-card">
             <svg class="mark" aria-hidden="true"><use href="#logo"></use></svg>
             <a class="wordmark" href=".">Vertex Studio</a>
+            <button type="button" class="motion-toggle" hidden aria-label="Reduce motion" aria-pressed="false" title="Reduce motion">
+              <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7">
+                <path d="M7 4.5v11m6-11v11" stroke-width="2.6"/><path d="M6 4l10 6-10 6z" stroke-linejoin="round"/>
+              </svg>
+            </button>
             <button class="menu-btn" type="button" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false">☰</button>
           </div>
           <nav class="top-nav" aria-label="Primary">
@@ -131,6 +138,7 @@
           <a class="talk" href="#contact">Let’s talk <span aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 17 17 3M4 3h13v13"/></svg></span></a>
           </nav>
         </div>
+        <div class="reading-track" aria-hidden="true"></div>
         <!-- Mobile Menu Panel -->
         <dialog class="mobile-menu" id="mobile-menu" aria-label="Navigation menu">
           <button class="menu-close" type="button">Close menu</button>
@@ -151,7 +159,7 @@
       <section class="hero" aria-labelledby="hero-h">
         <div class="intro">
           <div class="label"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 0v20M0 10h20M3 3l14 14M3 17 17 3"/></svg> Digital design studio</div>
-          <h1 id="hero-h">From Vision<br>to Digital<br><em>Dominance.</em></h1>
+          <h1 id="hero-h"><span>From Vision</span> <span>to Digital</span> <span><em>Dominance.</em></span></h1>
           <p>We build portfolios, business websites and online stores. Website packages start at <strong>₹6,999.</strong></p>
           <div class="actions">
             <a class="talk" href="#up-plans">View packages <span aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 17 17 3M4 3h13v13"/></svg></span></a>
@@ -160,6 +168,14 @@
         </div>
         <div class="exhibit">
           <div class="model">
+            <svg class="orbit-lines" aria-hidden="true" viewBox="0 0 600 600" fill="none">
+              <g transform="rotate(-24 300 300)">
+                <ellipse cx="300" cy="300" rx="323" ry="126" pathLength="1" stroke="#a9fff0" stroke-opacity=".37" />
+                <ellipse cx="300" cy="300" rx="340" ry="138" pathLength="1" stroke="#b5fff7" stroke-opacity=".14" />
+                <circle cx="629" cy="300" r="3" fill="#ffdc9a"/>
+                <circle cx="-23" cy="300" r="4" fill="#adfff0"/>
+              </g>
+            </svg>
             <img src="loop.webp" alt="A floating triangular loop of fluted teal glass" width="960" height="960">
             <canvas aria-hidden="true"></canvas>
           </div>
@@ -192,7 +208,7 @@
     <!-- ================= PORTFOLIO SECTION ================= -->
     <section id="portfolio" aria-labelledby="portfolio-h">
       <div class="wrap">
-        <header class="up-head" data-up-reveal>
+        <header class="up-head">
           <p class="eyebrow">Our Work</p>
           <h2 id="portfolio-h">Featured <em>Projects.</em></h2>
           <p class="sub">A selection of client work and digital solutions crafted by Vertex Studio.</p>
@@ -201,7 +217,7 @@
         <div class="grid">
 
 
-          <article class="card" data-up-reveal style="--up-d:0s">
+          <article class="card">
             <a class="card-img" href="https://eraryankumar.vercel.app/" target="_blank" rel="noopener">
               <img src="portfolio-ark.jpg" alt="Preview of the UNIXARK Creation portfolio website — dark cinematic 3D scene with a red moon, torii gates and giant ARK lettering, designed and developed by Vertex Studio" loading="lazy">
             </a>
@@ -218,7 +234,7 @@
             </div>
           </article>
 
-          <article class="card" data-up-reveal style="--up-d:.08s">
+          <article class="card">
             <a class="card-img" href="https://jayprajapati-portfolio.onrender.com/" target="_blank" rel="noopener">
               <img src="portfolio-living.jpg" alt="Preview of Jay Prajapati's 'living world' portfolio website — mossy 3D terrain on a purple night sky with floating glass field-note cards, designed and developed by Vertex Studio" loading="lazy">
             </a>
@@ -235,7 +251,7 @@
             </div>
           </article>
 
-          <article class="card project-note" data-up-reveal style="--up-d:.16s">
+          <article class="card project-note">
             <div class="card-body">
               <p class="card-category">AI / Digital Product</p>
               <h3 class="card-title">Interactive Customer Assistant</h3>
@@ -288,7 +304,7 @@
     <!-- ================= PRICING (UNIXARK) — additive sections ================= -->
     <section id="up-plans" class="up-packages" aria-labelledby="up-plans-h">
       <div class="up-wrap">
-        <header class="up-head" data-up-reveal>
+        <header class="up-head">
           <p class="up-plan-name">Vertex Studio — Pricing</p>
           <h2 id="up-plans-h">Website Packages</h2>
           <p class="up-sub">Transparent, fixed-scope plans — pick the package that matches where your business is today.</p>
@@ -297,7 +313,7 @@
         <div class="up-plan-grid">
 
           <!-- PACKAGE 1 — NORMAL -->
-          <article class="up-card up-plan" data-up-reveal style="--up-d:.05s">
+          <article class="up-card up-plan">
             <h3 class="up-plan-name">Normal</h3>
             <p class="up-plan-desc">Perfect for individuals, startups and small businesses establishing their online presence.</p>
             <p class="up-price"><span class="up-cur">₹</span><span class="up-amount">6,999</span></p>
@@ -320,7 +336,7 @@
           </article>
 
           <!-- PACKAGE 2 — STANDARD -->
-          <article class="up-card up-plan up-plan--featured" data-up-reveal style="--up-d:.12s">
+          <article class="up-card up-plan up-plan--featured">
             <p class="up-badge">Most Popular</p>
             <h3 class="up-plan-name">Standard</h3>
             <p class="up-plan-desc">Ideal for growing businesses looking for a professional online presence.</p>
@@ -346,7 +362,7 @@
           </article>
 
           <!-- PACKAGE 3 — ADVANCE -->
-          <article class="up-card up-plan" data-up-reveal style="--up-d:.19s">
+          <article class="up-card up-plan">
             <h3 class="up-plan-name">Advance</h3>
             <p class="up-plan-desc">For businesses seeking a more complete and advanced digital experience.</p>
             <p class="up-price"><span class="up-cur">₹</span><span class="up-amount">12,999</span></p>
@@ -377,7 +393,7 @@
     <!-- ================= ADDITIONAL DIGITAL SERVICES — additive ================= -->
     <section id="up-add-ons" class="up-services" aria-labelledby="up-add-ons-h">
       <div class="up-wrap">
-        <header class="up-head" data-up-reveal>
+        <header class="up-head">
           <p class="up-plan-name">Beyond Packages</p>
           <h2 id="up-add-ons-h">Additional Digital Services</h2>
           <p class="up-sub">More than just websites. Everything your business needs to grow digitally.</p>
@@ -385,7 +401,7 @@
 
         <div class="up-service-grid">
 
-          <article class="up-card up-service" data-up-reveal style="--up-d:0s">
+          <article class="up-card up-service">
             <span class="up-ico" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path><path d="M10.5 8.5l3 2.5-3 2.5"></path></svg>
             </span>
@@ -393,7 +409,7 @@
             <p class="up-svc-price">₹5,999+</p>
           </article>
 
-          <article class="up-card up-service" data-up-reveal style="--up-d:.06s">
+          <article class="up-card up-service">
             <span class="up-ico" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12a2 2 0 0 1-2 1.8H9A2 2 0 0 1 7 20z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg>
             </span>
@@ -401,7 +417,7 @@
             <p class="up-svc-price">₹24,999+</p>
           </article>
 
-          <article class="up-card up-service" data-up-reveal style="--up-d:.12s">
+          <article class="up-card up-service">
             <span class="up-ico" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="3" width="13" height="13" rx="3"></rect><rect x="9" y="9" width="12" height="12" rx="3" fill="var(--paper)" opacity=".55"></rect><rect x="9" y="9" width="12" height="12" rx="3"></rect></svg>
             </span>
@@ -409,7 +425,7 @@
             <p class="up-svc-price">₹2,999+</p>
           </article>
 
-          <article class="up-card up-service" data-up-reveal style="--up-d:.18s">
+          <article class="up-card up-service">
             <span class="up-ico" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.2L4 21l1.8-5.2A8 8 0 1 1 21 12z"></path><path d="M8.5 12h.01M12 12h.01M15.5 12h.01" stroke-width="2.4"></path></svg>
             </span>
@@ -417,7 +433,7 @@
             <p class="up-svc-price">₹4,999+</p>
           </article>
 
-          <article class="up-card up-service" data-up-reveal style="--up-d:.24s">
+          <article class="up-card up-service">
             <span class="up-ico" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="6" cy="6" r="2.4"></circle><circle cx="18" cy="6" r="2.4"></circle><circle cx="12" cy="18" r="2.4"></circle><path d="M7.8 7.6 10.8 16M16.2 7.6 13.2 16M8.4 6h7.2"></path></svg>
             </span>
@@ -425,7 +441,7 @@
             <p class="up-svc-price">₹14,999+</p>
           </article>
 
-          <article class="up-card up-service" data-up-reveal style="--up-d:.30s">
+          <article class="up-card up-service">
             <span class="up-ico" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M20 20l-4.6-4.6"></path><path d="M8 10.5h5M10.5 8v5"></path></svg>
             </span>
@@ -433,7 +449,7 @@
             <p class="up-svc-price">₹1,999</p>
           </article>
 
-          <article class="up-card up-service" data-up-reveal style="--up-d:.36s">
+          <article class="up-card up-service">
             <span class="up-ico" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M20 20l-4.6-4.6"></path><path d="M7.8 12.2l1.9-1.9 1.6 1.6 2.4-2.4"></path></svg>
             </span>
@@ -441,21 +457,21 @@
             <p class="up-svc-price">₹3,999</p>
           </article>
 
-          <article class="up-card up-service custom" data-up-reveal>
+          <article class="up-card up-service custom">
             <span class="up-ico" aria-hidden="true">+</span>
             <h3><a href="#enquiry-form" data-service="Custom Project">Custom Project</a></h3>
             <p class="up-svc-price">Request a quote</p>
           </article>
         </div>
 
-        <p class="up-svc-note" data-up-reveal style="--up-d:.08s"><em>Custom requirements and advanced functionality are quoted separately.</em></p>
+        <p class="up-svc-note"><em>Custom requirements and advanced functionality are quoted separately.</em></p>
       </div>
     </section>
 
     <!-- ================= MONTHLY WEBSITE MAINTENANCE — additive ================= -->
     <section id="up-maintenance" class="up-maint" aria-labelledby="up-maint-h">
       <div class="up-wrap">
-        <header class="up-head" data-up-reveal>
+        <header class="up-head">
           <p class="up-plan-name">Maintenance</p>
           <h2 id="up-maint-h">Keep Your Website Running Smoothly</h2>
           <p class="up-sub">Reliable maintenance solutions to keep your website updated, monitored and performing at its best.</p>
@@ -463,22 +479,22 @@
 
         <div class="up-maint-grid">
 
-          <article class="up-meal" data-up-reveal style="--up-d:0s">
+          <article class="up-meal">
             <h3><a href="#enquiry-form" data-service="Basic Care">Basic Care</a></h3>
             <p class="up-price"><span class="up-cur">₹</span><span class="up-amount">999</span><span class="up-per">/month</span></p>
           </article>
 
-          <article class="up-meal" data-up-reveal style="--up-d:.07s">
+          <article class="up-meal">
             <h3><a href="#enquiry-form" data-service="Standard Care">Standard Care</a></h3>
             <p class="up-price"><span class="up-cur">₹</span><span class="up-amount">1,999</span><span class="up-per">/month</span></p>
           </article>
 
-          <article class="up-meal" data-up-reveal style="--up-d:.14s">
+          <article class="up-meal">
             <h3><a href="#enquiry-form" data-service="Premium Care">Premium Care</a></h3>
             <p class="up-price"><span class="up-cur">₹</span><span class="up-amount">3,999</span><span class="up-per">/month</span></p>
           </article>
 
-          <article class="up-meal" data-up-reveal style="--up-d:.21s">
+          <article class="up-meal">
             <h3><a href="#enquiry-form" data-service="E-commerce Care">E-commerce Care</a></h3>
             <p class="up-price"><span class="up-cur">₹</span><span class="up-amount">5,999+</span><span class="up-per">/month</span></p>
           </article>
@@ -490,7 +506,7 @@
 <!-- ================= E-COMMERCE PACKAGES ================= -->
     <section id="ecommerce-plans" class="up-services" aria-labelledby="ecom-h">
       <div class="wrap">
-        <header class="up-head" data-up-reveal>
+        <header class="up-head">
           <p class="eyebrow">E-Commerce Solutions</p>
           <h2 id="ecom-h">E-Commerce Website Development</h2>
           <p class="sub">Turn visitors into buyers with full-featured online store development tailored for Indian businesses.</p>
@@ -498,7 +514,7 @@
 
         <div class="grid">
 
-          <article class="card" data-up-reveal style="--up-d:0s">
+          <article class="card">
             <div class="card-body">
               <h3 class="plan-name">Starter Shop</h3>
               <p class="plan-desc">Essential online store setup for small catalogs and boutique brands entering e-commerce.</p>
@@ -508,7 +524,7 @@
             </div>
           </article>
 
-          <article class="card" data-up-reveal style="--up-d:.08s">
+          <article class="card">
             <div class="card-body">
               <h3 class="plan-name">Professional Store</h3>
               <p class="plan-desc">Comprehensive e-commerce platform for growing brands with expanding product lines.</p>
@@ -518,7 +534,7 @@
             </div>
           </article>
 
-          <article class="card" data-up-reveal style="--up-d:.16s">
+          <article class="card">
             <div class="card-body">
               <h3 class="plan-name">Advanced Enterprise</h3>
               <p class="plan-desc">Custom e-commerce architectures, ERP/CRM integrations, and high-volume scalability.</p>
@@ -556,7 +572,7 @@
     <!-- ================= FREQUENTLY ASKED QUESTIONS ================= -->
     <section id="faq" aria-labelledby="faq-h">
       <div class="wrap">
-        <header class="up-head" data-up-reveal>
+        <header class="up-head">
           <p class="eyebrow">Questions & Answers</p>
           <h2 id="faq-h">Frequently Asked Questions</h2>
           <p class="sub">Clear answers to common questions about working with Vertex Studio.</p>
@@ -643,7 +659,7 @@
     <!-- ================= CONTACT / ENQUIRY FORM ================= -->
     <section id="contact" aria-labelledby="contact-h">
       <div class="wrap">
-        <div class="info" data-up-reveal>
+        <div class="info">
           <p class="eyebrow">Get In Touch</p>
           <h2 id="contact-h">Let's Discuss Your Project</h2>
           <p class="sub">Tell us about your project. If you picked a template, include its name or link and the changes you have in mind.</p>
@@ -652,7 +668,7 @@
           <img class="contact-art" loading="lazy" alt="" src="orbit.webp" width="420" height="420">
         </div>
 
-        <div class="form-card" data-up-reveal>
+        <div class="form-card">
           <h3>Project Enquiry</h3>
           <form id="enquiry-form" novalidate>
             <div class="field">

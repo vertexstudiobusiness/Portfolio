@@ -710,9 +710,7 @@ button:focus-visible {
 #faq .item {
   border-radius: 16px;
 }
-#faq .answer {
-  transition: none;
-}
+
 #portfolio .card-link {
   display: inline-flex;
   align-items: center;

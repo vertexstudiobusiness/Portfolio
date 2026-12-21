@@ -646,32 +646,6 @@ svg {
   color: rgba(237, 243, 240, 0.55);
 }
 
-/* reveal on scroll — additive, observes only #unixark-pricing [data-up-reveal] */
-.reveal-enabled #unixark-pricing [data-up-reveal] {
-  opacity: 0;
-  transform: translateY(16px);
-  transition:
-    opacity 0.65s var(--reveal) var(--up-d, 0s),
-    transform 0.65s var(--reveal) var(--up-d, 0s);
-}
-.reveal-enabled #unixark-pricing [data-up-reveal].up-in {
-  opacity: 1;
-  transform: none;
-}
-@media (prefers-reduced-motion: reduce) {
-  #unixark-pricing [data-up-reveal] {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-  #unixark-pricing .up-card,
-  #unixark-pricing .up-meal,
-  #unixark-pricing .up-btn,
-  #unixark-pricing .up-ico {
-    transition: none;
-  }
-}
-
 @media (max-width: 959px) {
   #unixark-pricing .up-plan-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1214,17 +1188,21 @@ svg {
   opacity: 0;
 }
 #faq .answer {
-  max-height: 0;
-  overflow: hidden;
-  transition:
-    max-height 0.4s var(--ease),
-    padding 0.4s var(--ease);
+  display: grid;
+  grid-template-rows: 0fr;
 }
 #faq .item.open .answer {
-  max-height: none;
+  grid-template-rows: 1fr;
+}
+#faq .answer-inner::after {
+  content: "";
+  display: block;
+  height: 20px;
 }
 #faq .answer-inner {
-  padding: 0 24px 20px;
+  min-height: 0;
+  overflow: hidden;
+  padding: 0 24px;
   font-size: 15px;
   line-height: 1.6;
   color: var(--ink-2);

@@ -4,6 +4,7 @@ const vertex = `#version 300 es
 uniform vec2 turn;
 uniform int shape;
 uniform float reveal;
+uniform float travel;
 out vec3 point;
 out vec2 uv;
 out vec3 normal;
@@ -48,7 +49,8 @@ vec3 position(float t,float side){
   uv=profile;
   p.yz=rot(turn.y-.26)*p.yz;
   p.xz=rot(turn.x+.54)*p.xz;
-  p.xy=rot(-.24)*p.xy;
+  // The foreground and rear flutes unwind at different rates.
+  p.xy=rot(-.24+travel*(1.52+.13*p.z))*p.xy;
   return p;
 }
 void main(){
@@ -69,6 +71,7 @@ void main(){
 const fragment = `#version 300 es
 precision highp float;
 uniform int finish;
+uniform float travel;
 in vec3 point;
 in vec2 uv;
 in vec3 normal;
@@ -107,6 +110,10 @@ void main(){
   float gilt=line(abs(u.x)-.79,.047);
   c=mix(c, vec3(1.,.68,.34)*(.72+.36*r.x+.25*sin(23.*point.z)),gilt*.9);
 
+  // A narrow champagne reflection crosses the glass on the way to the gallery.
+  float beam=dot(point,vec3(.84,.53,.12))+4.6-travel*12.;
+  c+=vec3(1.,.81,.5)*(.48*line(beam,.22)+.26*line(beam,.94))*(.5+.5*edge);
+
   float light=dot(c,vec3(.15,.62,.23));
   if(finish==1) c=vec3(light*1.5,light*.87,light*.43)+.24*c.r;
   if(finish==2) c=vec3(.97,1.,1.09)*light*1.2;
@@ -116,11 +123,13 @@ void main(){
 const model = document.querySelector(".model");
 const canvas = model.querySelector("canvas");
 const controls = document.querySelector(".controls");
-const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+const muted = () =>
+  document.documentElement.classList.contains("motion-off") ||
+  matchMedia("(prefers-reduced-motion: reduce)").matches;
 // Do not allocate a graphics context until motion is allowed.
 function start() {
-  if (reduced.matches) return;
-  reduced.removeEventListener("change", start);
+  if (muted()) return;
+  document.removeEventListener("motionchange", start);
   try {
     const gl = canvas.getContext("webgl2", { alpha: true, antialias: true });
     if (gl) mount(gl);
@@ -128,7 +137,7 @@ function start() {
     console.warn("Using still artwork", error);
   }
 }
-reduced.addEventListener("change", start);
+document.addEventListener("motionchange", start);
 start();
 
 function mount(gl) {
@@ -157,6 +166,7 @@ function mount(gl) {
   gl.enable(gl.DEPTH_TEST);
   gl.enable(gl.CULL_FACE);
   gl.frontFace(gl.CW);
+  const travel = gl.getUniformLocation(program, "travel");
   const turn = gl.getUniformLocation(program, "turn");
   const shape = gl.getUniformLocation(program, "shape");
   const finish = gl.getUniformLocation(program, "finish");
@@ -182,15 +192,17 @@ function mount(gl) {
     transition = 0,
     direction = 1;
   // Give the opening a small turn, then let the scene come to rest.
-  x = -0.21;
-  y = 0.13;
+  x = -0.73;
+  y = 0.42;
   function update() {
     if (!frame) frame = requestAnimationFrame(paint);
   }
-  const scrollAngle = () => (viewer.open ? 0 : Math.min(0.8, Math.max(0, scrollY / innerHeight)) * 0.92);
+  let journey = 0;
+  const opening = document.querySelector(".opening");
+  const progressOnPage = () => (viewer.open ? 0 : Math.max(0, Math.min(1, scrollY / opening.offsetHeight)));
   function paint(now) {
     frame = 0;
-    const active = !reduced.matches && !gl.isContextLost();
+    const active = !muted() && !gl.isContextLost();
     canvas.hidden = controls.hidden = expand.hidden = !active;
     model.classList.toggle("active", active);
     if (!active && viewer.open) viewer.close();
@@ -200,9 +212,12 @@ function mount(gl) {
     if (canvas.width !== size || canvas.height !== size) canvas.width = canvas.height = size;
     const dt = Math.min(64, now - last || 16);
     last = now;
-    const targetX = aimX + hoverX;
-    const targetY = aimY + hoverY + scrollAngle();
-    const amount = drag ? 1 : 1 - Math.exp(-dt / 105);
+    const goal = progressOnPage();
+    const amount = drag ? 1 : 1 - Math.exp(-dt / 145);
+    journey += (goal - journey) * amount;
+    if (Math.abs(goal - journey) < 0.0006) journey = goal;
+    const targetX = aimX + hoverX + 1.12 * journey;
+    const targetY = aimY + hoverY + 1.38 * journey;
     x += (targetX - x) * amount;
     y += (targetY - y) * amount;
     const moving = Math.abs(targetX - x) + Math.abs(targetY - y) > 0.001;
@@ -217,12 +232,13 @@ function mount(gl) {
     const tilt = progress < 0.5 ? progress * 2 : (progress - 1) * 2;
     gl.viewport(0, 0, size, size);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.uniform1f(travel, journey);
     gl.uniform1i(shape, current);
     gl.uniform1i(finish, material);
     gl.uniform1f(reveal, 1 - Math.pow(tilt, 4));
     gl.uniform2f(turn, x + direction * 1.85 * tilt * tilt * tilt, y);
     gl.drawElements(gl.TRIANGLES, indices.length, gl.UNSIGNED_SHORT, 0);
-    if (moving || progress < 1) update();
+    if (moving || journey !== goal || progress < 1) update();
   }
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
@@ -232,18 +248,18 @@ function mount(gl) {
   addEventListener(
     "scroll",
     () => {
-      if (visible && !viewer.open && !reduced.matches) update();
+      if (visible && !viewer.open && !muted()) update();
     },
     { passive: true },
   );
-  reduced.addEventListener("change", update);
+  document.addEventListener("motionchange", update);
   document.addEventListener("visibilitychange", update);
   canvas.addEventListener("webglcontextlost", update);
   canvas.onpointerdown = (e) => {
     if (!e.isPrimary || e.button !== 0) return;
     canvas.setPointerCapture(e.pointerId);
     hoverX = hoverY = 0;
-    drag = [e.clientX, e.clientY, x, y - scrollAngle()];
+    drag = [e.clientX, e.clientY, x - 1.12 * journey, y - 1.38 * journey];
   };
   canvas.onlostpointercapture = () => (drag = null);
   canvas.onpointermove = (e) => {

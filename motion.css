@@ -1,0 +1,474 @@
+/* Motion is opt-in from motion.js. A missing script leaves the page readable. */
+h1 > span {
+  display: block;
+}
+.site-head {
+  position: relative;
+}
+.motion-toggle {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  color: #d5fffa;
+  border: 1px solid #92ffeb40;
+  border-radius: 50%;
+  cursor: pointer;
+  background: #02151d4d;
+}
+.motion-toggle[hidden],
+.motion-toggle[aria-pressed="true"] path:first-child,
+.motion-toggle[aria-pressed="false"] path + path {
+  display: none;
+}
+.motion-toggle:hover {
+  border-color: var(--mint);
+  color: var(--mint);
+}
+.motion-toggle[aria-pressed="true"] svg {
+  color: #e1eded;
+}
+@media (min-width: 961px) {
+  .motion-toggle {
+    position: absolute;
+    right: 155px;
+  }
+  .top-nav {
+    padding-right: 205px;
+  }
+}
+@media (max-width: 1100px) and (min-width: 961px) {
+  .top-nav {
+    gap: 20px;
+  }
+}
+@media (max-width: 960px) {
+  .motion-toggle {
+    margin-left: auto;
+    border-color: transparent;
+  }
+  .motion-toggle:not([hidden]) + .menu-btn {
+    margin-left: 0;
+  }
+}
+@media (max-width: 360px) {
+  .brand-card {
+    gap: 5px;
+  }
+}
+.reading-track {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 100%;
+  background: linear-gradient(to right, #007e77, #69fbe0 82%, #ffdc9a);
+  transform-origin: left;
+  transform: scaleX(0);
+  box-shadow: 0 0 14px #50e6d169;
+  pointer-events: none;
+}
+.orbit-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.orbit-lines circle {
+  filter: drop-shadow(0 0 5px #b9fff8);
+}
+#viewer .orbit-lines {
+  display: none;
+}
+.top-nav a:not(.talk) {
+  position: relative;
+}
+.top-nav a:not(.talk)::after {
+  content: "";
+  position: absolute;
+  bottom: 6px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--mint);
+  transform: scaleX(0);
+  transform-origin: right;
+}
+.top-nav a:is([aria-current], :hover, :focus-visible):not(.talk)::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+.in-motion .top-nav a:not(.talk)::after {
+  transition: transform 0.62s var(--ease);
+}
+.in-motion .site-head {
+  transition: height 0.75s var(--ease);
+}
+.in-motion .head-wrap {
+  transition:
+    background 0.68s ease,
+    box-shadow 0.68s ease;
+}
+.in-motion .head-wrap.scrolled {
+  box-shadow: 0 6px 40px #01171921;
+}
+.in-motion .head-wrap.scrolled .site-head {
+  height: min(74px, var(--head));
+}
+.in-motion .brand-card .mark {
+  transition: transform 1.3s var(--ease);
+}
+.in-motion .scrolled .mark {
+  transform: rotate(135deg) scale(0.85);
+}
+.in-motion .brand-card:hover .mark {
+  transform: rotate(360deg);
+}
+.in-motion .motion-toggle svg {
+  transition: transform 0.9s var(--ease);
+}
+.in-motion .motion-toggle:hover svg {
+  transform: scale(1.14);
+}
+.in-motion .mobile-menu[open] {
+  animation: menu-in 0.78s var(--ease);
+}
+.in-motion .mobile-menu[open]::backdrop {
+  animation: fade-in 0.65s ease;
+}
+.in-motion .mobile-menu[open] .mobile-nav a {
+  animation: slide-in 0.9s var(--ease) both;
+  animation-delay: calc(var(--order) * 75ms);
+}
+.in-motion .mobile-menu[open] .mobile-nav a:focus {
+  animation: none;
+}
+.in-motion .intro .talk,
+.in-motion .up-btn,
+.in-motion .btn-cta,
+.in-motion .btn-submit {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.in-motion :is(.talk, .up-btn, .btn-cta, .btn-submit)::after {
+  content: "";
+  inset: -20%;
+  position: absolute;
+  transform: translateX(-100%);
+  pointer-events: none;
+  background: linear-gradient(112deg, transparent 36%, #fff5 50%, transparent 64%);
+}
+.in-motion :is(.talk, .up-btn, .btn-cta, .btn-submit):hover::after {
+  animation: glint 1.1s ease;
+}
+.in-motion #faq .answer {
+  transition: grid-template-rows 0.64s var(--reveal);
+}
+.in-motion #faq .answer-inner {
+  opacity: 0;
+  transition: opacity 0.46s ease;
+}
+.in-motion #faq .open .answer-inner {
+  opacity: 1;
+}
+.in-motion #faq .icon {
+  transition: transform 0.76s var(--ease);
+}
+.in-motion #faq .open .icon {
+  transform: rotate(180deg);
+}
+.in-motion #viewer[open] {
+  animation: fade-in 0.6s var(--ease);
+}
+.in-motion .stage .model {
+  animation: focus-in 1.15s var(--ease);
+}
+.in-motion .finishes button {
+  transition:
+    background 0.55s,
+    color 0.55s;
+}
+.in-motion #form-success.show {
+  animation: slide-in 1.05s var(--ease);
+}
+.in-motion .orbit-lines ellipse {
+  stroke-dasharray: 1;
+  animation: trace 2.65s 0.1s var(--reveal) backwards;
+}
+.in-motion .orbit-lines circle {
+  animation: fade-in 1.25s 1s backwards;
+}
+.in-motion .intro .label svg {
+  animation: compass 2.35s var(--ease);
+}
+.in-motion .scroll span {
+  animation: beckon 1.8s 1.1s ease-in-out 2;
+}
+.in-motion .intro .talk::after {
+  animation: glint 1.6s 1.35s ease;
+}
+@keyframes menu-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes slide-in {
+  from {
+    translate: 22px 0;
+    opacity: 0.05;
+  }
+}
+@keyframes glint {
+  to {
+    transform: translateX(100%);
+  }
+}
+@keyframes focus-in {
+  from {
+    scale: 0.78;
+    opacity: 0.4;
+  }
+}
+@keyframes trace {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes compass {
+  from {
+    rotate: -200deg;
+    scale: 0.5;
+  }
+}
+@keyframes beckon {
+  50% {
+    translate: 0 7px;
+    border-color: var(--mint);
+  }
+}
+
+/* Light trails sit behind the text. The view timeline maps their travel to
+   section position, so reversing a scroll also reverses their motion. */
+.connect,
+#up-maintenance,
+#templates .panel,
+.closing {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+.filament {
+  pointer-events: none;
+  position: absolute;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.62;
+  color: var(--mint);
+  mask-image: linear-gradient(90deg, #000, transparent 29%, transparent 70%, #000);
+}
+.connect .filament {
+  mask-image: linear-gradient(0deg, #000, transparent 50%);
+}
+.closing .filament {
+  mask-image: linear-gradient(100deg, transparent 36%, #000 92%);
+  opacity: 0.85;
+}
+#templates .filament {
+  opacity: 0.3;
+}
+@keyframes depart {
+  to {
+    translate: 0 -8vh;
+    opacity: 0.2;
+  }
+}
+@keyframes hover-high {
+  to {
+    translate: 0 15vh;
+  }
+}
+@keyframes orbit-pass {
+  to {
+    rotate: 95deg;
+    scale: 0.82;
+  }
+}
+@keyframes drift {
+  from {
+    translate: 0 -3%;
+    scale: 1.09;
+  }
+  38%,
+  62% {
+    translate: 0 0;
+    scale: 1;
+  }
+  to {
+    translate: 0 3%;
+    scale: 1.09;
+  }
+}
+@keyframes float-art {
+  from {
+    rotate: -26deg;
+    translate: 0 12%;
+    scale: 0.87;
+  }
+  to {
+    rotate: 30deg;
+    translate: 0 -12%;
+    scale: 1.05;
+  }
+}
+@keyframes light-pass {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: -0.04;
+  }
+}
+@keyframes pan-light {
+  from {
+    translate: 0 15%;
+  }
+  to {
+    translate: 0 -15%;
+  }
+}
+@supports (animation-timeline: view()) {
+  .in-motion .opening {
+    view-timeline: --hero;
+  }
+  .in-motion .exhibit .model,
+  .in-motion .opening .intro {
+    animation: hover-high linear both;
+    animation-timeline: --hero;
+    animation-range: exit 0% exit 88%;
+  }
+  .in-motion .opening .intro {
+    animation-name: depart;
+    animation-range: exit 0% exit 75%;
+  }
+  .in-motion .exhibit .orbit-lines {
+    animation: orbit-pass linear both;
+    animation-timeline: --hero;
+    animation-range: exit 0% exit 95%;
+  }
+  .in-motion .card-img {
+    view-timeline: --preview;
+  }
+  .in-motion .card-img img {
+    animation: drift linear both;
+    animation-timeline: --preview;
+  }
+  .in-motion :is(.well img, .contact-art) {
+    animation: float-art linear both;
+    animation-timeline: view();
+  }
+  .in-motion :is(.connect, #up-maintenance, #templates .panel, .closing) {
+    view-timeline: --band;
+  }
+  .in-motion .filament {
+    animation: pan-light linear both;
+    animation-timeline: --band;
+  }
+  .in-motion .filament path {
+    stroke-dasharray: 1;
+    animation: light-pass linear both;
+    animation-timeline: --band;
+    animation-range: entry 0% cover 65%;
+  }
+  .in-motion .closing .filament path {
+    animation-range: entry 0% entry 98%;
+  }
+  @media (max-width: 760px) {
+    .in-motion .exhibit .model {
+      animation-name: none;
+    }
+  }
+}
+html.motion-off *,
+html.motion-off *::before,
+html.motion-off *::after {
+  animation: none !important;
+  transition: none !important;
+}
+.in-motion .top-nav .talk {
+  overflow: hidden;
+  isolation: isolate;
+}
+html.in-motion:focus-within {
+  scroll-behavior: smooth;
+}
+.in-motion .opening,
+.in-motion main,
+.in-motion .closing {
+  overflow-x: clip;
+}
+.in-motion .opening {
+  overflow-y: hidden;
+}
+.in-motion .intro,
+.in-motion .model {
+  transform-origin: center;
+}
+.in-motion .intro h1 > span {
+  transform-origin: 50% 100%;
+}
+.in-motion .up-price-rule {
+  transform-origin: left;
+}
+/* A static alternative for people who opt out independently of the OS. */
+.motion-off
+  :is(
+    .step,
+    .card,
+    .up-card,
+    .up-meal,
+    .talk,
+    .work,
+    .btn-submit,
+    .btn,
+    .up-btn,
+    .gallery-link,
+    .btn-cta
+  ):hover,
+.motion-off :is(.card, .step, .up-service, .talk, .work):hover :is(img, .up-ico, span) {
+  transform: none !important;
+}
+.in-motion #contact .field label {
+  transform-origin: left;
+  transition:
+    color 0.4s ease,
+    translate 0.5s var(--ease);
+}
+.in-motion #contact .field:focus-within label {
+  color: var(--spruce-700);
+  translate: 4px 0;
+}
+.in-motion .foot-row nav a {
+  display: inline-block;
+  transition:
+    color 0.4s ease,
+    translate 0.5s var(--ease);
+}
+.in-motion .foot-row nav a:hover {
+  opacity: 1;
+  color: var(--mint);
+  translate: 0 -3px;
+}

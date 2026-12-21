@@ -18,39 +18,6 @@ matchMedia("(min-width: 961px)").addEventListener("change", (event) => {
   if (event.matches && menu.open) menu.close();
 });
 
-/* ================= GLOBAL REVEAL OBSERVER =================
-   Observes all [data-up-reveal] across the page.
-   Respects prefers-reduced-motion. */
-(() => {
-  const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const targets = document.querySelectorAll("[data-up-reveal]");
-  if (!targets.length) return;
-
-  const show = (el) => el.classList.add("up-in");
-  // A keyboard user may tab into a card before its reveal threshold.
-  document.addEventListener("focusin", (event) => {
-    const card = event.target.closest("[data-up-reveal]");
-    if (card) show(card);
-  });
-
-  if (reduced || !("IntersectionObserver" in window)) {
-    targets.forEach(show);
-    return;
-  }
-  document.documentElement.classList.add("reveal-enabled");
-  const io = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((en) => {
-        if (!en.isIntersecting) return;
-        show(en.target);
-        io.unobserve(en.target);
-      });
-    },
-    { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
-  );
-  targets.forEach((el) => io.observe(el));
-})();
-
 // Carry the selected package into the project enquiry.
 document.querySelectorAll("[data-service]").forEach((link) => {
   link.addEventListener("click", () => {
@@ -205,7 +172,7 @@ const canTilt = matchMedia("(hover:hover) and (prefers-reduced-motion:no-prefere
 for (const preview of document.querySelectorAll(".card-img")) {
   const card = preview.closest(".card");
   preview.addEventListener("pointermove", (e) => {
-    if (!canTilt.matches) return;
+    if (!canTilt.matches || document.documentElement.classList.contains("motion-off")) return;
     const box = preview.getBoundingClientRect();
     const u = (e.clientX - box.left) / box.width;
     const v = (e.clientY - box.top) / box.height;
