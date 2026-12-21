@@ -794,3 +794,21 @@ body:has(#case-viewer[open]) {
 .plan-jump:hover {
   color: #042e2b;
 }
+
+.landscapes button {
+  position: relative;
+}
+.landscapes button svg {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  pointer-events: none;
+  rotate: -90deg;
+  fill: none;
+  stroke: var(--sky-accent);
+  stroke-width: 2.5;
+  stroke-dasharray: 1;
+}
+.landscapes button:has(svg)::before {
+  outline-color: #ffffff55;
+}

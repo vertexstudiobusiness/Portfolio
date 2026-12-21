@@ -472,3 +472,52 @@ html.in-motion:focus-within {
   color: var(--mint);
   translate: 0 -3px;
 }
+
+/* Separate the glass layers as the planner enters, then settle for reading. */
+@keyframes assemble-stack {
+  from { translate: 0 var(--offset); rotate: var(--twist); }
+  to { translate: 0 0; rotate: 0deg; }
+}
+@keyframes glass-reflection {
+  from { translate: -110% 0; }
+  to { translate: 110% 0; }
+}
+@keyframes service-turn {
+  from { rotate: -12deg; }
+  50% { rotate: 0deg; }
+  to { rotate: 12deg; }
+}
+@supports (animation-timeline: view()) {
+  .in-motion .blueprint {
+    view-timeline: --stack;
+  }
+  .in-motion .sheets i:first-child {
+    --offset: 52px;
+    --twist: 18deg;
+  }
+  .in-motion .sheets i:nth-child(2) {
+    --offset: 28px;
+    --twist: 9deg;
+  }
+  .in-motion .sheets i:not(:last-child) {
+    animation: assemble-stack linear both;
+    animation-timeline: --stack;
+    animation-range: entry 0% cover 42%;
+  }
+  .in-motion .sheets i:last-child {
+    overflow: hidden;
+  }
+  .in-motion .sheets i:last-child::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 28%, #ffffff4a 50%, transparent 64%);
+    animation: glass-reflection linear both;
+    animation-timeline: --stack;
+    animation-range: cover 18% cover 75%;
+  }
+  .in-motion .up-ico svg {
+    animation: service-turn linear both;
+    animation-timeline: view();
+  }
+}

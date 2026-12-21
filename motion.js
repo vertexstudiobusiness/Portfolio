@@ -333,7 +333,7 @@ function configure() {
   root.classList.toggle("in-motion", enabled);
   toggle.hidden = system.matches;
   toggle.setAttribute("aria-pressed", String(!enabled));
-  toggle.title = enabled ? "Reduce motion" : "Restore motion";
+  toggle.title = enabled ? "Pause scenes and motion" : "Resume scenes and motion";
   observer?.disconnect();
   rearm?.disconnect();
   if (enabled && Element.prototype.animate) {

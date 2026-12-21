@@ -150,6 +150,53 @@ function loadSky(scene) {
     return image;
   });
 }
+// One clock drives both the countdown ring and the scene change.
+const hero = document.querySelector(".hero");
+const ring = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+ring.setAttribute("viewBox", "0 0 40 40");
+ring.setAttribute("aria-hidden", "true");
+ring.innerHTML = '<circle cx="20" cy="20" r="17" pathLength="1"/>';
+let cycle;
+let onScreen = false;
+let holding = false;
+function scheduleScene() {
+  cycle?.cancel();
+  ring.remove();
+  if (!onScreen || holding || muted() || document.hidden || document.querySelector("dialog[open]")) return;
+  if (!ring.animate) return;
+  choices.children[index].append(ring);
+  cycle = ring.firstChild.animate(
+    [{ strokeDashoffset: "1" }, { strokeDashoffset: "0" }],
+    { duration: 10000, fill: "forwards" },
+  );
+  cycle.onfinish = () => {
+    if (cycle.playState === "finished") chooseScene((index + 1) % scenes.length, 1);
+  };
+}
+new IntersectionObserver(([entry]) => {
+  onScreen = entry.intersectionRatio >= 0.5;
+  scheduleScene();
+}, { threshold: 0.5 }).observe(hero);
+const dialogs = new MutationObserver(scheduleScene);
+for (const dialog of document.querySelectorAll("dialog")) {
+  dialogs.observe(dialog, { attributes: true, attributeFilter: ["open"] });
+}
+document.addEventListener("visibilitychange", scheduleScene);
+document.addEventListener("motionchange", scheduleScene);
+hero.addEventListener("pointerdown", () => {
+  holding = true;
+  scheduleScene();
+});
+function releaseScene() {
+  if (!holding) return;
+  holding = false;
+  scheduleScene();
+}
+window.addEventListener("pointerup", releaseScene);
+window.addEventListener("pointercancel", releaseScene);
+window.addEventListener("blur", releaseScene);
+hero.addEventListener("keydown", scheduleScene);
+
 function chooseScene(next, direction) {
   index = next;
   const scene = scenes[next];
@@ -164,6 +211,7 @@ function chooseScene(next, direction) {
   controls.querySelector("output").value = "0" + (next + 1) + " / 03";
   document.querySelector("#art-title").textContent = "0" + (next + 1) + " / " + scene.title;
   setGeometry?.(next, direction);
+  scheduleScene();
 }
 choices.hidden = false;
 for (const [i, button] of Array.from(choices.children).entries()) {

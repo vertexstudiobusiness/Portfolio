@@ -124,7 +124,7 @@
           <div class="brand-card">
             <svg class="mark" aria-hidden="true"><use href="#logo"></use></svg>
             <a class="wordmark" href=".">Vertex Studio</a>
-            <button type="button" class="motion-toggle" hidden aria-label="Reduce motion" aria-pressed="false" title="Reduce motion">
+            <button type="button" class="motion-toggle" hidden aria-label="Reduce motion and pause automatic scene changes" aria-pressed="false" title="Reduce motion">
               <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7">
                 <path d="M7 4.5v11m6-11v11" stroke-width="2.6"/><path d="M6 4l10 6-10 6z" stroke-linejoin="round"/>
               </svg>
@@ -206,7 +206,7 @@
           <div class="controls" hidden role="group" aria-label="Glass sculptures">
             <span id="rotate-help">
               <svg width="24" height="20" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M15 5c4 .4 7 2.3 7 5 0 2.9-4.5 5-10 5s-10-2.1-10-5c0-2.7 3-4.6 8-5M6 2l4 3-3 4"/><circle cx="12" cy="10" r="1.5" fill="currentColor"/></svg><span class="drag-hint">Drag to rotate</span><span class="key-hint">Arrow keys to rotate</span></span>
-            <output>01 / 03</output>
+            <output aria-live="off">01 / 03</output>
             <button aria-describedby="rotate-help" aria-label="Previous sculpture">←</button>
             <button aria-describedby="rotate-help" aria-label="Next sculpture">→</button>
           </div>
