@@ -115,8 +115,10 @@ void main(){
   c+=vec3(1.,.81,.5)*(.48*line(beam,.22)+.26*line(beam,.94))*(.5+.5*edge);
 
   float light=dot(c,vec3(.15,.62,.23));
-  if(finish==1) c=vec3(light*1.5,light*.87,light*.43)+.24*c.r;
-  if(finish==2) c=vec3(.97,1.,1.09)*light*1.2;
+  if(finish==1) c=vec3(light*1.54,light*.80,light*.31)+.24*c.r + vec3(.085,.018,.005);
+  if(finish==2) c=vec3(.97,.97,1.28)*light*1.22+vec3(.08,.015,.2)*line(l+.4,.5);
+  // Softbox glints follow the surface rather than the screen.
+  c+=vec3(.49,.48,.45)*pow(max(0.,dot(r,normalize(vec3(-.62,.78,.23)))),65.);
   color=vec4(c,1.);
 }`;
 
@@ -126,6 +128,61 @@ const controls = document.querySelector(".controls");
 const muted = () =>
   document.documentElement.classList.contains("motion-off") ||
   matchMedia("(prefers-reduced-motion: reduce)").matches;
+const scenes = [
+  { title: "Vertex", finish: "Jade", still: "loop.webp" },
+  { title: "Orbit", finish: "Amber", still: "amber-orbit.webp", sky: "ember.webp" },
+  { title: "Knot", finish: "Silver", still: "silver-knot.webp", sky: "polar.webp" },
+];
+const choices = document.querySelector(".landscapes");
+const still = model.querySelector("img");
+const skies = document.querySelectorAll(".sky");
+let index = 0;
+let setGeometry;
+function loadSky(scene) {
+  if (!scene.sky || scene.layers) return;
+  scene.layers = Array.from(skies, (sky) => {
+    const image = new Image();
+    image.alt = "";
+    image.decoding = "async";
+    image.fetchPriority = "low";
+    image.src = scene.sky;
+    sky.append(image);
+    return image;
+  });
+}
+function chooseScene(next, direction) {
+  index = next;
+  const scene = scenes[next];
+  loadSky(scene);
+  for (const item of scenes)
+    item.layers?.forEach((layer) => layer.classList.toggle("selected", item === scene));
+  document.documentElement.dataset.scene = next;
+  for (const [i, button] of Array.from(choices.children).entries())
+    button.setAttribute("aria-pressed", String(i === next));
+  if (!model.classList.contains("active")) still.src = scene.still;
+  still.alt = scene.title + " sculpture in " + scene.finish.toLowerCase() + " glass";
+  controls.querySelector("output").value = "0" + (next + 1) + " / 03";
+  document.querySelector("#art-title").textContent = "0" + (next + 1) + " / " + scene.title;
+  setGeometry?.(next, direction);
+}
+choices.hidden = false;
+for (const [i, button] of Array.from(choices.children).entries()) {
+  button.onclick = () => {
+    if (i !== index) chooseScene(i, i > index ? 1 : -1);
+  };
+}
+chooseScene(0, 1);
+if (!navigator.connection?.saveData) {
+  const preload = () => scenes.forEach(loadSky);
+  window.addEventListener(
+    "load",
+    () => {
+      if ("requestIdleCallback" in window) requestIdleCallback(preload, { timeout: 3500 });
+      else setTimeout(preload, 2400);
+    },
+    { once: true },
+  );
+}
 // Do not allocate a graphics context until motion is allowed.
 function start() {
   if (muted()) return;
@@ -175,7 +232,13 @@ function mount(gl) {
   const viewer = document.querySelector("#viewer");
   const exhibit = model.parentElement;
   const stage = viewer.querySelector(".stage");
-  const titles = ["Vertex", "Orbit", "Knot"];
+  const spin = viewer.querySelector(".spin");
+  const finishes = viewer.querySelectorAll("[data-finish]");
+  function autoRotate(on) {
+    spin.setAttribute("aria-pressed", String(on));
+    update();
+  }
+  spin.onclick = () => autoRotate(spin.getAttribute("aria-pressed") !== "true");
   let x = 0,
     y = 0,
     aimX = 0,
@@ -186,9 +249,8 @@ function mount(gl) {
     visible = false,
     frame = 0,
     last = 0;
-  let material = 0,
-    index = 0,
-    current = 0,
+  let material = index,
+    current = index,
     transition = 0,
     direction = 1;
   // Give the opening a small turn, then let the scene come to rest.
@@ -205,12 +267,21 @@ function mount(gl) {
     const active = !muted() && !gl.isContextLost();
     canvas.hidden = controls.hidden = expand.hidden = !active;
     model.classList.toggle("active", active);
-    if (!active && viewer.open) viewer.close();
+    if (!active) {
+      if (viewer.open) viewer.close();
+      if (still.getAttribute("src") !== scenes[index].still) still.src = scenes[index].still;
+    }
     if (!active || !visible || document.hidden) return;
     const size = Math.min(1280, Math.round(canvas.clientWidth * Math.min(devicePixelRatio, 2)));
     if (size === 0) return;
     if (canvas.width !== size || canvas.height !== size) canvas.width = canvas.height = size;
+    const spinning = viewer.open && spin.getAttribute("aria-pressed") === "true";
+    if (spinning && now - last < 32) {
+      update();
+      return;
+    }
     const dt = Math.min(64, now - last || 16);
+    if (spinning) aimX += dt * 0.00052;
     last = now;
     const goal = progressOnPage();
     const amount = drag ? 1 : 1 - Math.exp(-dt / 145);
@@ -238,7 +309,7 @@ function mount(gl) {
     gl.uniform1f(reveal, 1 - Math.pow(tilt, 4));
     gl.uniform2f(turn, x + direction * 1.85 * tilt * tilt * tilt, y);
     gl.drawElements(gl.TRIANGLES, indices.length, gl.UNSIGNED_SHORT, 0);
-    if (moving || journey !== goal || progress < 1) update();
+    if (spinning || moving || journey !== goal || progress < 1) update();
   }
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
@@ -257,6 +328,7 @@ function mount(gl) {
   canvas.addEventListener("webglcontextlost", update);
   canvas.onpointerdown = (e) => {
     if (!e.isPrimary || e.button !== 0) return;
+    if (viewer.open) autoRotate(false);
     canvas.setPointerCapture(e.pointerId);
     hoverX = hoverY = 0;
     drag = [e.clientX, e.clientY, x - 1.12 * journey, y - 1.38 * journey];
@@ -278,19 +350,22 @@ function mount(gl) {
     update();
   };
 
-  function label() {
-    controls.querySelector("output").value = "0" + (index + 1) + " / 03";
-    viewer.querySelector("#art-title").textContent = "0" + (index + 1) + "  /  " + titles[index];
+  function setFinish(next) {
+    material = next;
+    finishes.forEach((b, i) => b.setAttribute("aria-pressed", String(i === next)));
+    update();
   }
-  label();
+  setFinish(index);
+  setGeometry = (next, sign) => {
+    direction = sign;
+    aimX = aimY = hoverX = hoverY = 0;
+    transition = performance.now();
+    setFinish(next);
+  };
   controls.querySelectorAll("button").forEach((button, i) => {
     button.onclick = () => {
-      direction = i ? 1 : -1;
-      index = (index + direction + titles.length) % titles.length;
-      aimX = aimY = hoverX = hoverY = 0;
-      transition = performance.now();
-      label();
-      update();
+      const sign = i ? 1 : -1;
+      chooseScene((index + sign + scenes.length) % scenes.length, sign);
     };
     button.onkeydown = (e) => {
       if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) {
@@ -309,16 +384,12 @@ function mount(gl) {
   };
   viewer.querySelector(".exit").onclick = () => viewer.close();
   viewer.onclose = () => {
+    setFinish(index);
+    autoRotate(false);
     exhibit.prepend(model);
     exhibit.append(controls);
     if (!expand.hidden) expand.focus({ preventScroll: true });
     update();
   };
-  const finishes = viewer.querySelectorAll("[data-finish]");
-  for (const button of finishes)
-    button.onclick = () => {
-      material = Number(button.dataset.finish);
-      for (const other of finishes) other.setAttribute("aria-pressed", String(other === button));
-      update();
-    };
+  finishes.forEach((button, i) => (button.onclick = () => setFinish(i)));
 }

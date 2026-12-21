@@ -100,7 +100,7 @@ document.querySelectorAll("[data-service]").forEach((link) => {
       email: formData.get("email").trim(),
       phone: formData.get("phone").trim(),
       service: formData.get("service"),
-      message: formData.get("message").trim(),
+      message: [formData.get("message").trim(), formData.get("brief")].filter(Boolean).join("\n\n"),
     };
 
     errorMsg.hidden = true;

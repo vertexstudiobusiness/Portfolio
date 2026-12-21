@@ -143,6 +143,14 @@ function intro() {
     ],
     2110,
   );
+  for (const [i, button] of document.querySelectorAll(".landscapes button").entries()) {
+    play(
+      button,
+      [{ opacity: 0, scale: 0.45 }, { opacity: 1, scale: 1 }],
+      1000,
+      550 + i * 100,
+    );
+  }
   play(document.querySelector(".scroll"), [{ opacity: 0 }, { opacity: 1 }], 1450, 660);
 }
 
@@ -153,24 +161,24 @@ function cue(selector, kind) {
   document.querySelectorAll(selector).forEach((el) => cues.set(el, kind));
 }
 cue(".eyebrow,.up-head .up-plan-name,.card-category,.contact-email,.up-svc-note,.closing .foot-row", "line");
-cue("h2", "headline");
+cue("h2:not(#case-title)", "headline");
 cue(
   ".sub,.up-sub,.connect p,.step p,.card-desc,.closing .lede,.step-copy,.card-title,.step h3,.form-card h3",
   "copy",
 );
 cue("#portfolio .card-img", "project");
 cue(
-  ".up-badge,.card-tags .tag,.card-link,.closing .actions a,.up-cta,.btn-cta,.panel .actions a,.submit-row",
+  ".up-badge,.card-tags .tag,.inspect,.card-link,.closing .actions a,.up-cta,.btn-cta,.panel .actions a,.submit-row",
   "accent",
 );
 cue(
-  ".steps .step,.up-plan,.up-service,.up-meal,#ecommerce-plans article,#templates .panel,.project-note,.form-card",
+  ".steps .step,.up-plan,.up-service,.up-meal,#ecommerce-plans article,#templates .panel,.project-note,.form-card,.estimate",
   "panel",
 );
 cue(".well img,.contact-art,.up-ico,.step-number", "turn");
 cue(".up-price,.price", "price");
 cue(".up-price-rule", "rule");
-cue(".up-features li,.template-steps li,.field,#faq .item", "row");
+cue(".preferences > :is(label,fieldset,select),.up-features li,.template-steps li,.field,#faq .item", "row");
 
 // An entrance may move its own bounding box across the viewport edge.
 // Only re-arm it once it has fully passed a larger outer boundary.

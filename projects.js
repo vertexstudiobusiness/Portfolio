@@ -1,0 +1,191 @@
+// Keep the visible price cards and the form options as the source of truth.
+const $ = (selector) => document.querySelector(selector);
+const text = (card, selector) => card.querySelector(selector).textContent.trim();
+function packages(selector) {
+  return Array.from(document.querySelectorAll(selector), (card) => ({
+    title: text(card, "h3"),
+    price: text(card, ".up-price,.price"),
+    service: card.querySelector("[data-service]").dataset.service,
+  }));
+}
+function initPlanner() {
+  const planner = $("#planner");
+  const plans = packages(".up-plan");
+  const stores = packages("#ecommerce-plans .card");
+  const maintenance = packages(".up-meal");
+  const care = $("#care");
+  const slider = $("#quantity");
+  const upgrade = $("#upgrade");
+  const service = $("#f-service");
+  const brief = $("#brief");
+  const field = brief.querySelector("input");
+  const custom = { title: "Custom Project", price: "Request a quote", service: "Custom Project" };
+  const options = [
+    { tiers: plans, name: "Page", count: 3, limits: [3, 5, 8], extra: "Premium animations" },
+    { tiers: stores, name: "Product", count: 25, limits: [25, 100], extra: "Multi-currency support" },
+  ];
+  for (const item of maintenance) care.add(new Option(item.title + " · " + item.price, item.title));
+  let config, chosen, details;
+  function update() {
+    const store = $("[name=kind]:checked").value === "store";
+    const next = options[Number(store)];
+    if (config !== next) {
+      config = next;
+      slider.max = config.limits.at(-1) + 1;
+      slider.value = config.count;
+      upgrade.checked = !!config.upgrade;
+      $(".upgrade span").textContent = config.extra;
+      $("#unit").textContent = config.name + "s";
+      $("#plan-compare").href = store ? "#ecommerce-plans" : "#up-plans";
+    }
+    const n = (config.count = slider.valueAsNumber);
+    config.upgrade = upgrade.checked;
+    const quantity = n + (n === Number(slider.max) ? "+" : "");
+    const amount = quantity + " " + config.name.toLowerCase() + (n === 1 ? "" : "s");
+    slider.setAttribute("aria-valuetext", amount);
+    slider.style.setProperty("--fill", (100 * (n - 1)) / (slider.max - 1) + "%");
+    $("#qty").textContent = quantity;
+    let tier = config.limits.filter((limit) => n > limit).length;
+    if (config.upgrade) tier = Math.max(tier, 2);
+    chosen = config.tiers[tier] ?? custom;
+    const scope = amount + (config.upgrade ? " · " + config.extra : "");
+    const monthly = maintenance[care.selectedIndex - 1];
+    $("#recommendation").textContent = chosen.title;
+    $("#scope").textContent = scope;
+    $("#build-cost").textContent = chosen.price;
+    $("#care-cost").textContent = monthly ? "+ " + monthly.price : "";
+    details = [
+      store ? "Online store" : "Website",
+      scope,
+      chosen.title + " (" + chosen.price + ")",
+      care.value && care.value + " (" + monthly.price + ")",
+    ]
+      .filter(Boolean)
+      .join(" · ");
+    const stack = $(".sheets");
+    stack.style.setProperty("--space", 12 + 7 * tier + "px");
+    const image = stack.querySelector("img");
+    const src = ["loop.webp", "amber-orbit.webp", "silver-knot.webp", "wave.webp"][tier];
+    if (image.getAttribute("src") !== src) image.src = src;
+    stack.dataset.tier = tier;
+  }
+  function clearDetails() {
+    brief.hidden = field.disabled = true;
+    field.value = "";
+  }
+  service.addEventListener("input", clearDetails);
+  service.form.addEventListener("reset", clearDetails);
+  brief.querySelector("button").onclick = () => {
+    clearDetails();
+    service.focus();
+  };
+  $("#apply-plan").onclick = () => {
+    service.value = chosen.service;
+    service.dispatchEvent(new Event("input", { bubbles: true }));
+    brief.querySelector("p").textContent = details;
+    field.value = "Project plan — " + details;
+    brief.hidden = field.disabled = false;
+  };
+  planner.addEventListener("input", update);
+  update();
+  planner.hidden = false;
+  for (const [i, section] of ["#up-plans", "#ecommerce-plans"].entries()) {
+    const jump = document.createElement("a");
+    jump.href = "#planner";
+    jump.className = "plan-jump";
+    jump.textContent = i ? "Find my store package ↑" : "Find my website package ↑";
+    jump.onclick = () => {
+      planner.querySelectorAll("[name=kind]")[i].checked = true;
+      update();
+    };
+    $(section + " .up-head").append(jump);
+  }
+  const cta = $(".intro .talk");
+  cta.href = "#planner";
+  cta.firstChild.nodeValue = "Plan a project ";
+}
+initPlanner();
+
+// Pin coordinates are percentages of the two uncropped project previews.
+const notes = {
+  "portfolio-ark.jpg": [
+    [
+      43,
+      76,
+      "Type as architecture",
+      "The ARK lettering sits between the foreground grass and the gate. The name becomes part of the landscape.",
+    ],
+    [
+      81,
+      24,
+      "A second light source",
+      "The red moon picks up the colour of the lanterns and separates the roofline from the sky.",
+    ],
+    [
+      20,
+      27,
+      "Chapter navigation",
+      "A small chapter label shows where you are in the story. The top menu offers a shortcut to the work, process and contact sections.",
+    ],
+  ],
+  "portfolio-living.jpg": [
+    [
+      58,
+      43,
+      "Glass field notes",
+      "Rounded white cards frame close-ups of moss and water. Their pale surfaces keep the text legible over the moving terrain.",
+    ],
+    [
+      35,
+      74,
+      "A path through the scene",
+      "The ridge rises from the lower left and leads the eye from the headline towards the floating notes.",
+    ],
+    [
+      62,
+      17,
+      "A compact index",
+      "The navigation groups five chapters in a single pill, leaving the rest of the sky open around the headline.",
+    ],
+  ],
+};
+function initNotes() {
+  const dialog = $("#case-viewer");
+  if (!dialog.showModal) return;
+  const pins = $(".pins");
+  function openNotes(card, preview, points) {
+    const image = $(".case-art img");
+    image.src = preview.src;
+    image.alt = preview.alt;
+    $("#case-title").textContent = text(card, ".card-title").split(" — ")[0];
+    $(".case-live").href = card.querySelector(".card-link").href;
+    pins.replaceChildren();
+    for (const [i, [left, top, title, copy]] of points.entries()) {
+      const pin = document.createElement("button");
+      pin.style.left = left + "%";
+      pin.style.top = top + "%";
+      pin.textContent = i + 1;
+      pin.setAttribute("aria-label", i + 1 + ". " + title);
+      pin.onclick = () => {
+        for (const item of pins.children) item.setAttribute("aria-pressed", String(pin === item));
+        $(".case-caption strong").textContent = title;
+        $(".case-caption p").textContent = copy;
+      };
+      pins.append(pin);
+    }
+    pins.firstChild.click();
+    dialog.showModal();
+    dialog.scrollTop = 0;
+  }
+  $(".case-close").onclick = () => dialog.close();
+  for (const button of document.querySelectorAll(".inspect")) {
+    const card = button.closest("article");
+    const preview = card.querySelector("img");
+    const points = notes[preview.getAttribute("src")];
+    if (!points) continue;
+    button.hidden = false;
+    button.setAttribute("aria-label", "Design notes for " + text(card, ".card-title"));
+    button.onclick = () => openNotes(card, preview, points);
+  }
+}
+initNotes();
