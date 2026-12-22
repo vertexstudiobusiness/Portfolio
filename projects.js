@@ -65,26 +65,50 @@ function initPlanner() {
     const stack = $(".sheets");
     stack.style.setProperty("--space", 12 + 7 * tier + "px");
     const image = stack.querySelector("img");
-    const src = ["compact/loop.webp", "compact/amber-orbit.webp", "compact/silver-knot.webp", "wave.webp"][tier];
+    const src = ["compact/loop.webp", "compact/amber-orbit.webp", "compact/silver-knot.webp", "wave.webp"][
+      tier
+    ];
     if (image.getAttribute("src") !== src) image.src = src;
     stack.dataset.tier = tier;
   }
+  function attachDetails(summary, editLink) {
+    brief.querySelector("p").textContent = summary;
+    brief.querySelector("a").href = editLink;
+    field.value = "Project plan — " + summary;
+    brief.hidden = field.disabled = false;
+  }
+  const appOptions = $("#app-services fieldset");
+  function includeAppServices() {
+    const selected = Array.from(appOptions.querySelectorAll(":checked"), (input) => input.value);
+    if (selected.length) attachDetails(selected.join(" · "), "#app-services");
+    else clearDetails();
+  }
+  function clearAppOptions() {
+    for (const input of appOptions.querySelectorAll("input")) input.checked = false;
+  }
+  // Release the previous choices before the visitor starts planning another app.
+  service.form.addEventListener("enquirysent", clearAppOptions);
   function clearDetails() {
     brief.hidden = field.disabled = true;
     field.value = "";
   }
-  service.addEventListener("input", clearDetails);
+  service.addEventListener("input", () => {
+    if (service.value === "App Development") includeAppServices();
+    else clearDetails();
+  });
+  appOptions.addEventListener("change", () => {
+    if (service.value === "App Development") includeAppServices();
+  });
   service.form.addEventListener("reset", clearDetails);
   brief.querySelector("button").onclick = () => {
+    if (service.value === "App Development") clearAppOptions();
     clearDetails();
     service.focus();
   };
   $("#apply-plan").onclick = () => {
     service.value = chosen.service;
     service.dispatchEvent(new Event("input", { bubbles: true }));
-    brief.querySelector("p").textContent = details;
-    field.value = "Project plan — " + details;
-    brief.hidden = field.disabled = false;
+    attachDetails(details, "#planner");
   };
   planner.addEventListener("input", update);
   update();

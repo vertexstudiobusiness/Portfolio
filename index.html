@@ -106,23 +106,16 @@
 <script defer src="site.js"></script>
 <script type="module" src="projects.js"></script>
 <link rel="modulepreload" href="entrance.js">
+<link rel="modulepreload" href="passage.js">
 <script type="module" src="motion.js"></script>
 <script type="module" src="sculpture.js"></script>
 </head>
 <body>
   <div id="entrance" hidden>
-    <div class="passage" aria-hidden="true">
-      <div class="threshold">
-        <div class="gate"></div><div class="gate"></div>
-        <div class="seal"><img src="logo.svg" alt="">Vertex Studio</div>
-      </div>
-      <i class="arch" style="transform:translateZ(79vmin)"></i>
-      <i class="arch" style="transform:translateZ(51vmin)"></i>
-      <i class="arch" style="transform:translateZ(23vmin)"></i>
-      <i class="arch" style="transform:translateZ(-5vmin)"></i>
-      <i class="arch" style="transform:translateZ(-33vmin)"></i>
-      <i class="arch" style="transform:translateZ(-61vmin)"></i>
-      <i class="arch" style="transform:translateZ(-89vmin)"></i>
+    <canvas class="passage" aria-hidden="true"></canvas>
+    <div class="seal" aria-hidden="true">
+      <img src="logo.svg" alt="">
+      <span>Vertex Studio</span>
     </div>
     <button type="button">Skip intro <span aria-hidden="true">→</span></button>
   </div>
@@ -289,7 +282,7 @@
 
           <article class="card">
             <a class="card-img" href="https://eraryankumar.vercel.app/" target="_blank" rel="noopener">
-              <img src="portfolio-ark.jpg" width="942" height="592" decoding="async" srcset="compact/ark.webp 540w, portfolio-ark.jpg 942w" sizes="(max-width: 900px) 88vw, (max-width: 1460px) 43vw, 640px" alt="Preview of the UNIXARK Creation portfolio website — dark cinematic 3D scene with a red moon, torii gates and giant ARK lettering, designed and developed by Vertex Studio" loading="lazy">
+              <img src="portfolio-ark.jpg" width="942" height="592" decoding="async" srcset="compact/ark.webp 540w, portfolio-ark.jpg 942w" sizes="(max-width: 900px) 88vw, (max-width: 1460px) 43vw, 640px" alt="Preview of the UNIXARK Creation portfolio website — dark cinematic 3D scene with a red moon, torii gates and giant ARK lettering, designed and developed by Vertex Studio" loading="lazy" fetchpriority="low">
             </a>
             <div class="card-body">
               <p class="card-category">Portfolio / Personal Brand</p>
@@ -307,7 +300,7 @@
 
           <article class="card">
             <a class="card-img" href="https://jayprajapati-portfolio.onrender.com/" target="_blank" rel="noopener">
-              <img src="portfolio-living.jpg" width="927" height="592" decoding="async" srcset="compact/living.webp 540w, portfolio-living.jpg 927w" sizes="(max-width: 900px) 88vw, (max-width: 1460px) 43vw, 640px" alt="Preview of Jay Prajapati's 'living world' portfolio website — mossy 3D terrain on a purple night sky with floating glass field-note cards, designed and developed by Vertex Studio" loading="lazy">
+              <img src="portfolio-living.jpg" width="927" height="592" decoding="async" srcset="compact/living.webp 540w, portfolio-living.jpg 927w" sizes="(max-width: 900px) 88vw, (max-width: 1460px) 43vw, 640px" alt="Preview of Jay Prajapati's 'living world' portfolio website — mossy 3D terrain on a purple night sky with floating glass field-note cards, designed and developed by Vertex Studio" loading="lazy" fetchpriority="low">
             </a>
             <div class="card-body">
               <p class="card-category">Portfolio / Personal Brand</p>
@@ -352,17 +345,17 @@
         <h2 id="steps-h">How we build your website.</h2>
         <div class="step-grid">
           <article class="step">
-            <div class="well">01<img src="compact/loop.webp" loading="lazy" width="136" height="136" alt=""></div>
+            <div class="well">01<img src="compact/loop.webp" loading="lazy" fetchpriority="low" width="136" height="136" alt=""></div>
             <h3>Understand Your Vision</h3>
             <p>Every great website starts with a clear vision. We understand your business, goals, target audience, and requirements to plan the right digital solution.</p>
           </article>
           <article class="step">
-            <div class="well">02<img src="wave.webp" loading="lazy" width="136" height="136" alt=""></div>
+            <div class="well">02<img src="wave.webp" loading="lazy" fetchpriority="low" width="136" height="136" alt=""></div>
             <h3>Design &amp; Develop</h3>
             <p>We turn your ideas into reality with modern UI/UX, responsive layouts, and clean development to create a website that looks great and works smoothly across devices.</p>
           </article>
           <article class="step">
-            <div class="well">03<img src="compact/orbit.webp" loading="lazy" width="136" height="136" alt=""></div>
+            <div class="well">03<img src="compact/orbit.webp" loading="lazy" fetchpriority="low" width="136" height="136" alt=""></div>
             <h3>Launch &amp; Grow</h3>
             <p>We test, refine, and launch your website to get your business online. With post-launch support and optional digital services, we're here to help you keep moving forward.</p>
           </article>
@@ -388,7 +381,7 @@
         </div>
         <div class="estimate">
           <div class="blueprint" aria-hidden="true">
-            <div class="sheets"><i></i><i></i><i><b></b><img loading="lazy" src="loop.webp" width="110" height="110" alt=""></i></div>
+            <div class="sheets"><i></i><i></i><i><b></b><img loading="lazy" fetchpriority="low" src="loop.webp" width="110" height="110" alt=""></i></div>
           </div>
           <div role="status" aria-atomic="true">
             <p class="eyebrow">Suggested package</p>
@@ -427,7 +420,7 @@
 
           <!-- PACKAGE 1 — NORMAL -->
           <article class="up-card up-plan" id="plan-normal">
-            <h3 class="up-plan-name">Normal<img class="tier-art" src="compact/loop.webp" loading="lazy" width="64" height="64" alt=""></h3>
+            <h3 class="up-plan-name">Normal<img class="tier-art" src="compact/loop.webp" loading="lazy" fetchpriority="low" width="64" height="64" alt=""></h3>
             <p class="up-plan-desc">For a portfolio or a small business taking its first step online.</p>
             <p class="up-price"><span class="up-cur">₹</span><span class="up-amount">6,999</span></p>
             <hr class="up-price-rule">
@@ -451,7 +444,7 @@
           <!-- PACKAGE 2 — STANDARD -->
           <article class="up-card up-plan up-plan--featured" id="plan-standard">
             <p class="up-badge">Most Popular</p>
-            <h3 class="up-plan-name">Standard<img class="tier-art" src="compact/amber-orbit.webp" loading="lazy" width="64" height="64" alt=""></h3>
+            <h3 class="up-plan-name">Standard<img class="tier-art" src="compact/amber-orbit.webp" loading="lazy" fetchpriority="low" width="64" height="64" alt=""></h3>
             <p class="up-plan-desc">For growing businesses that need a custom look and enquiry forms.</p>
             <p class="up-price"><span class="up-cur">₹</span><span class="up-amount">9,999</span></p>
             <hr class="up-price-rule">
@@ -476,7 +469,7 @@
 
           <!-- PACKAGE 3 — ADVANCE -->
           <article class="up-card up-plan" id="plan-advance">
-            <h3 class="up-plan-name">Advance<img class="tier-art" src="compact/silver-knot.webp" loading="lazy" width="64" height="64" alt=""></h3>
+            <h3 class="up-plan-name">Advance<img class="tier-art" src="compact/silver-knot.webp" loading="lazy" fetchpriority="low" width="64" height="64" alt=""></h3>
             <p class="up-plan-desc">For a custom experience with rich motion and analytics.</p>
             <p class="up-price"><span class="up-cur">₹</span><span class="up-amount">12,999</span></p>
             <hr class="up-price-rule">
@@ -629,7 +622,7 @@
 
           <article class="card" id="plan-starter">
             <div class="card-body">
-              <h3 class="plan-name">Starter Shop<img class="tier-art" src="compact/loop.webp" loading="lazy" width="64" height="64" alt=""></h3>
+              <h3 class="plan-name">Starter Shop<img class="tier-art" src="compact/loop.webp" loading="lazy" fetchpriority="low" width="64" height="64" alt=""></h3>
               <p class="plan-desc">For boutiques launching a small product catalogue.</p>
               <p class="price"><span class="cur">₹</span><span class="amount">24,999</span></p>
               <hr class="up-price-rule">
@@ -647,7 +640,7 @@
 
           <article class="card" id="plan-professional">
             <div class="card-body">
-              <h3 class="plan-name">Professional Store<img class="tier-art" src="compact/amber-orbit.webp" loading="lazy" width="64" height="64" alt=""></h3>
+              <h3 class="plan-name">Professional Store<img class="tier-art" src="compact/amber-orbit.webp" loading="lazy" fetchpriority="low" width="64" height="64" alt=""></h3>
               <p class="plan-desc">For growing shops that need discounts and order management.</p>
               <p class="price"><span class="cur">₹</span><span class="amount">39,999</span></p>
               <hr class="up-price-rule">
@@ -666,7 +659,7 @@
 
           <article class="card" id="plan-enterprise">
             <div class="card-body">
-              <h3 class="plan-name">Advanced Enterprise<img class="tier-art" src="compact/silver-knot.webp" loading="lazy" width="64" height="64" alt=""></h3>
+              <h3 class="plan-name">Advanced Enterprise<img class="tier-art" src="compact/silver-knot.webp" loading="lazy" fetchpriority="low" width="64" height="64" alt=""></h3>
               <p class="plan-desc">For high-volume stores that need ERP or CRM integration.</p>
               <p class="price"><span class="cur">₹</span><span class="amount">59,999+</span></p>
               <hr class="up-price-rule">
@@ -705,7 +698,7 @@
             <div class="screen booking">
               <small>FIELD TRIPS</small>
               <strong>Find your escape</strong>
-              <div class="destination"><img src="compact/sunset.webp" loading="lazy" decoding="async" alt=""><b>Sunset kayak</b>Backwaters · 2 hours</div>
+              <div class="destination"><img src="compact/sunset.webp" loading="lazy" fetchpriority="low" decoding="async" alt=""><b>Sunset kayak</b>Backwaters · 2 hours</div>
               <b>Choose a day</b>
               <div class="dates"><span>Fri<b>16</b></span><span>Sat<b>17</b></span><span>Sun<b>18</b></span><span>Mon<b>19</b></span></div>
               <div class="mock-action">Reserve a spot</div>
@@ -713,7 +706,7 @@
             <div class="screen shop">
               <small>OBJECTS / 02</small>
               <strong>Studio editions</strong>
-              <div class="display-case"><img src="compact/amber-orbit.webp" width="170" height="170" loading="lazy" decoding="async" alt=""></div>
+              <div class="display-case"><img src="compact/amber-orbit.webp" width="170" height="170" loading="lazy" fetchpriority="low" decoding="async" alt=""></div>
               <b>Orbit sculpture</b>
               <span>Amber glass · 18 cm</span>
               <div class="mock-action">Add to bag</div>
@@ -740,9 +733,49 @@
             <p class="shop">Bring your catalogue, checkout and order tracking together so customers can shop on the go.</p>
             <p class="team">Give your team a shared view of tasks, approvals and reports wherever they work.</p>
           </div>
-          <a class="talk" href="#enquiry-form" data-service="App Development">Discuss your app <span aria-hidden="true">→</span></a>
+          <div class="app-actions">
+            <a class="talk" href="#enquiry-form" data-service="App Development">Discuss your app <span aria-hidden="true">→</span></a>
+            <a class="app-jump" href="#app-services">Explore services ↓</a>
+          </div>
           <small>Pricing depends on features and platforms.</small>
         </div>
+      </div>
+    </section>
+
+    <section id="app-services" aria-labelledby="services-title">
+      <div class="app-scope">
+        <p class="eyebrow">App development services</p>
+        <h2 id="services-title">What does your app need?</h2>
+        <fieldset>
+          <legend>Choose any services to include in your enquiry.</legend>
+          <div class="app-options">
+            <label class="app-option">
+              <input type="checkbox" value="Design &amp; prototyping" aria-labelledby="app-design">
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <path d="M4 29l20 11 20-11M4 22l20 11 20-11M4 15L24 4l20 11-20 11z"/>
+              </svg>
+              <strong id="app-design">Design &amp; prototyping</strong>
+              <span>Map the steps from first tap to checkout or booking. Try them in a clickable prototype.</span>
+            </label>
+            <label class="app-option">
+              <input type="checkbox" value="Mobile app development" aria-labelledby="app-build">
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <rect x="11" y="3" width="26" height="42" rx="6"/><path d="M21 8h6m-7 10-6 6 6 6m8 0 6-6-6-6m-6 15h4"/>
+              </svg>
+              <strong id="app-build">Mobile app development</strong>
+              <span>Build the core features of your app and connect them to your store, calendar or team tools.</span>
+            </label>
+            <label class="app-option">
+              <input type="checkbox" value="App improvements" aria-labelledby="app-refine">
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <path d="M5 38V10m0 28h38M11 29l10-10 6 6 15-16M31 9h11v11"/>
+              </svg>
+              <strong id="app-refine">App improvements</strong>
+              <span>Refine an existing app. Simplify sign-up, fix slow screens or add a feature customers need.</span>
+            </label>
+          </div>
+        </fieldset>
+        <a href="#enquiry-form" class="talk" data-service="App Development">Request an app quote <span aria-hidden="true">→</span></a>
       </div>
     </section>
 
@@ -863,7 +896,7 @@
           <p class="sub">Tell us about your project. If you picked a template, include its name or link and the changes you have in mind.</p>
 
           <a class="contact-email" href="mailto:vertexstudiobusiness5@gmail.com">Email Vertex Studio directly</a>
-          <img class="contact-art" loading="lazy" alt="" src="orbit.webp" width="420" height="420">
+          <img class="contact-art" loading="lazy" fetchpriority="low" alt="" src="orbit.webp" width="420" height="420">
         </div>
 
         <div class="form-card">
@@ -929,7 +962,7 @@
 
             <div class="field">
               <label for="f-message">Project Description <span class="req">*</span></label>
-              <textarea id="f-message" name="message" required placeholder="Tell us briefly about your business and website goals..."></textarea>
+              <textarea id="f-message" name="message" required placeholder="What would you like people to do on your website or app?"></textarea>
               <div class="error-msg">Please describe your project.</div>
             </div>
 

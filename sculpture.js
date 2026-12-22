@@ -174,6 +174,8 @@ function setPaused(paused) {
 }
 toggleCycle.onclick = () => setPaused(!cyclePaused);
 let onScreen = false;
+let intersects = false,
+  started = false;
 let holding = false;
 function scheduleScene() {
   clearTimeout(warmup);
@@ -203,10 +205,12 @@ function scheduleScene() {
 }
 new IntersectionObserver(
   ([entry]) => {
+    intersects = entry.isIntersecting;
     onScreen = entry.intersectionRatio >= 0.5;
+    start();
     scheduleScene();
   },
-  { threshold: 0.5 },
+  { threshold: [0, 0.5] },
 ).observe(hero);
 const dialogs = new MutationObserver(scheduleScene);
 for (const dialog of document.querySelectorAll("dialog")) {
@@ -260,7 +264,8 @@ function warmNext() {
 }
 // Do not allocate a graphics context until motion is allowed.
 function start() {
-  if (muted() || document.documentElement.classList.contains("entering")) return;
+  if (started || !intersects || muted() || document.documentElement.classList.contains("entering")) return;
+  started = true;
   document.removeEventListener("motionchange", start);
   document.removeEventListener("studioenter", start);
   try {
@@ -272,7 +277,6 @@ function start() {
 }
 document.addEventListener("motionchange", start);
 document.addEventListener("studioenter", start, { once: true });
-start();
 
 function mount(gl) {
   const program = gl.createProgram();
@@ -353,6 +357,22 @@ function mount(gl) {
   const progressOnPage = () => (viewer.open ? 0 : Math.max(0, Math.min(1, scrollY / opening.offsetHeight)));
   const limited = (navigator.deviceMemory ?? 8) <= 4 || navigator.connection?.saveData;
   const coarse = matchMedia("(pointer:coarse)");
+  // Use sustained frame times, not individual slow frames or long idle gaps.
+  // Recovery is deliberately slower to avoid repeatedly resizing the buffer.
+  let quality = 1,
+    slow = 0,
+    fast = 0;
+  function adapt(interval) {
+    slow = interval > 43 && interval < 175 ? slow + 1 : 0;
+    fast = interval > 0 && interval < 24 ? fast + 1 : 0;
+    if (slow === 8) {
+      quality = Math.max(0.64, quality * 0.8);
+      slow = 0;
+    } else if (fast === 90) {
+      quality = Math.min(1, quality + 0.12);
+      fast = 0;
+    }
+  }
   function paint(now) {
     frame = 0;
     const active = !muted() && !gl.isContextLost();
@@ -363,19 +383,19 @@ function mount(gl) {
       if (still.getAttribute("src") !== scenes[index].still) still.src = scenes[index].still;
     }
     if (!active || !visible || document.hidden) return;
-    // Bound fill rate on high-DPI touchscreens while retaining sharp glass edges.
-    const pixelRatio = Math.min(devicePixelRatio, limited ? 1.25 : coarse.matches ? 1.6 : 2);
-    const size = Math.min(
-      limited ? 720 : coarse.matches ? 960 : 1280,
-      Math.round(canvas.clientWidth * pixelRatio),
-    );
-    if (size === 0) return;
-    if (canvas.width !== size || canvas.height !== size) canvas.width = canvas.height = size;
     const spinning = viewer.open && spin.getAttribute("aria-pressed") === "true";
     if (spinning && now - last < 32) {
       update();
       return;
     }
+    adapt(now - last);
+    // Bound fill rate on high-DPI touchscreens while retaining sharp glass edges.
+    const pixelRatio = Math.min(devicePixelRatio, limited ? 1.25 : coarse.matches ? 1.6 : 2);
+    const size = Math.round(
+      quality * Math.min(limited ? 720 : coarse.matches ? 960 : 1280, canvas.clientWidth * pixelRatio),
+    );
+    if (size === 0) return;
+    if (canvas.width !== size || canvas.height !== size) canvas.width = canvas.height = size;
     const dt = Math.min(64, now - last || 16);
     if (spinning) aimX += dt * 0.00052;
     last = now;

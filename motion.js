@@ -63,28 +63,29 @@ function finishInside(el) {
 
 // Keep keyboard and touch destinations immediately usable even mid-animation.
 function settle(event) {
-  const target = event.target.closest("article,.item,.form-card,.panel,.actions,nav,button,a");
+  const target = event.target.closest("article,.app-option,.item,.form-card,.panel,.actions,nav,button,a");
   if (target) finishInside(target);
 }
 document.addEventListener("focusin", settle);
 document.addEventListener("pointerdown", settle);
 
-function intro() {
+function intro(docking = false) {
   const first = document.querySelector(".intro");
   const brand = document.querySelector(".brand-card .mark");
-  play(
-    brand,
-    [
-      { rotate: "-170deg", scale: 0.35, opacity: 0.1 },
-      { rotate: "0deg", scale: 1, opacity: 1 },
-    ],
-    1700,
-  );
+  if (!docking)
+    play(
+      brand,
+      [
+        { rotate: "-170deg", scale: 0.35, opacity: 0.1 },
+        { rotate: "0deg", scale: 1, opacity: 1 },
+      ],
+      1700,
+    );
   play(
     document.querySelector(".wordmark"),
     [{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 -5% 0 0)" }],
-    1300,
-    100,
+    docking ? 850 : 1300,
+    docking ? 880 : 100,
   );
   document.querySelectorAll(".top-nav a,.menu-btn,.motion-toggle").forEach((link, i) => {
     play(
@@ -176,7 +177,7 @@ cue(
   "accent",
 );
 cue(
-  ".steps .step,.up-plan,.up-service,.up-meal,#ecommerce-plans article,#templates .panel,.project-note,.form-card,.estimate",
+  ".app-option,.steps .step,.up-plan,.up-service,.up-meal,#ecommerce-plans article,#templates .panel,.project-note,.form-card,.estimate",
   "panel",
 );
 cue(".well img,.contact-art,.up-ico,.step-number", "turn");
@@ -357,6 +358,6 @@ toggle.addEventListener("click", () => {
   configure();
 });
 configure();
-setupEntrance(() => {
-  if (Element.prototype.animate) intro();
+setupEntrance((docking) => {
+  if (Element.prototype.animate) intro(docking);
 });

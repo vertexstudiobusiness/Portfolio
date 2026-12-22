@@ -123,6 +123,7 @@ document.querySelectorAll("[data-service]").forEach((link) => {
       const out = await res.json().catch(() => ({}));
       if (!res.ok || out.success !== true) throw new Error(out.message || "Submission failed");
       form.hidden = true;
+      form.dispatchEvent(new Event("enquirysent"));
       successMsg.classList.add("show");
       successMsg.focus();
     } catch (err) {
