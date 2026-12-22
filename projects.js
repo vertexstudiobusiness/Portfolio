@@ -65,7 +65,7 @@ function initPlanner() {
     const stack = $(".sheets");
     stack.style.setProperty("--space", 12 + 7 * tier + "px");
     const image = stack.querySelector("img");
-    const src = ["loop.webp", "amber-orbit.webp", "silver-knot.webp", "wave.webp"][tier];
+    const src = ["compact/loop.webp", "compact/amber-orbit.webp", "compact/silver-knot.webp", "wave.webp"][tier];
     if (image.getAttribute("src") !== src) image.src = src;
     stack.dataset.tier = tier;
   }

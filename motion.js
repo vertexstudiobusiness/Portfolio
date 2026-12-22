@@ -1,3 +1,4 @@
+import { setupEntrance } from "./entrance.js";
 // All text and actions start visible in the HTML. Animate only live elements,
 // and release their effects when they finish or move out of the viewport.
 const root = document.documentElement;
@@ -356,4 +357,6 @@ toggle.addEventListener("click", () => {
   configure();
 });
 configure();
-if (root.classList.contains("in-motion") && Element.prototype.animate) intro();
+setupEntrance(() => {
+  if (Element.prototype.animate) intro();
+});

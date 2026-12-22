@@ -1,24 +1,24 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Vertex Studio — Professional digital agency delivering high-performance websites, e-commerce solutions, UI/UX design, SEO, and AI integration for Indian businesses. Transparent pricing, proven process.">
+<meta name="description" content="Vertex Studio — Professional digital agency delivering high-performance websites, mobile apps, e-commerce solutions, UI/UX design, SEO, and AI integration for Indian businesses. Transparent pricing, proven process.">
 <meta name="theme-color" content="#051e2b">
-<link rel="icon" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="canonical" href="https://vertexstudio.in/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://vertexstudio.in/">
 <meta property="og:title" content="Vertex Studio — Digital Agency for Modern Businesses">
-<meta property="og:description" content="We transform ambitious ideas into powerful digital experiences. Website development, e-commerce, UI/UX, SEO, and AI integration. Transparent pricing.">
+<meta property="og:description" content="We transform ambitious ideas into powerful digital experiences. Web and mobile app development, e-commerce, UI/UX, SEO, and AI integration. Transparent pricing.">
 <meta property="og:image" content="https://vertexstudio.in/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Vertex Studio — Digital Agency for Modern Businesses">
-<meta name="twitter:description" content="We transform ambitious ideas into powerful digital experiences. Website development, e-commerce, UI/UX, SEO, and AI integration. Transparent pricing.">
+<meta name="twitter:description" content="We transform ambitious ideas into powerful digital experiences. Web and mobile app development, e-commerce, UI/UX, SEO, and AI integration. Transparent pricing.">
 <meta name="twitter:image" content="https://vertexstudio.in/og-image.jpg">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   "name": "Vertex Studio",
-  "description": "Professional digital agency delivering high-performance websites, e-commerce solutions, UI/UX design, SEO, and AI integration for Indian businesses.",
+  "description": "Professional digital agency delivering high-performance websites, mobile apps, e-commerce solutions, UI/UX design, SEO, and AI integration for Indian businesses.",
   "url": "https://vertexstudio.in/",
   "slogan": "Websites that feel alive.",
   "logo": "https://vertexstudio.in/logo.png",
@@ -100,13 +100,49 @@
 <link rel="stylesheet" href="motion.css">
 <link rel="stylesheet" href="experience.css">
 <link rel="stylesheet" href="pricing.css">
+<link rel="stylesheet" href="entrance.css">
+<link rel="stylesheet" href="apps.css">
 <script defer src="vendor/gsap-3.15.1.min.js"></script>
 <script defer src="site.js"></script>
 <script type="module" src="projects.js"></script>
+<link rel="modulepreload" href="entrance.js">
 <script type="module" src="motion.js"></script>
 <script type="module" src="sculpture.js"></script>
 </head>
 <body>
+  <div id="entrance" hidden>
+    <div class="passage" aria-hidden="true">
+      <div class="threshold">
+        <div class="gate"></div><div class="gate"></div>
+        <div class="seal"><img src="logo.svg" alt="">Vertex Studio</div>
+      </div>
+      <i class="arch" style="transform:translateZ(79vmin)"></i>
+      <i class="arch" style="transform:translateZ(51vmin)"></i>
+      <i class="arch" style="transform:translateZ(23vmin)"></i>
+      <i class="arch" style="transform:translateZ(-5vmin)"></i>
+      <i class="arch" style="transform:translateZ(-33vmin)"></i>
+      <i class="arch" style="transform:translateZ(-61vmin)"></i>
+      <i class="arch" style="transform:translateZ(-89vmin)"></i>
+    </div>
+    <button type="button">Skip intro <span aria-hidden="true">→</span></button>
+  </div>
+  <script>
+    // Show the first frame before deferred modules load. Fail open on slow connections.
+    (() => {
+      const portal = document.getElementById("entrance");
+      if (location.hash || scrollY || document.hidden || navigator.connection?.saveData ||
+          matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      try {
+        if (sessionStorage.getItem("vertex-entered") || localStorage.getItem("vertex-reduce-motion") === "yes") return;
+      } catch {}
+      portal.classList.add("primed");
+      const cancel = () => portal.classList.remove("primed");
+      for (const type of ["pointerdown", "keydown", "scroll"]) {
+        window.addEventListener(type, cancel, { once: true, passive: true });
+      }
+      setTimeout(cancel, 1500);
+    })();
+  </script>
   <a class="skip" href="#hero-h">Skip to content</a>
       <header class="head-wrap">
         <div class="site-head">
@@ -125,6 +161,7 @@
             <a href="#about">About</a>
             <a href="#up-plans">Packages</a>
             <a href="#ecommerce-plans">E-Commerce</a>
+            <a href="#apps">Apps</a>
             <a href="#templates">Templates</a>
           <a class="talk" href="#contact">Let’s talk <span aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 17 17 3M4 3h13v13"/></svg></span></a>
           </nav>
@@ -138,6 +175,7 @@
             <a href="#about">About & Process</a>
             <a href="#up-plans">Website Packages</a>
             <a href="#ecommerce-plans">E-Commerce</a>
+            <a href="#apps">Apps</a>
             <a href="#templates">Templates</a>
             <a href="#contact">Contact</a>
           </nav>
@@ -168,9 +206,9 @@
       <div class="sky" aria-hidden="true"></div>
       <section class="hero" aria-labelledby="hero-h">
         <div class="intro">
-          <div class="label"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 0v20M0 10h20M3 3l14 14M3 17 17 3"/></svg> Web design &amp; development</div>
+          <div class="label"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 0v20M0 10h20M3 3l14 14M3 17 17 3"/></svg> Web &amp; app development</div>
           <h1 id="hero-h"><span>Websites</span> <span>that feel</span> <span><em>alive.</em><svg class="spark" aria-hidden="true" viewBox="0 0 64 64" fill="currentColor"><path d="M32 0C34 23 41 30 64 32 41 34 34 41 32 64 30 41 23 34 0 32 23 30 30 23 32 0Z"/></svg></span></h1>
-          <p>We design and build portfolios, business websites and online stores. <a href="#up-plans">Websites from <strong>₹6,999</strong></a>.</p>
+          <p>We build portfolios, business websites, online stores and mobile apps. <a href="#up-plans">Websites from <strong>₹6,999</strong></a>.</p>
           <div class="actions">
             <a class="talk" href="#up-plans">View packages <span aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 17 17 3M4 3h13v13"/></svg></span></a>
             <a class="work" href="#portfolio">View work <span aria-hidden="true">↓</span></a>
@@ -186,9 +224,12 @@
                 <circle cx="-23" cy="300" r="4" fill="#adfff0"/>
               </g>
             </svg>
-            <img src="loop.webp" alt="A floating triangular loop of fluted teal glass" width="960" height="960">
+            <img src="compact/vertex.webp" decoding="async" alt="A floating triangular loop of fluted teal glass" width="960" height="960">
             <canvas aria-hidden="true"></canvas>
           </div>
+          <button class="replay" hidden type="button" aria-label="Replay intro" title="Replay intro">
+            <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9a7 7 0 1 1 2 6M3 3v6h6"/></svg><span>Replay intro</span>
+          </button>
           <button class="expand" hidden aria-haspopup="dialog" aria-label="Open 3D viewer" title="Open 3D viewer">
             <svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 7V2h5M13 2h5v5M18 13v5h-5M7 18H2v-5"/></svg>
           </button>
@@ -248,7 +289,7 @@
 
           <article class="card">
             <a class="card-img" href="https://eraryankumar.vercel.app/" target="_blank" rel="noopener">
-              <img src="portfolio-ark.jpg" alt="Preview of the UNIXARK Creation portfolio website — dark cinematic 3D scene with a red moon, torii gates and giant ARK lettering, designed and developed by Vertex Studio" loading="lazy">
+              <img src="portfolio-ark.jpg" width="942" height="592" decoding="async" srcset="compact/ark.webp 540w, portfolio-ark.jpg 942w" sizes="(max-width: 900px) 88vw, (max-width: 1460px) 43vw, 640px" alt="Preview of the UNIXARK Creation portfolio website — dark cinematic 3D scene with a red moon, torii gates and giant ARK lettering, designed and developed by Vertex Studio" loading="lazy">
             </a>
             <div class="card-body">
               <p class="card-category">Portfolio / Personal Brand</p>
@@ -266,7 +307,7 @@
 
           <article class="card">
             <a class="card-img" href="https://jayprajapati-portfolio.onrender.com/" target="_blank" rel="noopener">
-              <img src="portfolio-living.jpg" alt="Preview of Jay Prajapati's 'living world' portfolio website — mossy 3D terrain on a purple night sky with floating glass field-note cards, designed and developed by Vertex Studio" loading="lazy">
+              <img src="portfolio-living.jpg" width="927" height="592" decoding="async" srcset="compact/living.webp 540w, portfolio-living.jpg 927w" sizes="(max-width: 900px) 88vw, (max-width: 1460px) 43vw, 640px" alt="Preview of Jay Prajapati's 'living world' portfolio website — mossy 3D terrain on a purple night sky with floating glass field-note cards, designed and developed by Vertex Studio" loading="lazy">
             </a>
             <div class="card-body">
               <p class="card-category">Portfolio / Personal Brand</p>
@@ -311,7 +352,7 @@
         <h2 id="steps-h">How we build your website.</h2>
         <div class="step-grid">
           <article class="step">
-            <div class="well">01<img src="loop.webp" loading="lazy" width="136" height="136" alt=""></div>
+            <div class="well">01<img src="compact/loop.webp" loading="lazy" width="136" height="136" alt=""></div>
             <h3>Understand Your Vision</h3>
             <p>Every great website starts with a clear vision. We understand your business, goals, target audience, and requirements to plan the right digital solution.</p>
           </article>
@@ -321,7 +362,7 @@
             <p>We turn your ideas into reality with modern UI/UX, responsive layouts, and clean development to create a website that looks great and works smoothly across devices.</p>
           </article>
           <article class="step">
-            <div class="well">03<img src="orbit.webp" loading="lazy" width="136" height="136" alt=""></div>
+            <div class="well">03<img src="compact/orbit.webp" loading="lazy" width="136" height="136" alt=""></div>
             <h3>Launch &amp; Grow</h3>
             <p>We test, refine, and launch your website to get your business online. With post-launch support and optional digital services, we're here to help you keep moving forward.</p>
           </article>
@@ -379,13 +420,14 @@
         <nav class="price-links" aria-label="More pricing">
           <a href="#up-add-ons">Services</a>
           <a href="#up-maintenance">Maintenance</a>
+          <a href="#apps">Apps</a>
           <a href="#ecommerce-plans">Online stores</a>
         </nav>
         <div class="up-plan-grid">
 
           <!-- PACKAGE 1 — NORMAL -->
           <article class="up-card up-plan" id="plan-normal">
-            <h3 class="up-plan-name">Normal<img class="tier-art" src="loop.webp" loading="lazy" width="64" height="64" alt=""></h3>
+            <h3 class="up-plan-name">Normal<img class="tier-art" src="compact/loop.webp" loading="lazy" width="64" height="64" alt=""></h3>
             <p class="up-plan-desc">For a portfolio or a small business taking its first step online.</p>
             <p class="up-price"><span class="up-cur">₹</span><span class="up-amount">6,999</span></p>
             <hr class="up-price-rule">
@@ -409,7 +451,7 @@
           <!-- PACKAGE 2 — STANDARD -->
           <article class="up-card up-plan up-plan--featured" id="plan-standard">
             <p class="up-badge">Most Popular</p>
-            <h3 class="up-plan-name">Standard<img class="tier-art" src="amber-orbit.webp" loading="lazy" width="64" height="64" alt=""></h3>
+            <h3 class="up-plan-name">Standard<img class="tier-art" src="compact/amber-orbit.webp" loading="lazy" width="64" height="64" alt=""></h3>
             <p class="up-plan-desc">For growing businesses that need a custom look and enquiry forms.</p>
             <p class="up-price"><span class="up-cur">₹</span><span class="up-amount">9,999</span></p>
             <hr class="up-price-rule">
@@ -434,7 +476,7 @@
 
           <!-- PACKAGE 3 — ADVANCE -->
           <article class="up-card up-plan" id="plan-advance">
-            <h3 class="up-plan-name">Advance<img class="tier-art" src="silver-knot.webp" loading="lazy" width="64" height="64" alt=""></h3>
+            <h3 class="up-plan-name">Advance<img class="tier-art" src="compact/silver-knot.webp" loading="lazy" width="64" height="64" alt=""></h3>
             <p class="up-plan-desc">For a custom experience with rich motion and analytics.</p>
             <p class="up-price"><span class="up-cur">₹</span><span class="up-amount">12,999</span></p>
             <hr class="up-price-rule">
@@ -587,7 +629,7 @@
 
           <article class="card" id="plan-starter">
             <div class="card-body">
-              <h3 class="plan-name">Starter Shop<img class="tier-art" src="loop.webp" loading="lazy" width="64" height="64" alt=""></h3>
+              <h3 class="plan-name">Starter Shop<img class="tier-art" src="compact/loop.webp" loading="lazy" width="64" height="64" alt=""></h3>
               <p class="plan-desc">For boutiques launching a small product catalogue.</p>
               <p class="price"><span class="cur">₹</span><span class="amount">24,999</span></p>
               <hr class="up-price-rule">
@@ -605,7 +647,7 @@
 
           <article class="card" id="plan-professional">
             <div class="card-body">
-              <h3 class="plan-name">Professional Store<img class="tier-art" src="amber-orbit.webp" loading="lazy" width="64" height="64" alt=""></h3>
+              <h3 class="plan-name">Professional Store<img class="tier-art" src="compact/amber-orbit.webp" loading="lazy" width="64" height="64" alt=""></h3>
               <p class="plan-desc">For growing shops that need discounts and order management.</p>
               <p class="price"><span class="cur">₹</span><span class="amount">39,999</span></p>
               <hr class="up-price-rule">
@@ -624,7 +666,7 @@
 
           <article class="card" id="plan-enterprise">
             <div class="card-body">
-              <h3 class="plan-name">Advanced Enterprise<img class="tier-art" src="silver-knot.webp" loading="lazy" width="64" height="64" alt=""></h3>
+              <h3 class="plan-name">Advanced Enterprise<img class="tier-art" src="compact/silver-knot.webp" loading="lazy" width="64" height="64" alt=""></h3>
               <p class="plan-desc">For high-volume stores that need ERP or CRM integration.</p>
               <p class="price"><span class="cur">₹</span><span class="amount">59,999+</span></p>
               <hr class="up-price-rule">
@@ -640,6 +682,66 @@
             </div>
           </article>
 
+        </div>
+      </div>
+    </section>
+
+    <section id="apps" aria-labelledby="apps-h">
+      <div class="app-layout">
+        <div class="app-copy">
+          <p class="eyebrow">App development</p>
+          <h2 id="apps-h">Your business,<br><em>in their pocket.</em></h2>
+          <p>We design and build mobile apps around the tasks your customers and team do every day. Explore three example screens.</p>
+        </div>
+        <fieldset class="app-selector">
+          <legend class="sr-only">Choose an example app screen</legend>
+          <label><input type="radio" name="demo" value="booking" checked>Booking</label>
+          <label><input type="radio" name="demo" value="shop">Shopping</label>
+          <label><input type="radio" name="demo" value="team">Business</label>
+        </fieldset>
+        <div class="device-stage" aria-hidden="true">
+          <div class="handset">
+            <div class="system-bar">9:41 <i></i><svg viewBox="0 0 41 12" width="41" fill="currentColor"><path d="M0 7h3v4H0zm5-2h3v6H5zm5-2h3v8h-3zm5-2h3v10h-3zM24 2h14v9H24zm15 3h2v3h-2z"/></svg></div>
+            <div class="screen booking">
+              <small>FIELD TRIPS</small>
+              <strong>Find your escape</strong>
+              <div class="destination"><img src="compact/sunset.webp" loading="lazy" decoding="async" alt=""><b>Sunset kayak</b>Backwaters · 2 hours</div>
+              <b>Choose a day</b>
+              <div class="dates"><span>Fri<b>16</b></span><span>Sat<b>17</b></span><span>Sun<b>18</b></span><span>Mon<b>19</b></span></div>
+              <div class="mock-action">Reserve a spot</div>
+            </div>
+            <div class="screen shop">
+              <small>OBJECTS / 02</small>
+              <strong>Studio editions</strong>
+              <div class="display-case"><img src="compact/amber-orbit.webp" width="170" height="170" loading="lazy" decoding="async" alt=""></div>
+              <b>Orbit sculpture</b>
+              <span>Amber glass · 18 cm</span>
+              <div class="mock-action">Add to bag</div>
+            </div>
+            <div class="screen team">
+              <small>WORKSPACE</small>
+              <strong>Team overview</strong>
+              <div class="app-chart">Weekly activity
+                <svg viewBox="0 0 200 90" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round">
+                  <path d="M5 80H195M5 45H195M5 10H195" stroke-opacity=".18" stroke-width="1"/>
+                  <path d="M5 74Q18 69 29 53T62 47T92 38T123 26T156 40T195 8"/>
+                </svg>
+              </div>
+              <b>Today’s tasks</b>
+              <span>✓ &nbsp; Review project brief</span>
+              <span>○ &nbsp; Assign next steps</span>
+              <div class="mock-action">Open workspace</div>
+            </div>
+          </div>
+        </div>
+        <div class="app-details">
+          <div aria-live="polite">
+            <p class="booking">Let customers check availability, book a slot and get reminders without a phone call.</p>
+            <p class="shop">Bring your catalogue, checkout and order tracking together so customers can shop on the go.</p>
+            <p class="team">Give your team a shared view of tasks, approvals and reports wherever they work.</p>
+          </div>
+          <a class="talk" href="#enquiry-form" data-service="App Development">Discuss your app <span aria-hidden="true">→</span></a>
+          <small>Pricing depends on features and platforms.</small>
         </div>
       </div>
     </section>
@@ -807,6 +909,7 @@
                 <option value="E-Commerce Starter (₹24,999)">E-Commerce Starter — ₹24,999</option>
                 <option value="E-Commerce Professional (₹39,999)">E-Commerce Professional — ₹39,999</option>
                 <option value="E-Commerce Enterprise (₹59,999+)">E-Commerce Enterprise — ₹59,999+</option>
+                <option value="App Development">App Development — Custom quote</option>
                 <option value="Website Redesign">Website Redesign (₹5,999+)</option>
                 <option value="E-commerce Development">E-commerce Development</option>
                 <option value="UI/UX Design">UI/UX Design</option>
@@ -863,6 +966,7 @@
           <a href="#up-plans">Packages</a>
           <a href="#up-add-ons">Services</a>
           <a href="#up-maintenance">Maintenance</a>
+          <a href="#apps">Apps</a>
           <a href="#about">Process</a>
         </nav>
       </div>

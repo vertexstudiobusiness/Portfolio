@@ -1,0 +1,204 @@
+#entrance {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  overflow: hidden;
+  perspective: 95vmin;
+  color: #effefa;
+  isolation: isolate;
+}
+#entrance.primed {
+  display: block;
+  background: #031820;
+}
+#entrance.primed .passage {
+  transform: translateZ(-6vmin) rotateZ(-4deg);
+}
+#entrance.primed .seal {
+  transform: rotateY(-32deg);
+  opacity: 0.8;
+}
+.passage {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.arch,
+.threshold {
+  position: absolute;
+  width: 112vmin;
+  height: 86vmin;
+  top: calc(50% - 43vmin);
+  left: calc(50% - 56vmin);
+}
+.arch {
+  border-radius: 21vmin 21vmin 5vmin 5vmin;
+  border: 0.32vmin solid #64e8d6;
+  box-shadow:
+    inset 0 0 1.4vmin #54ffde9c,
+    0 0 0.7vmin #a6fffa,
+    0 0 3vmin #18ecdab0,
+    0 0 0 1vmin #0b4b52,
+    0 0 0 1.2vmin #528789,
+    0 0 0 2vmin #06202b,
+    0 0 0 2.1vmin #487279,
+    0 0 0 3vmin #0b333d,
+    0 0 0 3.3vmin #011117,
+    0 0 0 6vmin #05202a,
+    0 0 0 6.15vmin #0e4653,
+    0 0 0 26vmin #02151f;
+}
+.arch:nth-of-type(3n) {
+  border-color: #ffd187;
+}
+.arch:after {
+  content: "";
+  position: absolute;
+  inset: 99.8% 2% auto;
+  height: 28vmin;
+  transform-origin: top;
+  transform: rotateX(-90deg);
+  background:
+    linear-gradient(
+      90deg,
+      #03202d 4%,
+      #ebba7f 4.3%,
+      #134d58 5%,
+      transparent 9% 91%,
+      #134d58 95%,
+      #ebba7f 95.7%,
+      #03202d 96%
+    ),
+    linear-gradient(#97fff0, #126062 3%, #091e28 33%, #020b12);
+}
+.threshold {
+  transform: translateZ(-102vmin);
+  display: flex;
+  align-items: stretch;
+  width: 148vmin;
+  height: 116vmin;
+  top: calc(50% - 58vmin);
+  left: calc(50% - 74vmin);
+}
+.gate {
+  width: 50%;
+  background:
+    repeating-linear-gradient(90deg, #fff1 0 0.12vmin, transparent 0.15vmin 1.2vmin),
+    radial-gradient(ellipse at right, #19817b99, transparent 70%), #031823;
+  box-shadow: inset 0 0 3vmin #05151b;
+  border-right: 0.16vmin solid #b0ffef;
+}
+.gate:nth-child(2) {
+  transform: scaleX(-1);
+}
+.seal {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5vmin;
+  font: 700 7vmin/1 var(--sans);
+  letter-spacing: -0.06em;
+  text-shadow: 0 1vmin 2vmin #00161e;
+}
+.seal img {
+  width: 24vmin;
+  height: 24vmin;
+  filter: drop-shadow(0 1vmin 3vmin #00131c);
+}
+#entrance:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse, transparent 35%, #00111c73 74%, #010c15e0);
+}
+#entrance button,
+.replay {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  padding: 0 18px;
+  min-height: 44px;
+  border-radius: 30px;
+  border: var(--rim);
+  background: #04131ebf;
+  color: white;
+  font: 600 14px var(--sans);
+  position: absolute;
+  z-index: 2;
+}
+#entrance button {
+  right: 5%;
+  bottom: max(5%, env(safe-area-inset-bottom));
+}
+.replay {
+  right: 58px;
+  top: calc(var(--head) + 31px);
+}
+.replay[hidden] {
+  display: none;
+}
+.replay:hover,
+#entrance button:hover {
+  background: var(--mint);
+  color: var(--ink);
+}
+@media (max-width: 760px) {
+  .replay {
+    top: 8px;
+    right: auto;
+    left: -2%;
+    padding: 0;
+    width: 44px;
+    justify-content: center;
+  }
+  .replay span {
+    display: none;
+  }
+}
+.arch:before {
+  content: "";
+  position: absolute;
+  top: -1vmin;
+  left: 39%;
+  width: 22%;
+  height: 0.78vmin;
+  border-radius: 2vmin;
+  background: #e6fffa;
+  box-shadow:
+    0 0 2vmin 0.3vmin #82ffeb,
+    0 0 6vmin 1vmin #3ad7b5b3,
+    0 87vmin 1vmin #13d7bd;
+}
+.passage {
+  will-change: transform;
+}
+.arch,
+.gate {
+  will-change: transform;
+}
+@media (min-width: 761px) {
+  .replay {
+    top: auto;
+    right: auto;
+    left: 202px;
+    bottom: clamp(25px, 5svh, 58px);
+    padding: 0 13px;
+    font-size: 13px;
+  }
+}
+@media (min-width: 761px) and (max-width: 980px) {
+  .replay {
+    width: 44px;
+    padding: 0;
+    justify-content: center;
+    left: 182px;
+  }
+  .replay span {
+    display: none;
+  }
+}

@@ -133,7 +133,7 @@ const muted = () =>
   document.documentElement.classList.contains("motion-off") ||
   matchMedia("(prefers-reduced-motion: reduce)").matches;
 const scenes = [
-  { title: "Vertex", finish: "Jade", still: "loop.webp" },
+  { title: "Vertex", finish: "Jade", still: "compact/vertex.webp" },
   { title: "Orbit", finish: "Amber", still: "amber-orbit.webp", sky: "ember.webp" },
   { title: "Knot", finish: "Silver", still: "silver-knot.webp", sky: "polar.webp" },
 ];
@@ -160,26 +160,29 @@ const ring = document.createElementNS("http://www.w3.org/2000/svg", "svg");
 ring.setAttribute("viewBox", "0 0 40 40");
 ring.setAttribute("aria-hidden", "true");
 ring.innerHTML = '<circle cx="20" cy="20" r="17" pathLength="1"/>';
-let cycle;
+let cycle, warmup;
 const toggleCycle = document.querySelector(".cycle-toggle");
-let cyclePaused = false;
-toggleCycle.onclick = () => {
-  cyclePaused = !cyclePaused;
+let cyclePaused = !!navigator.connection?.saveData;
+function setPaused(paused) {
+  cyclePaused = paused;
   toggleCycle.classList.toggle("paused", cyclePaused);
   toggleCycle.setAttribute(
     "aria-label",
     cyclePaused ? "Resume automatic scene changes" : "Pause automatic scene changes",
   );
   scheduleScene();
-};
+}
+toggleCycle.onclick = () => setPaused(!cyclePaused);
 let onScreen = false;
 let holding = false;
 function scheduleScene() {
+  clearTimeout(warmup);
   cycle?.cancel();
   ring.remove();
   toggleCycle.hidden = muted() || !ring.animate;
   if (
     !onScreen ||
+    document.documentElement.classList.contains("entering") ||
     holding ||
     cyclePaused ||
     muted() ||
@@ -188,6 +191,7 @@ function scheduleScene() {
   )
     return;
   if (!ring.animate) return;
+  if (!navigator.connection?.saveData) warmNext();
   choices.children[index].append(ring);
   cycle = ring.firstChild.animate([{ strokeDashoffset: "1" }, { strokeDashoffset: "0" }], {
     duration: 10000,
@@ -210,6 +214,7 @@ for (const dialog of document.querySelectorAll("dialog")) {
 }
 document.addEventListener("visibilitychange", scheduleScene);
 document.addEventListener("motionchange", scheduleScene);
+document.addEventListener("studioenter", scheduleScene);
 hero.addEventListener("pointerdown", () => {
   holding = true;
   scheduleScene();
@@ -247,22 +252,17 @@ for (const [i, button] of Array.from(choices.children).entries()) {
     if (i !== index) chooseScene(i, i > index ? 1 : -1);
   };
 }
+setPaused(cyclePaused);
 chooseScene(0, 1);
-if (!navigator.connection?.saveData) {
-  const preload = () => scenes.forEach(loadSky);
-  window.addEventListener(
-    "load",
-    () => {
-      if ("requestIdleCallback" in window) requestIdleCallback(preload, { timeout: 3500 });
-      else setTimeout(preload, 2400);
-    },
-    { once: true },
-  );
+// Fetch only the upcoming landscape, and only while the hero is in use.
+function warmNext() {
+  warmup = setTimeout(() => loadSky(scenes[(index + 1) % scenes.length]), 5500);
 }
 // Do not allocate a graphics context until motion is allowed.
 function start() {
-  if (muted()) return;
+  if (muted() || document.documentElement.classList.contains("entering")) return;
   document.removeEventListener("motionchange", start);
+  document.removeEventListener("studioenter", start);
   try {
     const gl = canvas.getContext("webgl2", { alpha: true, antialias: true });
     if (gl) mount(gl);
@@ -271,6 +271,7 @@ function start() {
   }
 }
 document.addEventListener("motionchange", start);
+document.addEventListener("studioenter", start, { once: true });
 start();
 
 function mount(gl) {
@@ -350,6 +351,8 @@ function mount(gl) {
   let journey = 0;
   const opening = document.querySelector(".opening");
   const progressOnPage = () => (viewer.open ? 0 : Math.max(0, Math.min(1, scrollY / opening.offsetHeight)));
+  const limited = (navigator.deviceMemory ?? 8) <= 4 || navigator.connection?.saveData;
+  const coarse = matchMedia("(pointer:coarse)");
   function paint(now) {
     frame = 0;
     const active = !muted() && !gl.isContextLost();
@@ -360,7 +363,12 @@ function mount(gl) {
       if (still.getAttribute("src") !== scenes[index].still) still.src = scenes[index].still;
     }
     if (!active || !visible || document.hidden) return;
-    const size = Math.min(1280, Math.round(canvas.clientWidth * Math.min(devicePixelRatio, 2)));
+    // Bound fill rate on high-DPI touchscreens while retaining sharp glass edges.
+    const pixelRatio = Math.min(devicePixelRatio, limited ? 1.25 : coarse.matches ? 1.6 : 2);
+    const size = Math.min(
+      limited ? 720 : coarse.matches ? 960 : 1280,
+      Math.round(canvas.clientWidth * pixelRatio),
+    );
     if (size === 0) return;
     if (canvas.width !== size || canvas.height !== size) canvas.width = canvas.height = size;
     const spinning = viewer.open && spin.getAttribute("aria-pressed") === "true";

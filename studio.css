@@ -889,7 +889,7 @@ button:focus-visible {
 #portfolio .project-note {
   background:
     linear-gradient(95deg, #0a2427 58%, transparent),
-    url(orbit.webp) 97% 55%/30% auto no-repeat;
+    url(compact/orbit.webp) 97% 55%/30% auto no-repeat;
 }
 #portfolio .project-note .card-body {
   max-width: 66%;
