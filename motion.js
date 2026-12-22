@@ -146,7 +146,10 @@ function intro() {
   for (const [i, button] of document.querySelectorAll(".landscapes button").entries()) {
     play(
       button,
-      [{ opacity: 0, scale: 0.45 }, { opacity: 1, scale: 1 }],
+      [
+        { opacity: 0, scale: 0.45 },
+        { opacity: 1, scale: 1 },
+      ],
       1000,
       550 + i * 100,
     );
@@ -168,7 +171,7 @@ cue(
 );
 cue("#portfolio .card-img", "project");
 cue(
-  ".up-badge,.card-tags .tag,.inspect,.card-link,.closing .actions a,.up-cta,.btn-cta,.panel .actions a,.submit-row",
+  ".up-badge,.price-links a,.card-tags .tag,.inspect,.card-link,.closing .actions a,.up-cta,.btn-cta,.panel .actions a,.submit-row",
   "accent",
 );
 cue(
@@ -178,7 +181,10 @@ cue(
 cue(".well img,.contact-art,.up-ico,.step-number", "turn");
 cue(".up-price,.price", "price");
 cue(".up-price-rule", "rule");
-cue(".preferences > :is(label,fieldset,select),.up-features li,.template-steps li,.field,#faq .item", "row");
+cue(
+  ".preferences > :is(label,fieldset,select), .price-index a,.up-features li,.template-steps li,.field,#faq .item",
+  "row",
+);
 
 // An entrance may move its own bounding box across the viewport edge.
 // Only re-arm it once it has fully passed a larger outer boundary.

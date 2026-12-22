@@ -1,0 +1,380 @@
+/* Shared comparison layout for websites and stores. */
+#unixark-pricing :is(#up-plans, #up-add-ons, #up-maintenance, #ecommerce-plans) {
+  padding: clamp(60px, 7.2vw, 116px) 5%;
+}
+#up-plans,
+#ecommerce-plans {
+  background: var(--paper);
+}
+#unixark-pricing #up-add-ons {
+  background: #e0f1ee;
+}
+#unixark-pricing #up-maintenance {
+  background: var(--deep);
+}
+#unixark-pricing #ecommerce-plans {
+  background: #f3f7fc;
+}
+#unixark-pricing :is(.up-wrap, #ecommerce-plans .wrap) {
+  max-width: 1230px;
+}
+#unixark-pricing :is(#up-plans, #up-add-ons, #up-maintenance, #ecommerce-plans) .up-head {
+  max-width: none;
+  text-align: left;
+  position: relative;
+  margin-bottom: 38px;
+}
+#unixark-pricing :is(.up-packages, .up-services, .up-maint) .up-head h2 {
+  margin: 12px 0;
+  font-weight: 600;
+  font-size: clamp(35px, 4.2vw, 64px);
+  letter-spacing: -0.065em;
+}
+#unixark-pricing .up-head :is(.up-sub, .sub) {
+  max-width: 50em;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+}
+#unixark-pricing .up-head .plan-jump {
+  border-radius: 36px;
+  border: 1px solid #00665e55;
+  padding: 0 19px;
+  min-height: 48px;
+  text-decoration: none;
+  font-size: 14px;
+}
+#unixark-pricing .up-head .plan-jump:hover {
+  background: #c9f4e7;
+}
+@media (min-width: 960px) {
+  #unixark-pricing .up-head:has(.plan-jump) {
+    padding-right: 245px;
+  }
+  .plan-jump {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+  }
+}
+.price-links {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: -12px 0 44px;
+}
+.price-links a {
+  display: flex;
+  align-items: center;
+  padding: 0 17px;
+  min-height: 44px;
+  color: var(--ink);
+  background: #08232e0b;
+  border-radius: 28px;
+  font: 600 14px var(--sans);
+}
+.price-links a:hover {
+  color: white;
+  background: var(--lagoon);
+}
+#unixark-pricing :is(.up-plan-grid, #ecommerce-plans .grid) {
+  display: grid;
+  gap: clamp(14px, 1.6vw, 26px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+}
+#unixark-pricing :is(.up-plan, #ecommerce-plans .card) {
+  --accent: var(--lagoon);
+  --line: #0c493e30;
+  --button: var(--deep);
+  --button-text: white;
+  background: white;
+  border: 1px solid #13394520;
+  border-radius: 26px;
+  box-shadow:
+    0 4px 0 #08232e08,
+    0 22px 44px -32px #08232e52;
+  order: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  color: var(--ink);
+}
+#unixark-pricing :is(.up-plan--featured, #ecommerce-plans .card:nth-child(2)) {
+  --accent: var(--mint);
+  --line: #d2ffed47;
+  --ink-display: white;
+  --ink-2: #d3e7eb;
+  --button: var(--mint);
+  --button-text: var(--deep);
+  background: var(--deep);
+  color: white;
+  box-shadow: 0 28px 48px -26px #031f3299;
+}
+#unixark-pricing .up-badge {
+  margin: 0;
+  color: var(--deep);
+  background: var(--gold);
+  padding: 8px 18px;
+  line-height: 1.1;
+}
+#unixark-pricing :is(.up-plan, #ecommerce-plans .card-body) {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: clamp(22px, 2.2vw, 34px);
+}
+#unixark-pricing :is(.up-plan, #ecommerce-plans) h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font: 700 clamp(21px, 1.8vw, 28px)/1.13 var(--sans);
+  text-transform: none;
+  color: inherit;
+  letter-spacing: -0.045em;
+  min-height: 66px;
+}
+#unixark-pricing :is(.up-plan, #ecommerce-plans) h3 .tier-art {
+  width: 64px;
+  flex: none;
+  height: 64px;
+  object-fit: contain;
+  filter: drop-shadow(0 7px 5px #001c2930);
+}
+#unixark-pricing :is(.up-plan-desc, .plan-desc) {
+  margin: 14px 0 0;
+  min-height: 4.65em;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+#unixark-pricing :is(.up-plan, #ecommerce-plans) :is(.up-price, .price) {
+  margin-top: 12px;
+}
+#unixark-pricing :is(.up-plan, #ecommerce-plans) :is(.up-cur, .cur) {
+  font-size: 22px;
+  transform: translateY(-0.45em);
+  color: var(--accent);
+}
+#unixark-pricing :is(.up-plan, #ecommerce-plans) :is(.up-amount, .amount) {
+  font-size: clamp(38px, 3.25vw, 50px);
+  letter-spacing: -0.06em;
+  color: var(--ink-display);
+}
+#unixark-pricing .up-price-rule {
+  border-top: 1px solid var(--line);
+}
+#unixark-pricing .up-features {
+  margin: 22px 0 26px;
+  gap: 11px;
+}
+#unixark-pricing .up-features li {
+  padding-left: 25px;
+  line-height: 1.48;
+  font-size: 14px;
+}
+#unixark-pricing .up-features li:first-child {
+  font-weight: 800;
+  color: inherit;
+}
+#unixark-pricing .up-features li::before {
+  width: 16px;
+  height: 16px;
+  top: 2px;
+  background: var(--accent);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8l4 4 8-9' fill='none' stroke='black' stroke-linejoin='round' stroke-width='2'/%3E%3C/svg%3E")
+    center/contain;
+}
+#unixark-pricing .up-cta {
+  margin-top: auto;
+}
+#unixark-pricing :is(.up-plan .up-btn, #ecommerce-plans .btn-cta) {
+  width: 100%;
+  background: var(--button);
+  color: var(--button-text);
+  font-weight: 700;
+  margin-top: auto;
+  min-height: 50px;
+  border: 0;
+  padding-inline: 10px;
+}
+#unixark-pricing :is(.up-plan .up-btn, #ecommerce-plans .btn-cta):hover {
+  background: var(--gold);
+  color: var(--ink);
+  opacity: 1;
+}
+
+/* Service tiles and the monthly care glass panel. */
+#unixark-pricing .up-service:not(.custom) {
+  background: white;
+}
+#unixark-pricing .up-service.custom {
+  background: var(--deep);
+}
+#unixark-pricing .up-service:not(.custom) .up-ico {
+  color: var(--lagoon);
+  background: #d5f8ee;
+  border: 0;
+  box-shadow: none;
+}
+#unixark-pricing .up-svc-price {
+  font-size: 21px;
+  letter-spacing: -0.04em;
+}
+#unixark-pricing .up-meal {
+  border-radius: 20px;
+  border: 1px solid #cffff63b;
+  background: linear-gradient(120deg, #c1fffa1c, #ffffff06);
+  box-shadow:
+    inset 0 1px #ffffff2b,
+    0 12px 24px #01121933;
+  backdrop-filter: blur(14px);
+}
+#unixark-pricing .up-meal:hover {
+  background: #11505d;
+}
+#unixark-pricing .up-meal .up-cur {
+  color: var(--mint);
+}
+#unixark-pricing .up-meal h3 {
+  font-size: 19px;
+}
+#unixark-pricing .up-maint .up-per {
+  color: #c8dedd;
+}
+@media (max-width: 1050px) {
+  #unixark-pricing :is(.up-plan, #ecommerce-plans .card-body) {
+    padding: 22px 16px;
+  }
+  #unixark-pricing :is(.up-plan, #ecommerce-plans) h3 .tier-art {
+    width: 48px;
+  }
+  #unixark-pricing :is(.up-plan-desc, .plan-desc) {
+    min-height: 6.2em;
+  }
+  #unixark-pricing .up-maint-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 880px) {
+  #unixark-pricing :is(.up-plan-grid, #ecommerce-plans .grid) {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  #unixark-pricing :is(.up-plan, #ecommerce-plans .card-body) {
+    padding: 24px;
+  }
+  #unixark-pricing :is(.up-plan-desc, .plan-desc) {
+    min-height: 0;
+    margin-top: 6px;
+  }
+  #unixark-pricing :is(.up-plan, #ecommerce-plans) h3 .tier-art {
+    width: 60px;
+  }
+  #unixark-pricing :is(.up-plan, #ecommerce-plans) h3 {
+    font-size: 25px;
+  }
+  #unixark-pricing :is(.up-plan, #ecommerce-plans) :is(.up-price, .price) {
+    margin-top: 21px;
+  }
+  #unixark-pricing .up-head .plan-jump {
+    margin-top: 18px;
+  }
+}
+@media (min-width: 620px) and (max-width: 880px) {
+  #unixark-pricing .up-features {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 20px;
+  }
+}
+@media (max-width: 560px) {
+  #unixark-pricing .up-maint-grid {
+    grid-template-columns: 1fr;
+  }
+  #unixark-pricing .up-meal {
+    gap: 14px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  #unixark-pricing .up-meal h3 {
+    text-decoration: none;
+  }
+  #unixark-pricing .up-meal h3 a:before {
+    display: block;
+  }
+  .price-links a {
+    padding: 0 10px;
+    font-size: 13px;
+  }
+}
+
+.price-index {
+  display: none;
+}
+#unixark-pricing article[id] {
+  scroll-margin-top: 110px;
+}
+@media (max-width: 880px) {
+  .price-index {
+    display: block;
+    border: 1px solid #0c493e25;
+    background: #ffffffad;
+    border-radius: 18px;
+    margin: 0 0 28px;
+    box-shadow:
+      inset 0 1px white,
+      0 12px 25px -20px #08232e42;
+  }
+  .price-index a {
+    padding: 14px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 3px 12px;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--lagoon);
+  }
+  .price-index a + a {
+    border-top: 1px solid #0c493e21;
+  }
+  .price-index strong {
+    color: var(--ink);
+  }
+  .price-index span {
+    grid-area: 2/1/3/3;
+    font-size: 14px;
+    color: var(--ink-3);
+    font-weight: 500;
+  }
+  .price-index a:hover strong {
+    text-decoration: underline;
+  }
+  #ecommerce-plans .grid {
+    margin-top: 0;
+  }
+}
+@supports (animation-timeline: view()) {
+  .in-motion .tier-art {
+    animation: tier-rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 82%;
+  }
+  @keyframes tier-rise {
+    0% {
+      rotate: -26deg;
+      translate: 0 10px;
+      scale: 0.76;
+    }
+    52% {
+      rotate: 0deg;
+      translate: 0 0;
+      scale: 1;
+    }
+    100% {
+      rotate: 14deg;
+      translate: 0 -5px;
+      scale: 1;
+    }
+  }
+}

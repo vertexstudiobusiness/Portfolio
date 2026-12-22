@@ -189,3 +189,24 @@ function initNotes() {
   }
 }
 initNotes();
+
+// When cards stack, make the three limits and prices visible together.
+for (const grid of document.querySelectorAll(".up-plan-grid, #ecommerce-plans .grid")) {
+  const links = document.createElement("nav");
+  links.className = "price-index";
+  links.setAttribute(
+    "aria-label",
+    grid.closest("#up-plans") ? "Website plans at a glance" : "Store plans at a glance",
+  );
+  for (const card of grid.children) {
+    const jump = document.createElement("a");
+    jump.href = "#" + card.id;
+    const name = document.createElement("strong");
+    name.textContent = text(card, "h3");
+    const capacity = document.createElement("span");
+    capacity.textContent = text(card, "li");
+    jump.append(name, capacity, text(card, ".up-price,.price"));
+    links.append(jump);
+  }
+  grid.before(links);
+}

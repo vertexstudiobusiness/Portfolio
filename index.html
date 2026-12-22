@@ -1,7 +1,8 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Vertex Studio — Professional digital agency delivering high-performance websites, e-commerce solutions, UI/UX design, SEO, and AI integration for Indian businesses. Transparent pricing, proven process.">
-<meta name="theme-color" content="#0e5a52">
+<meta name="theme-color" content="#051e2b">
 <link rel="icon" href="logo.png">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="canonical" href="https://vertexstudio.in/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://vertexstudio.in/">
@@ -19,6 +20,7 @@
   "name": "Vertex Studio",
   "description": "Professional digital agency delivering high-performance websites, e-commerce solutions, UI/UX design, SEO, and AI integration for Indian businesses.",
   "url": "https://vertexstudio.in/",
+  "slogan": "Websites that feel alive.",
   "logo": "https://vertexstudio.in/logo.png",
   "priceRange": "₹6,999 - ₹59,999+",
   "currenciesAccepted": "INR",
@@ -97,32 +99,19 @@
 <link rel="stylesheet" href="studio.css">
 <link rel="stylesheet" href="motion.css">
 <link rel="stylesheet" href="experience.css">
+<link rel="stylesheet" href="pricing.css">
+<script defer src="vendor/gsap-3.15.1.min.js"></script>
 <script defer src="site.js"></script>
+<script type="module" src="projects.js"></script>
 <script type="module" src="motion.js"></script>
 <script type="module" src="sculpture.js"></script>
-<script type="module" src="projects.js"></script>
 </head>
 <body>
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <defs>
-      <linearGradient id="mk" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#f0b46e"></stop>
-        <stop offset=".52" stop-color="#69ffda"></stop>
-        <stop offset="1" stop-color="#3fc8ba"></stop>
-      </linearGradient>
-      <symbol id="logo" viewBox="0 0 32 32">
-        <circle cx="16" cy="16" r="14" stroke="url(#mk)" stroke-width="3" fill="none"></circle>
-        <circle cx="16" cy="16" r="8.6" fill="none" stroke="url(#mk)" stroke-width="2.2"></circle>
-        <circle cx="16" cy="16" r="3.8" fill="#afffea"></circle>
-      </symbol>
-    </defs>
-  </svg>
-
   <a class="skip" href="#hero-h">Skip to content</a>
       <header class="head-wrap">
         <div class="site-head">
           <div class="brand-card">
-            <svg class="mark" aria-hidden="true"><use href="#logo"></use></svg>
+            <img class="mark" src="logo.svg" width="44" height="44" alt="">
             <a class="wordmark" href=".">Vertex Studio</a>
             <button type="button" class="motion-toggle" hidden aria-label="Reduce motion and pause automatic scene changes" aria-pressed="false" title="Reduce motion">
               <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7">
@@ -179,9 +168,9 @@
       <div class="sky" aria-hidden="true"></div>
       <section class="hero" aria-labelledby="hero-h">
         <div class="intro">
-          <div class="label"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 0v20M0 10h20M3 3l14 14M3 17 17 3"/></svg> Digital design studio</div>
-          <h1 id="hero-h"><span>From Vision</span> <span>to Digital</span> <span><em>Dominance.</em></span></h1>
-          <p>We build portfolios, business websites and online stores. Website packages start at <strong>₹6,999.</strong></p>
+          <div class="label"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 0v20M0 10h20M3 3l14 14M3 17 17 3"/></svg> Web design &amp; development</div>
+          <h1 id="hero-h"><span>Websites</span> <span>that feel</span> <span><em>alive.</em><svg class="spark" aria-hidden="true" viewBox="0 0 64 64" fill="currentColor"><path d="M32 0C34 23 41 30 64 32 41 34 34 41 32 64 30 41 23 34 0 32 23 30 30 23 32 0Z"/></svg></span></h1>
+          <p>We design and build portfolios, business websites and online stores. <a href="#up-plans">Websites from <strong>₹6,999</strong></a>.</p>
           <div class="actions">
             <a class="talk" href="#up-plans">View packages <span aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 17 17 3M4 3h13v13"/></svg></span></a>
             <a class="work" href="#portfolio">View work <span aria-hidden="true">↓</span></a>
@@ -211,10 +200,18 @@
             <button aria-describedby="rotate-help" aria-label="Next sculpture">→</button>
           </div>
         </div>
-        <div class="landscapes" role="group" aria-label="Choose a sculpture and landscape" hidden>
-          <button type="button" aria-pressed="true" aria-label="Vertex, jade coast" title="Jade coast"></button>
-          <button type="button" aria-pressed="false" aria-label="Orbit, amber dunes" title="Amber dunes"></button>
-          <button type="button" aria-pressed="false" aria-label="Knot, silver peaks" title="Silver peaks"></button>
+        <div class="scene-dock">
+          <span class="scene-name" aria-hidden="true">Jade coast</span>
+          <div class="landscapes" role="group" aria-label="Choose a sculpture and landscape" hidden>
+            <button type="button" aria-pressed="true" aria-label="Vertex, jade coast" title="Jade coast"></button>
+            <button type="button" aria-pressed="false" aria-label="Orbit, amber dunes" title="Amber dunes"></button>
+            <button type="button" aria-pressed="false" aria-label="Knot, silver peaks" title="Silver peaks"></button>
+          </div>
+          <button class="cycle-toggle" type="button" aria-label="Pause automatic scene changes" hidden>
+            <svg height="18" width="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M5 3h3v14H5zm7 0h3v14h-3z"/><path d="M5 2v16l13-8z"/>
+            </svg>
+          </button>
         </div>
         <a class="scroll label" href="#portfolio"><span>↓</span> Scroll to explore</a>
       </section>
@@ -304,14 +301,14 @@
 
     <section class="connect" aria-labelledby="connect-h">
       <div class="wrap">
-        <h2 id="connect-h">Everything your business needs to stand out digitally.</h2>
+        <h2 id="connect-h">From the first sketch to a live website.</h2>
         <p>We bring design, technology, and strategy together to create powerful digital experiences. From stunning websites and seamless e-commerce to SEO and AI-powered solutions, we connect every element to move your business forward.</p>
       </div>
     </section>
     <section class="steps" id="about" aria-labelledby="steps-h">
       <div class="wrap">
         <p class="eyebrow">How we bring your vision to life</p>
-        <h2 id="steps-h">Three steps from your first idea to a powerful online presence.</h2>
+        <h2 id="steps-h">How we build your website.</h2>
         <div class="step-grid">
           <article class="step">
             <div class="well">01<img src="loop.webp" loading="lazy" width="136" height="136" alt=""></div>
@@ -375,16 +372,21 @@
       <div class="up-wrap">
         <header class="up-head">
           <p class="up-plan-name">Vertex Studio — Pricing</p>
-          <h2 id="up-plans-h">Website Packages</h2>
-          <p class="up-sub">Transparent, fixed-scope plans — pick the package that matches where your business is today.</p>
+          <h2 id="up-plans-h">Website packages</h2>
+          <p class="up-sub">Choose by page count, design and support. Domain and hosting fees are separate.</p>
         </header>
 
+        <nav class="price-links" aria-label="More pricing">
+          <a href="#up-add-ons">Services</a>
+          <a href="#up-maintenance">Maintenance</a>
+          <a href="#ecommerce-plans">Online stores</a>
+        </nav>
         <div class="up-plan-grid">
 
           <!-- PACKAGE 1 — NORMAL -->
-          <article class="up-card up-plan">
-            <h3 class="up-plan-name">Normal</h3>
-            <p class="up-plan-desc">Perfect for individuals, startups and small businesses establishing their online presence.</p>
+          <article class="up-card up-plan" id="plan-normal">
+            <h3 class="up-plan-name">Normal<img class="tier-art" src="loop.webp" loading="lazy" width="64" height="64" alt=""></h3>
+            <p class="up-plan-desc">For a portfolio or a small business taking its first step online.</p>
             <p class="up-price"><span class="up-cur">₹</span><span class="up-amount">6,999</span></p>
             <hr class="up-price-rule">
             <ul class="up-features">
@@ -400,15 +402,15 @@
               <li>7 days of post-launch bug-fix support</li>
             </ul>
             <div class="up-cta">
-              <a class="up-btn up-btn--ghost" href="#enquiry-form" data-service="Normal Package (₹6,999)">Get Started</a>
+              <a class="up-btn up-btn--ghost" href="#enquiry-form" data-service="Normal Package (₹6,999)">Choose Normal</a>
             </div>
           </article>
 
           <!-- PACKAGE 2 — STANDARD -->
-          <article class="up-card up-plan up-plan--featured">
+          <article class="up-card up-plan up-plan--featured" id="plan-standard">
             <p class="up-badge">Most Popular</p>
-            <h3 class="up-plan-name">Standard</h3>
-            <p class="up-plan-desc">Ideal for growing businesses looking for a professional online presence.</p>
+            <h3 class="up-plan-name">Standard<img class="tier-art" src="amber-orbit.webp" loading="lazy" width="64" height="64" alt=""></h3>
+            <p class="up-plan-desc">For growing businesses that need a custom look and enquiry forms.</p>
             <p class="up-price"><span class="up-cur">₹</span><span class="up-amount">9,999</span></p>
             <hr class="up-price-rule">
             <ul class="up-features">
@@ -431,9 +433,9 @@
           </article>
 
           <!-- PACKAGE 3 — ADVANCE -->
-          <article class="up-card up-plan">
-            <h3 class="up-plan-name">Advance</h3>
-            <p class="up-plan-desc">For businesses seeking a more complete and advanced digital experience.</p>
+          <article class="up-card up-plan" id="plan-advance">
+            <h3 class="up-plan-name">Advance<img class="tier-art" src="silver-knot.webp" loading="lazy" width="64" height="64" alt=""></h3>
+            <p class="up-plan-desc">For a custom experience with rich motion and analytics.</p>
             <p class="up-price"><span class="up-cur">₹</span><span class="up-amount">12,999</span></p>
             <hr class="up-price-rule">
             <ul class="up-features">
@@ -464,7 +466,7 @@
       <div class="up-wrap">
         <header class="up-head">
           <p class="up-plan-name">Beyond Packages</p>
-          <h2 id="up-add-ons-h">Additional Digital Services</h2>
+          <h2 id="up-add-ons-h">Additional services</h2>
           <p class="up-sub">More than just websites. Everything your business needs to grow digitally.</p>
         </header>
 
@@ -542,7 +544,7 @@
       <div class="up-wrap">
         <header class="up-head">
           <p class="up-plan-name">Maintenance</p>
-          <h2 id="up-maint-h">Keep Your Website Running Smoothly</h2>
+          <h2 id="up-maint-h">Monthly maintenance</h2>
           <p class="up-sub">Reliable maintenance solutions to keep your website updated, monitored and performing at its best.</p>
         </header>
 
@@ -577,38 +579,63 @@
       <div class="wrap">
         <header class="up-head">
           <p class="eyebrow">E-Commerce Solutions</p>
-          <h2 id="ecom-h">E-Commerce Website Development</h2>
+          <h2 id="ecom-h">Online store packages</h2>
           <p class="sub">Turn visitors into buyers with full-featured online store development tailored for Indian businesses.</p>
         </header>
 
         <div class="grid">
 
-          <article class="card">
+          <article class="card" id="plan-starter">
             <div class="card-body">
-              <h3 class="plan-name">Starter Shop</h3>
-              <p class="plan-desc">Essential online store setup for small catalogs and boutique brands entering e-commerce.</p>
+              <h3 class="plan-name">Starter Shop<img class="tier-art" src="loop.webp" loading="lazy" width="64" height="64" alt=""></h3>
+              <p class="plan-desc">For boutiques launching a small product catalogue.</p>
               <p class="price"><span class="cur">₹</span><span class="amount">24,999</span></p>
-              <p class="note">Up to 25 products • Razorpay / Cashfree Payment Gateway • WhatsApp order notification • Basic inventory setup • Mobile responsive store • 14 days post-launch support</p>
-              <a class="btn-cta btn-ghost" href="#enquiry-form" data-service="E-Commerce Starter (₹24,999)">Inquire Now</a>
+              <hr class="up-price-rule">
+              <ul class="up-features">
+                <li>Up to 25 products</li>
+                <li>Razorpay / Cashfree Payment Gateway</li>
+                <li>WhatsApp order notification</li>
+                <li>Basic inventory setup</li>
+                <li>Mobile responsive store</li>
+                <li>14 days post-launch support</li>
+              </ul>
+              <a class="btn-cta btn-ghost" href="#enquiry-form" data-service="E-Commerce Starter (₹24,999)">Choose Starter</a>
             </div>
           </article>
 
-          <article class="card">
+          <article class="card" id="plan-professional">
             <div class="card-body">
-              <h3 class="plan-name">Professional Store</h3>
-              <p class="plan-desc">Comprehensive e-commerce platform for growing brands with expanding product lines.</p>
+              <h3 class="plan-name">Professional Store<img class="tier-art" src="amber-orbit.webp" loading="lazy" width="64" height="64" alt=""></h3>
+              <p class="plan-desc">For growing shops that need discounts and order management.</p>
               <p class="price"><span class="cur">₹</span><span class="amount">39,999</span></p>
-              <p class="note">Up to 100 products • Custom UI design • Multiple payment gateways • Coupon & discount engine • Order management dashboard • Basic SEO setup • 30 days post-launch support</p>
-              <a class="btn-cta btn-primary" href="#enquiry-form" data-service="E-Commerce Professional (₹39,999)">Inquire Now</a>
+              <hr class="up-price-rule">
+              <ul class="up-features">
+                <li>Up to 100 products</li>
+                <li>Custom UI design</li>
+                <li>Multiple payment gateways</li>
+                <li>Coupon & discount engine</li>
+                <li>Order management dashboard</li>
+                <li>Basic SEO setup</li>
+                <li>30 days post-launch support</li>
+              </ul>
+              <a class="btn-cta btn-primary" href="#enquiry-form" data-service="E-Commerce Professional (₹39,999)">Choose Professional</a>
             </div>
           </article>
 
-          <article class="card">
+          <article class="card" id="plan-enterprise">
             <div class="card-body">
-              <h3 class="plan-name">Advanced Enterprise</h3>
-              <p class="plan-desc">Custom e-commerce architectures, ERP/CRM integrations, and high-volume scalability.</p>
+              <h3 class="plan-name">Advanced Enterprise<img class="tier-art" src="silver-knot.webp" loading="lazy" width="64" height="64" alt=""></h3>
+              <p class="plan-desc">For high-volume stores that need ERP or CRM integration.</p>
               <p class="price"><span class="cur">₹</span><span class="amount">59,999+</span></p>
-              <p class="note">Unlimited products • Custom workflow integrations • Advanced analytics • Automated invoice generation • Multi-currency/location support • Dedicated project manager</p>
+              <hr class="up-price-rule">
+              <ul class="up-features">
+                <li>Unlimited products</li>
+                <li>Custom workflow integrations</li>
+                <li>Advanced analytics</li>
+                <li>Automated invoice generation</li>
+                <li>Multi-currency/location support</li>
+                <li>Dedicated project manager</li>
+              </ul>
               <a class="btn-cta btn-ghost" href="#enquiry-form" data-service="E-Commerce Enterprise (₹59,999+)">Contact for Quote</a>
             </div>
           </article>
@@ -824,14 +851,14 @@
 
   <footer class="closing">
     <div class="wrap">
-      <h2>Ready to take your business to the next level?</h2>
-      <p class="lede">Let's turn your vision into a powerful digital experience. Whether you need a stunning website, a complete redesign, or innovative digital solutions, Vertex Studio is ready to bring your ideas to life.</p>
+      <h2>What should your website feel like?</h2>
+      <p class="lede">Tell us what you’re building, who it’s for and what you want visitors to do. We’ll help you plan the pages, design and features.</p>
       <div class="actions">
         <a class="btn btn-light" href="#contact">Start Your Project</a>
         <a class="btn btn-ghost" href="#up-plans">Explore Packages</a>
       </div>
       <div class="foot-row">
-        <span class="foot-brand"><svg class="mark" aria-hidden="true"><use href="#logo"></use></svg>Vertex Studio © 2026</span>
+        <span class="foot-brand"><img class="mark" src="logo.svg" width="44" height="44" alt="">Vertex Studio © 2026</span>
         <nav aria-label="Footer">
           <a href="#up-plans">Packages</a>
           <a href="#up-add-ons">Services</a>

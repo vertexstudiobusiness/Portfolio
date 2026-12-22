@@ -121,7 +121,7 @@ h1 > span {
   transition: transform 1.3s var(--ease);
 }
 .in-motion .scrolled .mark {
-  transform: rotate(135deg) scale(0.85);
+  transform: scale(0.88);
 }
 .in-motion .brand-card:hover .mark {
   transform: rotate(360deg);

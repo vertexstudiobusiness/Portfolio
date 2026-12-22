@@ -87,7 +87,7 @@
     background 0.9s,
     box-shadow 0.9s;
 }
-.landscapes {
+.scene-dock {
   position: absolute;
   left: 50%;
   translate: -50% 0;
@@ -210,7 +210,7 @@
     object-fit: cover;
     object-position: 72% bottom;
   }
-  .landscapes {
+  .scene-dock {
     left: 0;
     translate: none;
     bottom: 20px;
@@ -235,7 +235,7 @@
   .stage .controls output {
     margin: 0;
   }
-  .hero:has(.controls[hidden]) .landscapes {
+  .hero:has(.controls[hidden]) .scene-dock {
     left: 50%;
     translate: -50% 0;
   }
@@ -811,4 +811,115 @@ body:has(#case-viewer[open]) {
 }
 .landscapes button:has(svg)::before {
   outline-color: #ffffff55;
+}
+
+/* Scene controls sit on a translucent lens, independent of the canvas. */
+.scene-dock,
+.expand:not([hidden]),
+.top-nav .talk,
+.intro .work {
+  background: linear-gradient(125deg, #ffffff15, #ffffff03), #04172196;
+  border: 1px solid #dafdfc52;
+  box-shadow:
+    inset 0 1px 0 #ffffff24,
+    0 10px 25px #000e142b;
+  backdrop-filter: blur(16px) saturate(140%);
+}
+.scene-dock {
+  border-radius: 50px;
+  padding: 4px 6px;
+  margin-bottom: -5px;
+}
+.scene-dock:has(.landscapes[hidden]) {
+  display: none;
+}
+.scene-name {
+  font: 600 13px var(--sans);
+  letter-spacing: -0.015em;
+  width: 106px;
+  text-align: center;
+  border-right: 1px solid #ffffff40;
+  padding: 3px 0;
+}
+.landscapes {
+  display: flex;
+}
+.cycle-toggle:not([hidden]) {
+  background: #ffffff12;
+  border: 1px solid #ffffff29;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: white;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.cycle-toggle.paused path:first-child,
+.cycle-toggle:not(.paused) path:last-child {
+  display: none;
+}
+.cycle-toggle:not([hidden]):hover,
+.expand:not([hidden]):hover,
+.intro .work:hover,
+.top-nav .talk:hover {
+  background: #fffaf2;
+  color: var(--ink);
+}
+.intro p a {
+  text-decoration: underline;
+  text-decoration-color: #ffffff60;
+  text-underline-offset: 4px;
+}
+.intro p a:hover {
+  color: var(--sky-accent);
+}
+.intro h1 {
+  font-weight: 600;
+  letter-spacing: -0.076em;
+}
+.intro h1 em {
+  font-weight: 400;
+  font-size: 1.2em;
+}
+.spark {
+  width: 0.46em;
+  margin: 0 0 0.42em 0.16em;
+  color: var(--gold);
+}
+.in-motion .spark {
+  animation: glint 1.8s 0.74s var(--ease) backwards;
+}
+@keyframes glint {
+  from {
+    transform: rotate(-144deg) scale(0);
+  }
+}
+@media (max-width: 1200px) {
+  .scene-name {
+    display: none;
+  }
+  .exhibit #rotate-help {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .scene-dock {
+    padding: 2px;
+    margin-bottom: -3px;
+  }
+  .exhibit .controls output {
+    display: none;
+  }
+  .hero:has(.controls[hidden]) .scene-name {
+    display: block;
+  }
+}
+@media (max-width: 390px) {
+  .exhibit .controls {
+    gap: 4px;
+  }
+  .scene-dock {
+    left: -3px;
+  }
 }

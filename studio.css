@@ -6,11 +6,14 @@
 }
 :root {
   --sans: Manrope, Arial, sans-serif;
-  --ink: #092e2b;
+  --ink: #08232e;
+  --deep: #051e2b;
+  --lagoon: #00665e;
+  --gold: #ffcf7c;
   --ink-display: var(--ink);
   --ink-3: #50665f;
-  --paper: #f6f9f6;
-  --mint: #86ffe1;
+  --paper: #fffaf2;
+  --mint: #70ffe2;
   --night: #020d10;
   --width: min(88%, 1520px);
   --head: 90px;
@@ -23,6 +26,9 @@
   background: white;
   padding: 1rem;
   z-index: 10;
+}
+.skip:not(:focus) {
+  clip-path: inset(50%);
 }
 .skip:focus {
   top: 1rem;
@@ -68,8 +74,8 @@
   letter-spacing: -1.1px;
 }
 .mark {
-  width: 37px;
-  height: 37px;
+  width: 44px;
+  height: 44px;
 }
 .top-nav {
   gap: clamp(18px, 2.65vw, 56px);
@@ -806,7 +812,7 @@ button:focus-visible {
 }
 /* The gallery continues the night scene. */
 #portfolio {
-  background: linear-gradient(#020c10, #052124);
+  background: #03151f;
   color: #f3fffb;
   padding-inline: 6%;
 }
@@ -922,7 +928,7 @@ button:focus-visible {
   }
 }
 .connect {
-  background: linear-gradient(100deg, #052124, #0b3937);
+  background: #083641;
   border-top: 1px solid #95efd633;
 }
 .steps h2,
@@ -934,7 +940,7 @@ button:focus-visible {
   line-height: 1.08;
 }
 .steps .step {
-  background: linear-gradient(155deg, #092225, #0b3937);
+  background: var(--deep);
   color: #f5fffa;
 }
 .steps .step p,

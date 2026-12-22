@@ -4,6 +4,7 @@ const vertex = `#version 300 es
 uniform vec2 turn;
 uniform int shape;
 uniform float reveal;
+uniform float arrival;
 uniform float travel;
 out vec3 point;
 out vec2 uv;
@@ -46,6 +47,9 @@ vec3 position(float t,float side){
     vec3 b=normalize(cross(axis,vec3(0,0,1)));
     p=.94*c+b*w*.49+cross(b,axis)*d*.78;
   }
+  // The flutes spiral into alignment at different depths on first entry.
+  p.xy=rot(arrival*(.84+.29*p.z))*p.xy;
+  p.z+=arrival*.65*sin(3.*a);
   uv=profile;
   p.yz=rot(turn.y-.26)*p.yz;
   p.xz=rot(turn.x+.54)*p.xz;
@@ -157,26 +161,49 @@ ring.setAttribute("viewBox", "0 0 40 40");
 ring.setAttribute("aria-hidden", "true");
 ring.innerHTML = '<circle cx="20" cy="20" r="17" pathLength="1"/>';
 let cycle;
+const toggleCycle = document.querySelector(".cycle-toggle");
+let cyclePaused = false;
+toggleCycle.onclick = () => {
+  cyclePaused = !cyclePaused;
+  toggleCycle.classList.toggle("paused", cyclePaused);
+  toggleCycle.setAttribute(
+    "aria-label",
+    cyclePaused ? "Resume automatic scene changes" : "Pause automatic scene changes",
+  );
+  scheduleScene();
+};
 let onScreen = false;
 let holding = false;
 function scheduleScene() {
   cycle?.cancel();
   ring.remove();
-  if (!onScreen || holding || muted() || document.hidden || document.querySelector("dialog[open]")) return;
+  toggleCycle.hidden = muted() || !ring.animate;
+  if (
+    !onScreen ||
+    holding ||
+    cyclePaused ||
+    muted() ||
+    document.hidden ||
+    document.querySelector("dialog[open]")
+  )
+    return;
   if (!ring.animate) return;
   choices.children[index].append(ring);
-  cycle = ring.firstChild.animate(
-    [{ strokeDashoffset: "1" }, { strokeDashoffset: "0" }],
-    { duration: 10000, fill: "forwards" },
-  );
+  cycle = ring.firstChild.animate([{ strokeDashoffset: "1" }, { strokeDashoffset: "0" }], {
+    duration: 10000,
+    fill: "forwards",
+  });
   cycle.onfinish = () => {
     if (cycle.playState === "finished") chooseScene((index + 1) % scenes.length, 1);
   };
 }
-new IntersectionObserver(([entry]) => {
-  onScreen = entry.intersectionRatio >= 0.5;
-  scheduleScene();
-}, { threshold: 0.5 }).observe(hero);
+new IntersectionObserver(
+  ([entry]) => {
+    onScreen = entry.intersectionRatio >= 0.5;
+    scheduleScene();
+  },
+  { threshold: 0.5 },
+).observe(hero);
 const dialogs = new MutationObserver(scheduleScene);
 for (const dialog of document.querySelectorAll("dialog")) {
   dialogs.observe(dialog, { attributes: true, attributeFilter: ["open"] });
@@ -199,6 +226,7 @@ hero.addEventListener("keydown", scheduleScene);
 
 function chooseScene(next, direction) {
   index = next;
+  document.querySelector(".scene-name").textContent = choices.children[index].title;
   const scene = scenes[next];
   loadSky(scene);
   for (const item of scenes)
@@ -307,6 +335,18 @@ function mount(gl) {
   function update() {
     if (!frame) frame = requestAnimationFrame(paint);
   }
+  // Drive the actual mesh with GSAP. The shader rests at zero without it.
+  const arrival = gl.getUniformLocation(program, "arrival");
+  const entry = { twist: 0 };
+  if (window.gsap && !location.hash && scrollY < 30) {
+    const intro = window.gsap
+      .timeline({ onUpdate: update })
+      .fromTo(entry, { twist: 1 }, { twist: -0.06, duration: 1.5, ease: "power2.out" })
+      .to(entry, { twist: 0, duration: 0.8, ease: "sine.inOut" });
+    const settle = () => intro.progress(1);
+    hero.addEventListener("pointerdown", settle, { once: true });
+    document.addEventListener("motionchange", settle, { once: true });
+  }
   let journey = 0;
   const opening = document.querySelector(".opening");
   const progressOnPage = () => (viewer.open ? 0 : Math.max(0, Math.min(1, scrollY / opening.offsetHeight)));
@@ -351,6 +391,7 @@ function mount(gl) {
     const tilt = progress < 0.5 ? progress * 2 : (progress - 1) * 2;
     gl.viewport(0, 0, size, size);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.uniform1f(arrival, entry.twist);
     gl.uniform1f(travel, journey);
     gl.uniform1i(shape, current);
     gl.uniform1i(finish, material);

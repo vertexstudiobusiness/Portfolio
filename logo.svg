@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <title>Vertex Studio</title>
+  <circle cx="32" cy="32" r="31" fill="#031b24"/>
+  <path d="M60 28a28.3 28.3 0 1 1-13-20" stroke="#70ffe2" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M12 21h13l13 21-6 11z" fill="#fff8e9"/>
+  <path d="M25 21l13 21-6 11-6-10 6-10z" fill="#24b4a0"/>
+  <path d="M26 43 46 10h14L32 53z" fill="#70ffe2"/>
+  <path d="M46 10h14L37 28z" fill="#ffcf7c"/>
+</svg>
