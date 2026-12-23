@@ -78,6 +78,8 @@ function initPlanner() {
     brief.hidden = field.disabled = false;
   }
   const appOptions = $("#app-services fieldset");
+  const isAppService = () =>
+    service.value === "App Development" || service.value.startsWith("App Development — ");
   function includeAppServices() {
     const selected = Array.from(appOptions.querySelectorAll(":checked"), (input) => input.value);
     if (selected.length) attachDetails(selected.join(" · "), "#app-services");
@@ -93,15 +95,15 @@ function initPlanner() {
     field.value = "";
   }
   service.addEventListener("input", () => {
-    if (service.value === "App Development") includeAppServices();
+    if (isAppService()) includeAppServices();
     else clearDetails();
   });
   appOptions.addEventListener("change", () => {
-    if (service.value === "App Development") includeAppServices();
+    if (isAppService()) includeAppServices();
   });
   service.form.addEventListener("reset", clearDetails);
   brief.querySelector("button").onclick = () => {
-    if (service.value === "App Development") clearAppOptions();
+    if (isAppService()) clearAppOptions();
     clearDetails();
     service.focus();
   };

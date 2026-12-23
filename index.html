@@ -87,6 +87,36 @@
         "price": "39999",
         "priceCurrency": "INR",
         "availability": "https://schema.org/InStock"
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": { "@type": "Service", "name": "App Development — Basic" },
+        "price": "14999",
+        "priceCurrency": "INR"
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": { "@type": "Service", "name": "App Development — Standard" },
+        "price": "29999",
+        "priceCurrency": "INR"
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": { "@type": "Service", "name": "App Development — Premium" },
+        "price": "44999",
+        "priceCurrency": "INR"
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": { "@type": "Service", "name": "AI Workflow — Standard" },
+        "price": "7999",
+        "priceCurrency": "INR"
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": { "@type": "Service", "name": "AI Workflow — Advance" },
+        "price": "14999",
+        "priceCurrency": "INR"
       }
     ]
   }
@@ -415,8 +445,9 @@
 
         <nav class="price-links" aria-label="More pricing">
           <a href="#up-add-ons">Services</a>
+          <a href="#ai-services">AI services</a>
           <a href="#up-maintenance">Maintenance</a>
-          <a href="#apps">Apps</a>
+          <a href="#app-plans">App plans</a>
           <a href="#ecommerce-plans">Online stores</a>
         </nav>
         <div class="up-plan-grid">
@@ -536,22 +567,6 @@
 
           <article class="up-card up-service">
             <span class="up-ico" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.2L4 21l1.8-5.2A8 8 0 1 1 21 12z"></path><path d="M8.5 12h.01M12 12h.01M15.5 12h.01" stroke-width="2.4"></path></svg>
-            </span>
-            <h3><a href="#enquiry-form" data-service="AI Chatbot Integration">AI Chatbot Integration</a></h3>
-            <p class="up-svc-price">₹4,999+</p>
-          </article>
-
-          <article class="up-card up-service">
-            <span class="up-ico" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="6" cy="6" r="2.4"></circle><circle cx="18" cy="6" r="2.4"></circle><circle cx="12" cy="18" r="2.4"></circle><path d="M7.8 7.6 10.8 16M16.2 7.6 13.2 16M8.4 6h7.2"></path></svg>
-            </span>
-            <h3><a href="#enquiry-form" data-service="AI Workflow Development">AI Workflow Development</a></h3>
-            <p class="up-svc-price">₹14,999+</p>
-          </article>
-
-          <article class="up-card up-service">
-            <span class="up-ico" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M20 20l-4.6-4.6"></path><path d="M8 10.5h5M10.5 8v5"></path></svg>
             </span>
             <h3><a href="#enquiry-form" data-service="Basic SEO Setup">Basic SEO Setup</a></h3>
@@ -574,6 +589,45 @@
         </div>
 
         <p class="up-svc-note"><em>Custom requirements and advanced functionality are quoted separately.</em></p>
+      </div>
+    </section>
+
+    <section id="ai-services" aria-labelledby="ai-title">
+      <div class="up-wrap">
+        <p class="eyebrow">AI services</p>
+        <h2 id="ai-title">AI Workflow Development</h2>
+        <p class="tier-note">Connect the tools you use every day. Choose a plan and tell us which tasks you’d like to automate.</p>
+        <div class="tier-choices">
+            <a class="tier-choice" href="#enquiry-form" data-service="AI Workflow — Standard (₹7,999)" aria-label="Enquire about AI Workflow — Standard, ₹7,999">
+              <img src="compact/loop.webp" alt="" width="76" height="76" loading="lazy" decoding="async">
+              <span>Standard</span>
+              <strong>₹7,999</strong>
+              <i aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 17 17 3M4 3h13v13"/></svg></i>
+            </a>
+            <a class="tier-choice" href="#enquiry-form" data-service="AI Workflow — Advance (₹14,999)" aria-label="Enquire about AI Workflow — Advance, ₹14,999">
+              <img src="compact/amber-orbit.webp" alt="" width="76" height="76" loading="lazy" decoding="async">
+              <span>Advance</span>
+              <strong>₹14,999</strong>
+              <i aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 17 17 3M4 3h13v13"/></svg></i>
+            </a>
+            <a class="tier-choice" href="#enquiry-form" data-service="AI Workflow — Custom" aria-label="Enquire about AI Workflow — Custom, Request a quote">
+              <img src="compact/silver-knot.webp" alt="" width="76" height="76" loading="lazy" decoding="async">
+              <span>Custom</span>
+              <strong>Request a quote</strong>
+              <i aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 17 17 3M4 3h13v13"/></svg></i>
+            </a>
+        </div>
+        <article class="chatbot-offer">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <path d="M21 12a8 8 0 0 1-11.6 7.2L4 21l1.8-5.2A8 8 0 1 1 21 12z"/>
+            <path d="M8.5 12h.01M12 12h.01M15.5 12h.01" stroke-width="2.4"/>
+          </svg>
+          <div>
+            <h3>AI Chatbot Integration</h3>
+            <p>Answer customer questions and collect enquiries on your website.</p>
+          </div>
+          <a class="talk" href="#enquiry-form" data-service="AI Chatbot Integration" aria-label="Enquire about AI Chatbot Integration, from ₹4,999">₹4,999+ <span aria-hidden="true">→</span></a>
+        </article>
       </div>
     </section>
 
@@ -738,9 +792,9 @@
           </div>
           <div class="app-actions">
             <a class="talk" href="#enquiry-form" data-service="App Development">Discuss your app <span aria-hidden="true">→</span></a>
-            <a class="app-jump" href="#app-services">Explore services ↓</a>
+            <a class="app-jump" href="#app-plans">View app plans ↓</a>
           </div>
-          <small>Pricing depends on features and platforms.</small>
+          <small>App development starts at ₹14,999.</small>
         </div>
       </div>
     </section>
@@ -778,7 +832,31 @@
             </label>
           </div>
         </fieldset>
-        <a href="#enquiry-form" class="talk" data-service="App Development">Request an app quote <span aria-hidden="true">→</span></a>
+        <div id="app-plans">
+          <h3>App development plans</h3>
+          <p class="tier-note">Select a plan to include it with your service choices in the enquiry.</p>
+          <div class="tier-choices">
+            <a class="tier-choice" href="#enquiry-form" data-service="App Development — Basic (₹14,999)" aria-label="Enquire about App Development — Basic, ₹14,999">
+              <img src="compact/loop.webp" alt="" width="76" height="76" loading="lazy" decoding="async">
+              <span>Basic</span>
+              <strong>₹14,999</strong>
+              <i aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 17 17 3M4 3h13v13"/></svg></i>
+            </a>
+            <a class="tier-choice" href="#enquiry-form" data-service="App Development — Standard (₹29,999)" aria-label="Enquire about App Development — Standard, ₹29,999">
+              <img src="compact/amber-orbit.webp" alt="" width="76" height="76" loading="lazy" decoding="async">
+              <span>Standard</span>
+              <strong>₹29,999</strong>
+              <i aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 17 17 3M4 3h13v13"/></svg></i>
+            </a>
+            <a class="tier-choice" href="#enquiry-form" data-service="App Development — Premium (₹44,999)" aria-label="Enquire about App Development — Premium, ₹44,999">
+              <img src="compact/silver-knot.webp" alt="" width="76" height="76" loading="lazy" decoding="async">
+              <span>Premium</span>
+              <strong>₹44,999</strong>
+              <i aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 17 17 3M4 3h13v13"/></svg></i>
+            </a>
+          </div>
+        </div>
+        <a href="#enquiry-form" class="talk" data-service="App Development">Request a custom app quote <span aria-hidden="true">→</span></a>
       </div>
     </section>
 
@@ -945,12 +1023,17 @@
                 <option value="E-Commerce Starter (₹24,999)">E-Commerce Starter — ₹24,999</option>
                 <option value="E-Commerce Professional (₹39,999)">E-Commerce Professional — ₹39,999</option>
                 <option value="E-Commerce Enterprise (₹59,999+)">E-Commerce Enterprise — ₹59,999+</option>
+                <option value="App Development — Basic (₹14,999)">App Development — Basic (₹14,999)</option>
+                <option value="App Development — Standard (₹29,999)">App Development — Standard (₹29,999)</option>
+                <option value="App Development — Premium (₹44,999)">App Development — Premium (₹44,999)</option>
                 <option value="App Development">App Development — Custom quote</option>
                 <option value="Website Redesign">Website Redesign (₹4,999+)</option>
                 <option value="E-commerce Development">E-commerce Development</option>
                 <option value="UI/UX Design">UI/UX Design</option>
-                <option value="AI Chatbot Integration">AI Chatbot Integration</option>
-                <option value="AI Workflow Development">AI Workflow Development</option>
+                <option value="AI Chatbot Integration">AI Chatbot Integration (₹4,999+)</option>
+                <option value="AI Workflow — Standard (₹7,999)">AI Workflow — Standard (₹7,999)</option>
+                <option value="AI Workflow — Advance (₹14,999)">AI Workflow — Advance (₹14,999)</option>
+                <option value="AI Workflow — Custom">AI Workflow — Custom</option>
                 <option value="Basic SEO Setup">Basic SEO Setup</option>
                 <option value="Advanced SEO Setup">Advanced SEO Setup</option>
                 <option value="Basic Care">Basic Care</option>

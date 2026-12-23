@@ -4,7 +4,7 @@ const enabled = () => document.documentElement.classList.contains("in-motion");
 const all = (selector) => document.querySelectorAll(selector);
 
 // Border Glow. Track the angle in screen space, and brightness relative to the nearest edge.
-for (const card of all(".up-plan, #ecommerce-plans .card, .app-option, .form-card")) {
+for (const card of all(".up-plan, #ecommerce-plans .card, .app-option, .tier-choice, .form-card")) {
   card.classList.add("lit-edge");
   const rim = document.createElement("span");
   rim.className = "edge-light";

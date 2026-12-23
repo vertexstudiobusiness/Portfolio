@@ -181,7 +181,7 @@ cue(
   "accent",
 );
 cue(
-  ".app-option,.steps .step,.up-plan,.up-service,.up-meal,#ecommerce-plans article,#templates .panel,.project-note,.form-card,.estimate",
+  ".tier-choice,.chatbot-offer,.app-option,.steps .step,.up-plan,.up-service,.up-meal,#ecommerce-plans article,#templates .panel,.project-note,.form-card,.estimate",
   "panel",
 );
 cue(".well img,.contact-art,.up-ico,.step-number", "turn");
