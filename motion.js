@@ -83,7 +83,7 @@ function intro(docking = false) {
     );
   play(
     document.querySelector(".wordmark"),
-    [{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 -5% 0 0)" }],
+    [{ opacity: 0, translate: "-12px 0" }, { opacity: 1, translate: "0 0" }],
     docking ? 850 : 1300,
     docking ? 880 : 100,
   );
@@ -114,12 +114,10 @@ function intro(docking = false) {
         {
           transform: "perspective(820px) translateY(46%) rotateX(-46deg)",
           opacity: 0.06,
-          clipPath: "inset(0 -8% 100% -8%)",
         },
         {
           transform: "perspective(820px) translateY(0) rotateX(0deg)",
           opacity: 1,
-          clipPath: "inset(-12% -8% -30% -8%)",
         },
       ],
       1570,
@@ -225,8 +223,8 @@ const observer =
               play(
                 el,
                 [
-                  { opacity: 0.14, translate: "0 " + rise * 0.68 + "px", clipPath: "inset(0 0 90% 0)" },
-                  { opacity: 1, translate: "0 0", clipPath: "inset(-15% -5% -18% -5%)" },
+                  { opacity: 0.14, translate: "0 " + rise * 0.68 + "px", scale: 0.96 },
+                  { opacity: 1, translate: "0 0", scale: 1 },
                 ],
                 1740,
                 delay,
@@ -246,8 +244,8 @@ const observer =
               play(
                 el,
                 [
-                  { clipPath: "inset(13% 8% 29% 8% round 64px)", opacity: 0.28 },
-                  { clipPath: "inset(0 0 0 0 round 0px)", opacity: 1 },
+                  { scale: 0.89, translate: "0 32px", opacity: 0.28 },
+                  { scale: 1, translate: "0 0", opacity: 1 },
                 ],
                 1850,
                 el.parentElement.previousElementSibling ? 155 : 0,
