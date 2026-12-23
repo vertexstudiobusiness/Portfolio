@@ -334,16 +334,20 @@ function mount(gl) {
     current = index,
     transition = 0,
     direction = 1;
-  // Give the opening a small turn, then let the scene come to rest.
-  x = -0.73;
-  y = 0.42;
+  // Touch screens already animate the whole model in motion.js.
+  // Avoid a second, simultaneous WebGL animation until interaction.
+  const coarse = matchMedia("(pointer:coarse)");
+  if (!coarse.matches) {
+    x = -0.73;
+    y = 0.42;
+  }
   function update() {
     if (!frame) frame = requestAnimationFrame(paint);
   }
   // Drive the actual mesh with GSAP. The shader rests at zero without it.
   const arrival = gl.getUniformLocation(program, "arrival");
   const entry = { twist: 0 };
-  if (window.gsap && !location.hash && scrollY < 30) {
+  if (!coarse.matches && window.gsap && !location.hash && scrollY < 30) {
     const intro = window.gsap
       .timeline({ onUpdate: update })
       .fromTo(entry, { twist: 1 }, { twist: -0.06, duration: 1.5, ease: "power2.out" })
@@ -356,7 +360,6 @@ function mount(gl) {
   const opening = document.querySelector(".opening");
   const progressOnPage = () => (viewer.open ? 0 : Math.max(0, Math.min(1, scrollY / opening.offsetHeight)));
   const limited = (navigator.deviceMemory ?? 8) <= 4 || navigator.connection?.saveData;
-  const coarse = matchMedia("(pointer:coarse)");
   // Use sustained frame times, not individual slow frames or long idle gaps.
   // Recovery is deliberately slower to avoid repeatedly resizing the buffer.
   let quality = 1,
@@ -384,13 +387,13 @@ function mount(gl) {
     }
     if (!active || !visible || document.hidden) return;
     const spinning = viewer.open && spin.getAttribute("aria-pressed") === "true";
-    if (spinning && now - last < 32) {
+    if ((spinning || (coarse.matches && !drag)) && now - last < 31) {
       update();
       return;
     }
     adapt(now - last);
     // Bound fill rate on high-DPI touchscreens while retaining sharp glass edges.
-    const pixelRatio = Math.min(devicePixelRatio, limited ? 1.25 : coarse.matches ? 1.6 : 2);
+    const pixelRatio = Math.min(devicePixelRatio, limited ? 1.25 : coarse.matches ? 1.35 : 2);
     const size = Math.round(
       quality * Math.min(limited ? 720 : coarse.matches ? 960 : 1280, canvas.clientWidth * pixelRatio),
     );

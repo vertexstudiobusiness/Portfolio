@@ -94,6 +94,7 @@ export function setupEntrance(revealHero) {
         )
         .call(() => portal.classList.add("open"), [], 1.8)
         .to(rig, { opacity: 0, duration: 0.38 }, 2.01);
+      if (matchMedia("(pointer: coarse) and (max-width: 960px)").matches) film.timeScale(1.5);
     } catch {
       finish();
     }

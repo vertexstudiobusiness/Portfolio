@@ -85,7 +85,9 @@ function makeDoor(w, h) {
 export function passage(canvas) {
   const ctx = canvas.getContext("2d");
   if (!ctx || !ctx.roundRect) return;
-  const ratio = Math.min(1.5, Math.sqrt(760000 / (innerWidth * innerHeight)));
+  // Limit the number of blended layers drawn on small touch screens.
+  const mobile = matchMedia("(pointer: coarse) and (max-width: 960px)").matches;
+  const ratio = Math.min(mobile ? 1 : 1.5, Math.sqrt((mobile ? 360000 : 760000) / (innerWidth * innerHeight)));
   const width = (canvas.width = Math.round(innerWidth * ratio));
   const height = (canvas.height = Math.round(innerHeight * ratio));
   const portrait = width < height;
@@ -95,7 +97,11 @@ export function passage(canvas) {
     door = makeDoor(w, h);
   const focal = Math.min(width, height) * 0.00152;
   // Distance between ribs is fixed. Only the camera and the door panels move.
+  let lastDraw = -Infinity;
   return ({ travel, open }) => {
+    const now = performance.now();
+    if (mobile && now - lastDraw < 31 && open < 1) return;
+    lastDraw = now;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.fillStyle = "#031620";
     ctx.fillRect(0, 0, width, height);

@@ -722,6 +722,10 @@ button:focus-visible {
   align-items: center;
   min-height: 44px;
 }
+#portfolio .card-img picture {
+  width: 100%;
+  height: 100%;
+}
 #portfolio .card-img img {
   transition: transform 0.45s var(--ease);
 }
