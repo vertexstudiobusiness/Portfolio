@@ -108,11 +108,6 @@ void main(){
   c+=vec3(1.,.65,.29)*(line(b+.8,.085)+.8*line(l+.7,.027));
   c+=vec3(.5,1.,.95)*edge;
   c+=vec3(.27,.83,.77)*line(f-.44,.16)*aa*(.34+abs(r.y)*.51);
-  // The studio window reflects as a pair of warm strips on the fluted rim.
-  float windowLight = dot(r,normalize(vec3(.42,.83,.27)));
-  float strip = line(windowLight-.77,.042)+.44*line(windowLight-.68,.02);
-  c+=vec3(.97,.84,.61)*strip*(.18+.82*edge);
-  c+=vec3(.08,.19,.15)*smoothstep(.05,.9,r.y)*(.35+.65*aa);
   c*=cavity;
   float trim=max(line(abs(u.x)-.949,.029),line(abs(u.y)-.949,.029));
   c+=trim*mix(vec3(.062,.25,.23),vec3(.89,1.,.96),smoothstep(-.55,.85,l))*.86;
@@ -248,7 +243,7 @@ function chooseScene(next, direction) {
   document.documentElement.dataset.scene = next;
   for (const [i, button] of Array.from(choices.children).entries())
     button.setAttribute("aria-pressed", String(i === next));
-  if (!model.classList.contains("active") && still.getAttribute("src") !== scene.still) still.src = scene.still;
+  if (!model.classList.contains("active")) still.src = scene.still;
   still.alt = scene.title + " sculpture in " + scene.finish.toLowerCase() + " glass";
   controls.querySelector("output").value = "0" + (next + 1) + " / 03";
   document.querySelector("#art-title").textContent = "0" + (next + 1) + " / " + scene.title;
@@ -258,7 +253,6 @@ function chooseScene(next, direction) {
 choices.hidden = false;
 for (const [i, button] of Array.from(choices.children).entries()) {
   button.onclick = () => {
-    setPaused(true);
     if (i !== index) chooseScene(i, i > index ? 1 : -1);
   };
 }
@@ -452,11 +446,9 @@ function mount(gl) {
   document.addEventListener("motionchange", update);
   document.addEventListener("visibilitychange", update);
   canvas.addEventListener("webglcontextlost", update);
-  // Keep the current sculpture selected while someone is inspecting it.
   canvas.onpointerdown = (e) => {
     if (!e.isPrimary || e.button !== 0) return;
     if (viewer.open) autoRotate(false);
-    else setPaused(true);
     canvas.setPointerCapture(e.pointerId);
     hoverX = hoverY = 0;
     drag = [e.clientX, e.clientY, x - 1.12 * journey, y - 1.38 * journey];
@@ -492,14 +484,12 @@ function mount(gl) {
   };
   controls.querySelectorAll("button").forEach((button, i) => {
     button.onclick = () => {
-      setPaused(true);
       const sign = i ? 1 : -1;
       chooseScene((index + sign + scenes.length) % scenes.length, sign);
     };
     button.onkeydown = (e) => {
       if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) {
         e.preventDefault();
-        setPaused(true);
         aimX += e.key === "ArrowLeft" ? -0.25 : e.key === "ArrowRight" ? 0.25 : 0;
         aimY += e.key === "ArrowUp" ? -0.25 : e.key === "ArrowDown" ? 0.25 : 0;
         update();

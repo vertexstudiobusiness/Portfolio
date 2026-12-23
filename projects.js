@@ -126,6 +126,9 @@ function initPlanner() {
     };
     $(section + " .up-head").append(jump);
   }
+  const cta = $(".intro .talk");
+  cta.href = "#planner";
+  cta.firstChild.nodeValue = "Find my plan ";
 }
 initPlanner();
 
@@ -233,22 +236,3 @@ for (const grid of document.querySelectorAll(".up-plan-grid, #ecommerce-plans .g
   }
   grid.before(links);
 }
-
-// Collapse secondary details in place. Keep the same links, prices and keyboard order.
-const compare = $(".compare-mode");
-compare.hidden = false;
-compare.onclick = () => {
-  const compact = $(".up-plan-grid").classList.toggle("essentials");
-  compare.setAttribute("aria-pressed", String(compact));
-};
-
-// Mirror the actual form choice, including changes made in the select itself.
-const selection = $("#selection");
-const service = $("#f-service");
-function showChoice() {
-  selection.hidden = !service.value;
-  selection.textContent = service.value ? service.selectedOptions[0].text : "";
-}
-service.addEventListener("input", showChoice);
-service.form.addEventListener("reset", () => queueMicrotask(showChoice));
-window.addEventListener("pageshow", showChoice);
