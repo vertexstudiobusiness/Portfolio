@@ -154,6 +154,7 @@
   .menu-btn,.exhibit .expand,.motion-toggle {display:none}
   .head-wrap {position:static}
   .top-nav {display:flex;flex-wrap:wrap;gap:12px}
+  .header-actions .talk {display:flex}
   .site-head {height:auto;flex-direction:column;padding:12px 0}
 </style></noscript>
 </head>
@@ -164,12 +165,6 @@
           <div class="brand-card">
             <img class="mark" src="logo.svg" width="44" height="44" alt="">
             <a class="wordmark" href=".">Vertex Studio</a>
-            <button type="button" class="motion-toggle" hidden aria-label="Reduce motion" aria-pressed="false" title="Reduce motion">
-              <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7">
-                <path d="M7 4.5v11m6-11v11" stroke-width="2.6"/><path d="M6 4l10 6-10 6z" stroke-linejoin="round"/>
-              </svg>
-            </button>
-            <button class="menu-btn" type="button" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false">☰</button>
           </div>
           <nav class="top-nav" aria-label="Primary">
             <a href="#portfolio">Projects</a>
@@ -179,8 +174,16 @@
             <a href="#apps">Apps</a>
             <a href="#templates">Templates</a>
             <a href="#faq">FAQ</a>
-          <a class="talk" href="#contact">Get a quote <span aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 17 17 3M4 3h13v13"/></svg></span></a>
           </nav>
+          <div class="header-actions">
+            <button type="button" class="motion-toggle" hidden aria-label="Reduce motion" aria-pressed="false" title="Reduce motion">
+              <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7">
+                <path d="M7 4.5v11m6-11v11" stroke-width="2.6"/><path d="M6 4l10 6-10 6z" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <button class="menu-btn" type="button" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false">☰</button>
+            <a class="talk" href="#contact">Get a quote <span aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 17 17 3M4 3h13v13"/></svg></span></a>
+          </div>
         </div>
         <div class="reading-track" aria-hidden="true"></div>
         <!-- Mobile Menu Panel -->

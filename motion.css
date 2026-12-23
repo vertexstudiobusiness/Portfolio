@@ -31,7 +31,8 @@ button {cursor:pointer}
 .talk {color:white;background:var(--lagoon);box-shadow:0 6px 12px #05372b14,inset 0 1px 0 #ffffff40}
 .talk:hover {background:#043934}
 .talk span {display:flex}
-.top-nav .talk {min-height:46px;padding:0 21px;gap:15px;background:var(--deep)}
+.header-actions {display:flex;align-items:center;gap:12px}
+.header-actions .talk {white-space:nowrap;min-height:46px;padding:0 21px;gap:15px;background:var(--deep)}
 .work {border:1px solid #0b453c50}
 .work:hover {background:white}
 .work span {font-size:20px}
@@ -120,7 +121,8 @@ body:has(#viewer[open]) {overflow:hidden}
 }
 @media(max-width:960px){
   :root {--head:72px}
-  .top-nav {display:none}
+  .top-nav,.header-actions .talk {display:none}
+  .header-actions {gap:6px}
   .menu-btn {display:block}
   .brand-card {width:100%}
   .wordmark {font-size:22px;flex:1}
