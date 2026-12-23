@@ -1,0 +1,141 @@
+@font-face {
+  font-family: Manrope;
+  src: url(/manrope.woff2) format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: radial-gradient(ellipse 65% 550px at 90% 12%, #095154, transparent), #031820;
+  color: #f6fffd;
+  font:
+    17px/1.7 Manrope,
+    Arial,
+    sans-serif;
+}
+header,
+.intro,
+nav {
+  width: min(88%, 1100px);
+  margin: auto;
+}
+header,
+nav {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 22px 0;
+}
+header {
+  border-bottom: 1px solid #ffffff36;
+}
+a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: #83ffe4;
+  font-weight: 700;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+a:focus-visible {
+  outline: 3px solid #e79419;
+  outline-offset: 4px;
+}
+header a:first-child {
+  color: white;
+  font-size: 1.25em;
+  letter-spacing: -0.045em;
+}
+.intro {
+  padding: clamp(44px, 7vw, 100px) 0;
+}
+.intro img {
+  float: right;
+  width: 30%;
+  height: auto;
+  margin: 2% 0 4% 6%;
+}
+small {
+  color: #8dfde2;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+h1,
+h2,
+h3 {
+  font-weight: 650;
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(40px, 5.3vw, 74px);
+  margin: 20px 0;
+}
+p {
+  margin: 0;
+  max-width: 65ch;
+}
+.intro p {
+  color: #d4e7e8;
+}
+.button {
+  border-radius: 32px;
+  padding: 12px 22px;
+  background: #70ffe2;
+  color: #03262b;
+  margin-top: 28px;
+  font-size: 16px;
+}
+section {
+  padding: clamp(44px, 6vw, 90px) max(6%, calc(50% - 400px));
+  background: linear-gradient(140deg, #eefaf6, #fffaf2);
+  color: #112e36;
+}
+h2 {
+  font-size: clamp(30px, 3.6vw, 44px);
+  margin: 54px 0 22px;
+}
+h2:first-child {
+  margin-top: 0;
+}
+article {
+  background: #ffffffbb;
+  border: 1px solid white;
+  box-shadow: 0 8px 30px #0027240b;
+  border-radius: 22px;
+  margin: 16px 0;
+  padding: clamp(18px, 3vw, 32px);
+}
+h3 {
+  color: #00665e;
+  font-size: 24px;
+  margin: 0 0 12px;
+}
+section .button {
+  background: #06363b;
+  color: white;
+}
+@media (max-width: 680px) {
+  header {
+    font-size: 14px;
+  }
+  .intro img {
+    display: block;
+    float: none;
+    width: 120px;
+    margin: 0 0 16px;
+  }
+  body {
+    font-size: 16px;
+  }
+}

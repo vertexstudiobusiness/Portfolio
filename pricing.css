@@ -526,3 +526,17 @@
     padding: 0 10px;
   }
 }
+
+/* Guides have their own crawlable URLs outside the package selector. */
+.cost-guide {
+  display: block;
+  width: fit-content;
+  padding: 10px 0;
+  color: var(--lagoon);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#app-plans .cost-guide {
+  color: var(--mint);
+}
