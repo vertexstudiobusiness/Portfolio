@@ -2,7 +2,6 @@ const menu = document.getElementById("mobile-menu");
 const menuButton = document.querySelector(".menu-btn");
 menuButton.addEventListener("click", () => {
   menu.showModal();
-  menu.querySelector(".menu-close").focus();
   menuButton.setAttribute("aria-expanded", "true");
   document.body.style.overflow = "hidden";
 });
@@ -11,12 +10,7 @@ menu.addEventListener("close", () => {
   document.body.style.overflow = "";
 });
 menu.querySelector(".menu-close").addEventListener("click", () => menu.close());
-menu.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
-  menu.close();
-  const target = document.querySelector(link.hash);
-  target.tabIndex = -1;
-  target.focus({preventScroll:true});
-}));
+menu.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => menu.close()));
 menu.addEventListener("click", (event) => {
   if (event.target !== menu) return;
   const box = menu.getBoundingClientRect();
@@ -42,7 +36,6 @@ document.querySelectorAll("[data-service]").forEach((link) => {
   if (!faq) return;
   faq.querySelectorAll(".question").forEach((btn, i) => {
     const answer = btn.nextElementSibling;
-    answer.inert = true;
     answer.id = "answer-" + i;
     answer.setAttribute("aria-hidden", "true");
     btn.setAttribute("aria-controls", answer.id);
@@ -51,7 +44,6 @@ document.querySelectorAll("[data-service]").forEach((link) => {
       const expanded = btn.getAttribute("aria-expanded") === "true";
       btn.setAttribute("aria-expanded", String(!expanded));
       answer.setAttribute("aria-hidden", String(expanded));
-      answer.inert = expanded;
       item.classList.toggle("open", !expanded);
     });
   });
@@ -69,10 +61,9 @@ document.querySelectorAll("[data-service]").forEach((link) => {
      Every submitted enquiry is POSTed here and delivered to the inbox
      registered for this access key at web3forms.com —
      vertexstudiobusiness5@gmail.com. */
-  const ENDPOINT = form.action;
+  const ENDPOINT = "https://api.web3forms.com/submit";
+  const ACCESS_KEY = "157c2951-a1c6-422a-84fa-138c780a131a";
 
-
-  form.noValidate = true;
   const requiredFields = [...form.querySelectorAll("[required]")];
 
   function validateField(field) {
@@ -126,7 +117,7 @@ document.querySelectorAll("[data-service]").forEach((link) => {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
-          access_key: formData.get("access_key"),
+          access_key: ACCESS_KEY,
           subject: "New Enquiry — " + data.service,
           from_name: "Vertex Studio Website",
           ...data,
@@ -138,7 +129,8 @@ document.querySelectorAll("[data-service]").forEach((link) => {
       form.dispatchEvent(new Event("enquirysent"));
       successMsg.classList.add("show");
       successMsg.focus();
-    } catch {
+    } catch (err) {
+      console.error("[enquiry-form] Submission error:", err);
       errorMsg.hidden = false;
     } finally {
       submitBtn.disabled = false;
@@ -161,14 +153,14 @@ document.querySelectorAll("[data-service]").forEach((link) => {
   });
 })();
 
-// Separate the sticky header from scrolling content.
+// The skyline shows through the header only while at the top of the page.
 const header = document.querySelector(".head-wrap");
 const shadeHeader = () => header.classList.toggle("scrolled", scrollY > 24);
 shadeHeader();
 addEventListener("scroll", shadeHeader, { passive: true });
 
 const navLinks = [...document.querySelectorAll(".top-nav a")];
-const navObserver = window.IntersectionObserver && new IntersectionObserver(
+const navObserver = new IntersectionObserver(
   (entries) => {
     for (const entry of entries) {
       const link = navLinks.find((link) => link.hash === "#" + entry.target.id);
@@ -178,7 +170,7 @@ const navObserver = window.IntersectionObserver && new IntersectionObserver(
   },
   { rootMargin: "-20% 0px -50% 0px" },
 );
-navLinks.forEach((link) => navObserver?.observe(document.querySelector(link.hash)));
+navLinks.forEach((link) => navObserver.observe(document.querySelector(link.hash)));
 
 const canTilt = matchMedia("(hover:hover) and (prefers-reduced-motion:no-preference)");
 for (const preview of document.querySelectorAll(".card-img")) {
