@@ -113,7 +113,9 @@ for (const link of all("#portfolio .card-img")) {
     cancelAnimationFrame(decay);
     decay = requestAnimationFrame(fade);
   }
-  link.addEventListener("pointerenter", disturb);
+  link.addEventListener("pointerenter", (event) => {
+    if (event.pointerType !== "touch") disturb(event);
+  });
   link.addEventListener("pointermove", (e) => {
     if (e.pointerType !== "touch") disturb(e);
   });
@@ -147,3 +149,23 @@ all(".foot-row nav a").forEach((link, i) => {
     });
   });
 });
+
+// Move the reflected light on the surface under the pointer only.
+const precise = matchMedia("(hover:hover) and (pointer:fine)");
+for (const surface of all(
+  ".site-head,.scene-dock,.intro .talk,.steps .step,.app-option,.estimate,.up-meal,#portfolio .card:not(.project-note),.up-plan--featured,#ecommerce-plans .card:nth-child(2)",
+)) {
+  surface.classList.add("reflective");
+  let frame;
+  surface.addEventListener("pointermove", (event) => {
+    if (frame || !enabled() || !precise.matches) return;
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      const rect = surface.getBoundingClientRect();
+      surface.style.setProperty(
+        "--light-x",
+        Math.round((100 * (event.clientX - rect.left)) / rect.width) + "%",
+      );
+    });
+  });
+}

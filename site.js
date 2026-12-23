@@ -12,7 +12,10 @@ menu.addEventListener("close", () => {
 menu.querySelector(".menu-close").addEventListener("click", () => menu.close());
 menu.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => menu.close()));
 menu.addEventListener("click", (event) => {
-  if (event.target === menu && event.clientX < menu.getBoundingClientRect().left) menu.close();
+  if (event.target !== menu) return;
+  const box = menu.getBoundingClientRect();
+  if (event.clientX < box.left || event.clientX > box.right ||
+      event.clientY < box.top || event.clientY > box.bottom) menu.close();
 });
 matchMedia("(min-width: 961px)").addEventListener("change", (event) => {
   if (event.matches && menu.open) menu.close();

@@ -50,10 +50,16 @@ for (const band of document.querySelectorAll(".connect,#up-maintenance,#template
 }
 
 const running = new Set();
+const touch = matchMedia("(pointer:coarse)");
 const ease = "cubic-bezier(.18,.6,.22,1)";
 function play(el, frames, duration, delay = 0) {
   if (!el || el.matches(":focus-within")) return;
-  const animation = el.animate(frames, { duration, delay, easing: ease, fill: "backwards" });
+  const animation = el.animate(frames, {
+    duration: touch.matches ? duration * 0.68 : duration,
+    delay: touch.matches ? delay * 0.6 : delay,
+    easing: ease,
+    fill: "backwards",
+  });
   running.add(animation);
   animation.onfinish = animation.oncancel = () => running.delete(animation);
 }
@@ -210,7 +216,8 @@ const observer =
           if (!isIntersecting) continue;
           if (!root.classList.contains("in-motion")) continue;
           observer.unobserve(el);
-          rearm.observe(el);
+          // Show each reveal once on touch screens, including during fast scrolls.
+          if (!touch.matches) rearm.observe(el);
           const group = el.parentElement;
           const position = groups.get(group) || 0;
           groups.set(group, position + 1);

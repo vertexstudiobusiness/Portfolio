@@ -1,0 +1,483 @@
+/* The light source is shared by the rim and the inner reflection. */
+:root {
+  --frost: blur(18px) saturate(165%);
+  --polish:
+    inset 0 1px 1px #ffffff9c, inset 1px 0 1px #eaffff42, inset -1px -2px 3px #bfffff30,
+    inset 0 -1px 1px #001c274d, 0 8px 22px -9px #00182080;
+  --ice: linear-gradient(128deg, #ffffffd9, #ffffff80 58%, #ecfffbad);
+  --glass-shadow:
+    inset 0 2px 1px #fff, inset 1px 0 1px #ffffffbd, inset -1px -1px 2px #fff9, 0 16px 42px -24px #06465057,
+    0 2px 4px #01363e0a;
+}
+:root, .reflective {
+  --reflection:
+    radial-gradient(ellipse 74% 100% at var(--light-x, 18%) -30%, #efffff47, transparent 85%),
+    linear-gradient(145deg, #ffffff14, transparent 42% 67%, #98fff41a);
+}
+.head-wrap,
+.head-wrap.scrolled,
+.in-motion .head-wrap.scrolled {
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.site-head {
+  isolation: isolate;
+}
+.site-head::before {
+  content: "";
+  position: absolute;
+  inset: 9px -1.6vw;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--reflection), #021720b8;
+  border: 1px solid #c3fffb54;
+  border-radius: 64px;
+  box-shadow: var(--polish);
+  -webkit-backdrop-filter: var(--frost);
+  backdrop-filter: var(--frost);
+}
+.scrolled .site-head::before {
+  background-color: #021720d9;
+  inset-block: 6px;
+}
+.site-head :is(.menu-btn, .motion-toggle, .talk),
+.controls button,
+.scene-dock,
+.replay,
+.expand:not([hidden]),
+.intro .work,
+.viewer-bar button,
+#entrance button,
+.plan-kind,
+.app-selector,
+.spin,
+.finishes {
+  background: var(--reflection), #051b2587;
+  border: 1px solid #dbffff4f;
+  box-shadow: var(--polish);
+}
+.site-head .menu-btn {
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  line-height: 1;
+  padding: 0;
+}
+.site-head .talk {
+  backdrop-filter: none;
+}
+.scene-dock,
+.replay,
+.intro .work,
+.controls button,
+.expand:not([hidden]),
+.spin {
+  -webkit-backdrop-filter: var(--frost);
+  backdrop-filter: var(--frost);
+}
+.controls button:hover,
+.intro .work:hover,
+.site-head .talk:hover,
+.replay:hover {
+  background-color: #edfffb;
+  color: var(--ink);
+}
+.opening .intro .talk,
+.app-details .talk,
+.app-scope .talk,
+#contact .btn-submit,
+#unixark-pricing :is(.up-btn, .btn-cta),
+#apply-plan,
+.closing .btn {
+  background-image: var(--reflection);
+  box-shadow: var(--polish);
+}
+.in-motion :is(.talk, .work, .menu-btn, .controls button, .btn-submit, .expand, .up-btn, .btn-cta):active {
+  scale: 0.96;
+}
+.mobile-menu {
+  inset: 10px 10px auto auto;
+  height: auto;
+  max-height: calc(100dvh - 20px);
+  padding: 14px;
+  background: var(--ice), #d8f5f1bf;
+  border: 1px solid #fff9;
+  border-radius: 32px;
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: var(--frost);
+  backdrop-filter: var(--frost);
+  overscroll-behavior: contain;
+}
+.mobile-nav {
+  padding: 10px 0 0;
+  gap: 4px;
+}
+.mobile-nav a,
+.menu-close {
+  border-radius: 24px;
+  background: #fff7;
+  min-height: 46px;
+}
+.mobile-nav a {
+  padding: 14px 20px;
+}
+.mobile-nav a::after {
+  content: "→";
+  float: right;
+  color: var(--lagoon);
+}
+.mobile-nav a:is(:hover, :focus-visible) {
+  background: var(--ink);
+  color: white;
+}
+.mobile-nav a:is(:hover, :focus-visible)::after {
+  color: var(--mint);
+}
+
+/* Subtle colour behind the translucent surfaces keeps their edges visible. */
+#portfolio,
+#unixark-pricing #up-maintenance {
+  background:
+    radial-gradient(ellipse at 4% 37%, #0b5158, transparent 52%),
+    radial-gradient(ellipse at 100% 85%, #19414f, transparent 48%), #03151f;
+}
+#apps {
+  background: radial-gradient(ellipse at 80% 32%, #12635a66, transparent 58%), #031820;
+}
+#unixark-pricing :is(#up-plans, #up-add-ons, #ecommerce-plans),
+#faq,
+#contact,
+.steps {
+  background-image:
+    radial-gradient(ellipse at 2% 30%, #6ce9d050, transparent 52%),
+    radial-gradient(ellipse at 98% 70%, #86c9ed4d, transparent 54%),
+    radial-gradient(ellipse at 58% 100%, #ffcf7c30, transparent 52%);
+}
+#unixark-pricing :is(.up-plan, .up-service:not(.custom), #ecommerce-plans .card),
+#contact .form-card,
+#faq .item,
+.price-links a:not(:hover) {
+  background: var(--ice);
+  border: 1px solid #ffffffe0;
+  box-shadow: var(--glass-shadow);
+}
+#portfolio .card:not(.project-note),
+#unixark-pricing .up-meal,
+.estimate,
+.app-option:not(:has(:checked)),
+.closing .foot-row {
+  background: var(--reflection), #02182280;
+  border: 1px solid #e1fffa45;
+  box-shadow: var(--polish);
+}
+.steps .step,
+#unixark-pricing :is(.up-plan.up-plan--featured, .up-service.custom, #ecommerce-plans .card:nth-child(2)) {
+  background: var(--reflection), linear-gradient(150deg, #11444cfa, #031720f5 68%, #073e42ed);
+  border: 1px solid #97dadc94;
+  box-shadow: var(--polish);
+}
+#templates .panel,
+#portfolio .project-note,
+.handset,
+.app-option:has(:checked) {
+  box-shadow:
+    var(--polish),
+    0 24px 54px -30px #001b22a8;
+}
+#contact :is(input:not([type="hidden"]), textarea, select) {
+  background-color: #ffffffb8;
+  border: 1px solid #164f503b;
+  box-shadow:
+    inset 0 2px 5px #00383e0c,
+    0 1px 1px white;
+}
+#contact [aria-invalid="true"] {
+  border-color: #99291e !important;
+}
+@media (min-width: 961px) {
+  #contact .form-card,
+  .estimate,
+  #portfolio .card:not(.project-note),
+  #unixark-pricing .up-meal {
+    -webkit-backdrop-filter: blur(12px) saturate(135%);
+    backdrop-filter: blur(12px) saturate(135%);
+  }
+}
+
+/* One sliding lens per group. Native radios keep their full hit areas. */
+@supports selector(:has(*)) {
+  :is(.plan-kind, .app-selector) {
+    position: relative;
+    isolation: isolate;
+    gap: 0;
+  }
+  .plan-kind {
+    --segments: 2;
+  }
+  .app-selector {
+    --segments: 3;
+  }
+  :is(.plan-kind, .app-selector)::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 5px auto 5px 5px;
+    width: calc((100% - 10px) / var(--segments));
+    border-radius: 50px;
+    background: linear-gradient(145deg, #fff, #adfff1 55%, #83e4d8);
+    box-shadow:
+      var(--polish),
+      0 0 16px #62ffe832;
+    transform: translateX(var(--offset, 0%));
+  }
+  .in-motion :is(.plan-kind, .app-selector)::before {
+    transition: transform 0.48s cubic-bezier(0.2, 0.85, 0.28, 1.09);
+  }
+  :is(.plan-kind, .app-selector):has(label:nth-of-type(2) :checked) {
+    --offset: 100%;
+  }
+  .app-selector:has(label:nth-of-type(3) :checked) {
+    --offset: 200%;
+  }
+  :is(.plan-kind, .app-selector) label:has(:checked) {
+    background: transparent;
+    color: var(--ink);
+  }
+}
+@media (max-width: 960px) {
+  :root {
+    --frost: blur(10px) saturate(135%);
+  }
+  .site-head::before {
+    inset: 6px -3vw;
+  }
+  .brand-card {
+    gap: 7px;
+  }
+  #unixark-pricing .up-meal,
+  .controls button,
+  .expand:not([hidden]),
+  .replay,
+  .intro .work {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background-color: #021824bf;
+  }
+  #contact :is(input, select, textarea),
+  #planner select {
+    font-size: 16px;
+  }
+  .field {
+    scroll-margin-top: calc(var(--head) + 14px);
+  }
+  .question,
+  .plan-jump,
+  .price-links a,
+  .card-link,
+  .inspect,
+  .menu-close {
+    min-height: 44px;
+  }
+  .plan-jump,
+  .card-link {
+    display: inline-flex;
+    align-items: center;
+  }
+  .mobile-menu {
+    padding-bottom: max(14px, env(safe-area-inset-bottom));
+  }
+}
+@media (max-width: 760px) {
+  .hero {
+    padding-bottom: calc(20px + env(safe-area-inset-bottom));
+  }
+  .scene-dock {
+    bottom: calc(20px + env(safe-area-inset-bottom));
+  }
+  .exhibit .model {
+    width: min(91%, 42svh, 390px);
+  }
+  #portfolio .card-body,
+  #contact .form-card {
+    padding: clamp(18px, 5vw, 26px);
+  }
+  #contact .wrap {
+    gap: 32px;
+  }
+  .closing .foot-row {
+    padding: 12px 16px 18px;
+  }
+  .mobile-menu {
+    width: min(92vw, 380px);
+  }
+}
+@media (max-width: 380px) {
+  .brand-card {
+    gap: 4px;
+    font-size: 18px;
+  }
+  .exhibit .controls button {
+    width: 44px;
+    height: 44px;
+  }
+  .scene-dock .landscapes button {
+    width: 40px;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --frost: none;
+    --ice: linear-gradient(#f7fffc, #f7fffc);
+  }
+  .site-head::before,
+  .scene-dock,
+  .mobile-menu,
+  .estimate,
+  #unixark-pricing .up-meal {
+    background-color: #03212b;
+  }
+  .mobile-menu {
+    background: white;
+  }
+}
+
+/* Keep the full menu within reach when a phone is rotated. */
+@media (min-width: 520px) and (max-height: 500px) {
+  .mobile-menu {
+    width: min(94vw, 560px);
+    padding: 10px;
+  }
+  .mobile-nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 6px;
+  }
+  .mobile-nav a {
+    padding: 12px 14px;
+    font-size: 15px;
+  }
+}
+@media (min-width: 640px) and (max-width: 960px) and (max-height: 500px) {
+  .hero {
+    display: grid;
+    align-items: center;
+    grid-template-columns: 52% 48%;
+    min-height: 100svh;
+    padding: 82px 0 78px;
+  }
+  .hero h1 {
+    font-size: clamp(38px, 6.1vw, 52px);
+    margin: 12px 0;
+  }
+  .intro p {
+    font-size: 14px;
+    line-height: 1.48;
+  }
+  .hero .intro .actions {
+    margin-top: 14px;
+    gap: 8px;
+  }
+  .hero .intro .actions a {
+    font-size: 13px;
+    padding: 0 12px;
+    height: 44px;
+  }
+  .hero .exhibit {
+    position: static;
+    margin: 0 !important;
+  }
+  .hero .exhibit .model {
+    position: relative;
+    inset: auto;
+    width: min(100%, 67svh);
+    margin: auto;
+    transform: none;
+  }
+  .hero .exhibit .controls {
+    position: absolute;
+    bottom: 14px;
+    right: 0;
+  }
+  .hero .exhibit .controls output,
+  .hero .scroll {
+    display: none;
+  }
+  .hero .expand {
+    top: 80px;
+    right: 0;
+  }
+  .hero .scene-dock {
+    left: 50%;
+    translate: -50% 0;
+    bottom: 14px;
+  }
+  .hero .replay {
+    top: auto;
+    bottom: 14px;
+    left: 0;
+  }
+}
+@media (pointer: coarse) {
+  .in-motion .mobile-menu[open] .mobile-nav a {
+    animation-duration: 0.48s;
+    animation-delay: calc(var(--order) * 32ms);
+  }
+  .in-motion .mobile-menu[open] {
+    animation-duration: 0.38s;
+  }
+  .in-motion .filament path {
+    animation: none;
+    stroke-dasharray: none;
+  }
+  .model.active canvas {
+    touch-action: pan-y pinch-zoom;
+  }
+  .app-selector label,
+  .plan-kind label {
+    min-height: 46px;
+  }
+  html.in-motion:focus-within {
+    scroll-behavior: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  #unixark-pricing .up-service-grid {
+    gap: 12px;
+  }
+  #unixark-pricing .up-service {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 4px 14px;
+    padding: 16px 34px 16px 14px;
+    align-items: center;
+    border-radius: 22px;
+  }
+  #unixark-pricing .up-service .up-ico {
+    grid-row: span 2;
+    width: 44px;
+    height: 44px;
+  }
+  #unixark-pricing .up-service h3 {
+    padding: 0;
+    font-size: 15px;
+  }
+  #unixark-pricing .up-service h3 a::before {
+    right: 14px;
+    top: 19px;
+  }
+  #unixark-pricing .up-service .up-svc-price {
+    margin: 0;
+    font-size: 18px;
+  }
+}
+@media (min-width: 640px) and (max-width: 960px) and (max-height: 420px) {
+  .hero h1 {
+    font-size: clamp(34px, 11svh, 44px);
+    margin: 8px 0;
+  }
+  .hero .intro .actions {
+    margin-top: 10px;
+  }
+}
