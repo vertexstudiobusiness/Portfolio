@@ -125,13 +125,13 @@
   pointer-events: none;
 }
 .device-stage::before {
-  inset: -24% -18%;
+  inset: -18% 0;
   background: radial-gradient(ellipse closest-side, var(--light), transparent);
   opacity: 0.32;
 }
 .device-stage::after {
-  width: 112%;
-  height: 45%;
+  width: 76%;
+  height: min(36%, 210px);
   border-radius: 50%;
   border: 1px solid var(--tint);
   transform: rotate(-32deg);
@@ -360,10 +360,12 @@
 }
 @media (min-width: 761px) and (max-width: 900px) {
   .handset {
-    scale: 0.88;
+    scale: 0.8;
   }
 }
 @media (max-width: 360px) {
+  .handset {scale: .65}
+  .device-stage {height: 410px}
   #apps h2 {
     font-size: 37px;
   }

@@ -126,9 +126,6 @@ function initPlanner() {
     };
     $(section + " .up-head").append(jump);
   }
-  const cta = $(".intro .talk");
-  cta.href = "#planner";
-  cta.firstChild.nodeValue = "Find my plan ";
 }
 initPlanner();
 

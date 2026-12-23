@@ -1,523 +1,173 @@
-/* Motion is opt-in from motion.js. A missing script leaves the page readable. */
-h1 > span {
-  display: block;
-}
-.site-head {
-  position: relative;
-}
-.motion-toggle {
-  width: 44px;
-  height: 44px;
-  display: grid;
-  place-items: center;
-  color: #d5fffa;
-  border: 1px solid #92ffeb40;
-  border-radius: 50%;
-  cursor: pointer;
-  background: #02151d4d;
-}
-.motion-toggle[hidden],
-.motion-toggle[aria-pressed="true"] path:first-child,
-.motion-toggle[aria-pressed="false"] path + path {
-  display: none;
-}
-.motion-toggle:hover {
-  border-color: var(--mint);
-  color: var(--mint);
-}
-.motion-toggle[aria-pressed="true"] svg {
-  color: #e1eded;
-}
-@media (min-width: 961px) {
-  .motion-toggle {
-    position: absolute;
-    right: 155px;
-  }
-  .top-nav {
-    padding-right: 205px;
-  }
-}
-@media (max-width: 1100px) and (min-width: 961px) {
-  .top-nav {
-    gap: 20px;
-  }
-}
-@media (max-width: 960px) {
-  .motion-toggle {
-    margin-left: auto;
-    border-color: transparent;
-  }
-  .motion-toggle:not([hidden]) + .menu-btn {
-    margin-left: 0;
-  }
-}
-@media (max-width: 360px) {
-  .brand-card {
-    gap: 5px;
-  }
-}
-.reading-track {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  height: 2px;
-  width: 100%;
-  background: linear-gradient(to right, #007e77, #69fbe0 82%, #ffdc9a);
-  transform-origin: left;
-  transform: scaleX(0);
-  box-shadow: 0 0 14px #50e6d169;
-  pointer-events: none;
-}
-.orbit-lines {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  pointer-events: none;
-}
-.orbit-lines circle {
-  filter: drop-shadow(0 0 5px #b9fff8);
-}
-#viewer .orbit-lines {
-  display: none;
-}
-.top-nav a:not(.talk) {
-  position: relative;
-}
-.top-nav a:not(.talk)::after {
-  content: "";
-  position: absolute;
-  bottom: 6px;
-  left: 0;
-  width: 100%;
-  height: 1px;
-  background: var(--mint);
-  transform: scaleX(0);
-  transform-origin: right;
-}
-.top-nav a:is([aria-current], :hover, :focus-visible):not(.talk)::after {
-  transform: scaleX(1);
-  transform-origin: left;
-}
-.in-motion .top-nav a:not(.talk)::after {
-  transition: transform 0.62s var(--ease);
-}
-.in-motion .site-head {
-  transition: height 0.75s var(--ease);
-}
-.in-motion .head-wrap {
-  transition:
-    background 0.68s ease,
-    box-shadow 0.68s ease;
-}
-.in-motion .head-wrap.scrolled {
-  box-shadow: 0 6px 40px #01171921;
-}
-.in-motion .head-wrap.scrolled .site-head {
-  height: min(74px, var(--head));
-}
-.in-motion .brand-card .mark {
-  transition: transform 1.3s var(--ease);
-}
-.in-motion .scrolled .mark {
-  transform: scale(0.88);
-}
-.in-motion .brand-card:hover .mark {
-  transform: rotate(360deg);
-}
-.in-motion .motion-toggle svg {
-  transition: transform 0.9s var(--ease);
-}
-.in-motion .motion-toggle:hover svg {
-  transform: scale(1.14);
-}
-.in-motion .mobile-menu[open] {
-  animation: menu-in 0.78s var(--ease);
-}
-.in-motion .mobile-menu[open]::backdrop {
-  animation: fade-in 0.65s ease;
-}
-.in-motion .mobile-menu[open] .mobile-nav a {
-  animation: slide-in 0.9s var(--ease) both;
-  animation-delay: calc(var(--order) * 75ms);
-}
-.in-motion .mobile-menu[open] .mobile-nav a:focus {
-  animation: none;
-}
-.in-motion .intro .talk,
-.in-motion .up-btn,
-.in-motion .btn-cta,
-.in-motion .btn-submit {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-}
-.in-motion :is(.talk, .up-btn, .btn-cta, .btn-submit)::after {
-  content: "";
-  inset: -20%;
-  position: absolute;
-  transform: translateX(-100%);
-  pointer-events: none;
-  background: linear-gradient(112deg, transparent 36%, #fff5 50%, transparent 64%);
-}
-.in-motion :is(.talk, .up-btn, .btn-cta, .btn-submit):hover::after {
-  animation: glint 1.1s ease;
-}
-.in-motion #faq .answer {
-  transition: grid-template-rows 0.64s var(--reveal);
-}
-.in-motion #faq .answer-inner {
-  opacity: 0;
-  transition: opacity 0.46s ease;
-}
-.in-motion #faq .open .answer-inner {
-  opacity: 1;
-}
-.in-motion #faq .icon {
-  transition: transform 0.76s var(--ease);
-}
-.in-motion #faq .open .icon {
-  transform: rotate(180deg);
-}
-.in-motion #viewer[open] {
-  animation: fade-in 0.6s var(--ease);
-}
-.in-motion .stage .model {
-  animation: focus-in 1.15s var(--ease);
-}
-.in-motion .finishes button {
-  transition:
-    background 0.55s,
-    color 0.55s;
-}
-.in-motion #form-success.show {
-  animation: slide-in 1.05s var(--ease);
-}
-.in-motion .orbit-lines ellipse {
-  stroke-dasharray: 1;
-  animation: trace 2.65s 0.1s var(--reveal) backwards;
-}
-.in-motion .orbit-lines circle {
-  animation: fade-in 1.25s 1s backwards;
-}
-.in-motion .intro .label svg {
-  animation: compass 2.35s var(--ease);
-}
-.in-motion .scroll span {
-  animation: beckon 1.8s 1.1s ease-in-out 2;
-}
-.in-motion .intro .talk::after {
-  animation: glint 1.6s 1.35s ease;
-}
-@keyframes menu-in {
-  from {
-    transform: translateX(100%);
-  }
-}
-@keyframes fade-in {
-  from {
-    opacity: 0;
-  }
-}
-@keyframes slide-in {
-  from {
-    translate: 22px 0;
-    opacity: 0.05;
-  }
-}
-@keyframes glint {
-  to {
-    transform: translateX(100%);
-  }
-}
-@keyframes focus-in {
-  from {
-    scale: 0.78;
-    opacity: 0.4;
-  }
-}
-@keyframes trace {
-  from {
-    stroke-dashoffset: 1;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-@keyframes compass {
-  from {
-    rotate: -200deg;
-    scale: 0.5;
-  }
-}
-@keyframes beckon {
-  50% {
-    translate: 0 7px;
-    border-color: var(--mint);
-  }
-}
-
-/* Light trails sit behind the text. The view timeline maps their travel to
-   section position, so reversing a scroll also reverses their motion. */
-.connect,
-#up-maintenance,
-#templates .panel,
-.closing {
-  position: relative;
-  isolation: isolate;
-  overflow: clip;
-}
-.filament {
-  pointer-events: none;
-  position: absolute;
-  width: 100%;
-  max-width: none;
-  height: 100%;
-  inset: 0;
-  z-index: -1;
-  opacity: 0.62;
-  color: var(--mint);
-  mask-image: linear-gradient(90deg, #000, transparent 29%, transparent 70%, #000);
-}
-.connect .filament {
-  mask-image: linear-gradient(0deg, #000, transparent 50%);
-}
-.closing .filament {
-  mask-image: linear-gradient(100deg, transparent 36%, #000 92%);
-  opacity: 0.85;
-}
-#templates .filament {
-  opacity: 0.3;
-}
-@keyframes depart {
-  to {
-    translate: 0 -8vh;
-    opacity: 0.2;
-  }
-}
-@keyframes hover-high {
-  to {
-    translate: 0 15vh;
-  }
-}
-@keyframes orbit-pass {
-  to {
-    rotate: 95deg;
-    scale: 0.82;
-  }
-}
-@keyframes drift {
-  from {
-    translate: 0 -3%;
-    scale: 1.09;
-  }
-  38%,
-  62% {
-    translate: 0 0;
-    scale: 1;
-  }
-  to {
-    translate: 0 3%;
-    scale: 1.09;
-  }
-}
-@keyframes float-art {
-  from {
-    rotate: -26deg;
-    translate: 0 12%;
-    scale: 0.87;
-  }
-  to {
-    rotate: 30deg;
-    translate: 0 -12%;
-    scale: 1.05;
-  }
-}
-@keyframes light-pass {
-  from {
-    stroke-dashoffset: 1;
-  }
-  to {
-    stroke-dashoffset: -0.04;
-  }
-}
-@keyframes pan-light {
-  from {
-    translate: 0 15%;
-  }
-  to {
-    translate: 0 -15%;
-  }
-}
-@supports (animation-timeline: view()) {
-  .in-motion .opening {
-    view-timeline: --hero;
-  }
-  .in-motion .exhibit .model,
-  .in-motion .opening .intro {
-    animation: hover-high linear both;
-    animation-timeline: --hero;
-    animation-range: exit 0% exit 88%;
-  }
-  .in-motion .opening .intro {
-    animation-name: depart;
-    animation-range: exit 0% exit 75%;
-  }
-  .in-motion .exhibit .orbit-lines {
-    animation: orbit-pass linear both;
-    animation-timeline: --hero;
-    animation-range: exit 0% exit 95%;
-  }
-  .in-motion .card-img {
-    view-timeline: --preview;
-  }
-  .in-motion .card-img img {
-    animation: drift linear both;
-    animation-timeline: --preview;
-  }
-  .in-motion :is(.well img, .contact-art) {
-    animation: float-art linear both;
-    animation-timeline: view();
-  }
-  .in-motion :is(.connect, #up-maintenance, #templates .panel, .closing) {
-    view-timeline: --band;
-  }
-  .in-motion .filament {
-    animation: pan-light linear both;
-    animation-timeline: --band;
-  }
-  .in-motion .filament path {
-    stroke-dasharray: 1;
-    animation: light-pass linear both;
-    animation-timeline: --band;
-    animation-range: entry 0% cover 65%;
-  }
-  .in-motion .closing .filament path {
-    animation-range: entry 0% entry 98%;
-  }
-  @media (max-width: 760px) {
-    .in-motion .exhibit .model {
-      animation-name: none;
-    }
-  }
-}
-html.motion-off *,
-html.motion-off *::before,
-html.motion-off *::after {
-  animation: none !important;
-  transition: none !important;
-}
-.in-motion .top-nav .talk {
-  overflow: hidden;
-  isolation: isolate;
-}
-html.in-motion:focus-within {
-  scroll-behavior: smooth;
-}
-.in-motion .opening,
-.in-motion main,
-.in-motion .closing {
-  overflow-x: clip;
-}
-.in-motion .opening {
-  overflow-y: hidden;
-}
-.in-motion .intro,
-.in-motion .model {
-  transform-origin: center;
-}
-.in-motion .intro h1 > span {
-  transform-origin: 50% 100%;
-}
-.in-motion .up-price-rule {
-  transform-origin: left;
-}
-/* A static alternative for people who opt out independently of the OS. */
-.motion-off
-  :is(
-    .step,
-    .card,
-    .up-card,
-    .up-meal,
-    .talk,
-    .work,
-    .btn-submit,
-    .btn,
-    .up-btn,
-    .gallery-link,
-    .btn-cta
-  ):hover,
-.motion-off :is(.card, .step, .up-service, .talk, .work):hover :is(img, .up-ico, span) {
-  transform: none !important;
-}
-.in-motion #contact .field label {
-  transform-origin: left;
-  transition:
-    color 0.4s ease,
-    translate 0.5s var(--ease);
-}
-.in-motion #contact .field:focus-within label {
-  color: var(--spruce-700);
-  translate: 4px 0;
-}
-.in-motion .foot-row nav a {
-  display: inline-block;
-  transition:
-    color 0.4s ease,
-    translate 0.5s var(--ease);
-}
-.in-motion .foot-row nav a:hover {
-  opacity: 1;
-  color: var(--mint);
-  translate: 0 -3px;
-}
-
-/* Separate the glass layers as the planner enters, then settle for reading. */
-@keyframes assemble-stack {
-  from { translate: 0 var(--offset); rotate: var(--twist); }
-  to { translate: 0 0; rotate: 0deg; }
-}
-@keyframes glass-reflection {
-  from { translate: -110% 0; }
-  to { translate: 110% 0; }
-}
-@keyframes service-turn {
-  from { rotate: -12deg; }
-  50% { rotate: 0deg; }
-  to { rotate: 12deg; }
-}
-@supports (animation-timeline: view()) {
-  .in-motion .blueprint {
-    view-timeline: --stack;
-  }
-  .in-motion .sheets i:first-child {
-    --offset: 52px;
-    --twist: 18deg;
-  }
-  .in-motion .sheets i:nth-child(2) {
-    --offset: 28px;
-    --twist: 9deg;
-  }
-  .in-motion .sheets i:not(:last-child) {
-    animation: assemble-stack linear both;
-    animation-timeline: --stack;
-    animation-range: entry 0% cover 42%;
-  }
-  .in-motion .sheets i:last-child {
-    overflow: hidden;
-  }
-  .in-motion .sheets i:last-child::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(110deg, transparent 28%, #ffffff4a 50%, transparent 64%);
-    animation: glass-reflection linear both;
-    animation-timeline: --stack;
-    animation-range: cover 18% cover 75%;
-  }
-  .in-motion .up-ico svg {
-    animation: service-turn linear both;
-    animation-timeline: view();
-  }
-}
+/* Header, studio stage and the optional full-screen inspection view */
+:root {
+  --paper:#faf9f3;
+  --ink:#092e2d;
+  --deep:#062d2c;
+  --gold:#e1aa50;
+  --head:84px;
+  --width:min(88%,1400px);
+}
+[hidden] {display:none!important}
+button,input,select,textarea {font:inherit}
+button {cursor:pointer}
+.head-wrap {
+  position:sticky;top:0;z-index:10;background:var(--paper);
+  border-bottom:1px solid #103d3418;
+}
+.head-wrap.scrolled {box-shadow:0 7px 25px #1438330c}
+.site-head,.brand-card,.top-nav,.talk,.work,.intro .actions,.label,.controls,
+#rotate-help,.viewer-bar,.finishes,.scene-dock,.landscapes,.spin {display:flex;align-items:center}
+.site-head {width:var(--width);height:var(--head);margin:auto;justify-content:space-between}
+.brand-card {gap:11px}
+.mark {width:41px;height:41px}
+.wordmark {font-size:clamp(19px,1.75vw,28px);letter-spacing:-.065em;font-weight:800}
+.top-nav {gap:clamp(16px,2vw,36px);font-size:14px;font-weight:650}
+.top-nav>a:not(.talk) {padding:13px 0}
+.top-nav>a:is(:hover,[aria-current]) {text-decoration:underline;text-underline-offset:7px}
+.talk,.work {
+  justify-content:center;gap:22px;padding:0 25px;min-height:54px;
+  border-radius:40px;font-size:15px;font-weight:700;letter-spacing:-.02em;
+}
+.talk {color:white;background:var(--lagoon);box-shadow:0 6px 12px #05372b14,inset 0 1px 0 #ffffff40}
+.talk:hover {background:#043934}
+.talk span {display:flex}
+.top-nav .talk {min-height:46px;padding:0 21px;gap:15px;background:var(--deep)}
+.work {border:1px solid #0b453c50}
+.work:hover {background:white}
+.work span {font-size:20px}
+.menu-btn,.menu-close {background:none;color:inherit;border:0;min-height:44px;font-weight:700}
+.menu-btn {display:none;width:44px;font-size:24px}
+.mobile-menu {margin:0 0 0 auto;border:0;min-height:100dvh;width:min(90%,410px);background:var(--paper);color:var(--ink);padding:24px}
+.mobile-menu::backdrop,#viewer::backdrop {background:#02201d80}
+.menu-close {display:block;margin-left:auto}
+.mobile-nav a {display:block;padding:17px 0;font-size:22px;border-bottom:1px solid #12493e29}
+.reading-track {height:2px;background:var(--lagoon);transform-origin:left;position:absolute;inset:auto 0 -1px}
+.opening {
+  background:radial-gradient(ellipse 44% 75% at 78% 59%,#bcdfd76e,transparent),
+    radial-gradient(ellipse 38% 80% at 100% 0%,#ffe1a647,transparent),var(--paper);
+}
+.hero {
+  display:grid;grid-template-columns:49% 51%;align-items:center;
+  position:relative;width:var(--width);margin:auto;padding-block:clamp(36px,4vw,76px);
+}
+.label {gap:12px;text-transform:uppercase;letter-spacing:.17em;font-size:12px;font-weight:800;color:var(--lagoon)}
+.label svg,.spark {color:#bb8839}
+.intro h1 {
+  font-size:clamp(76px,7.6vw,128px);font-weight:600;line-height:.98;
+  letter-spacing:-.083em;margin:26px 0 24px;text-wrap:initial;
+}
+.intro h1 span:first-child {display:block}
+.intro h1 span:last-child {white-space:nowrap}
+.intro h1 em {color:var(--lagoon);font:italic 1.12em/.85 Georgia,serif;letter-spacing:-.07em}
+.spark {width:.32em;margin-left:.12em;vertical-align:top}
+.intro p {margin:0 0 32px;font-size:clamp(17px,1.38vw,22px);color:#405b55;line-height:1.65;max-width:24em}
+.intro p a {white-space:nowrap}
+.intro strong {color:var(--lagoon);font-weight:800}
+.intro .actions {gap:14px;flex-wrap:wrap;margin-top:0}
+.exhibit {position:relative;min-width:0}
+.model {position:relative;width:100%;aspect-ratio:1;isolation:isolate}
+.model img,.model canvas {display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:contain}
+.model.active img {visibility:hidden}
+.model canvas {cursor:grab;touch-action:pan-y pinch-zoom;border-radius:25px}
+.model canvas:active {cursor:grabbing}
+.exhibit:before {
+  content:"";position:absolute;width:76%;height:10%;left:11%;bottom:7%;
+  background:radial-gradient(ellipse,#07584947,transparent 68%);transform:rotate(-3deg);
+}
+.motion-toggle,.expand,.controls button,.exit,.cycle-toggle,.landscapes button {
+  border:1px solid #06363224;width:44px;height:44px;color:var(--ink);
+  background:#ffffff75;border-radius:50%;display:grid;place-items:center;
+}
+.motion-toggle {border:none;background:transparent}
+.motion-toggle[aria-pressed=true] path:first-child,.motion-toggle[aria-pressed=false] path+path,
+.cycle-toggle.paused path:first-child,.cycle-toggle:not(.paused) path+path {display:none}
+.expand {position:absolute;right:0;top:5%}
+.controls {justify-content:center;gap:10px;font-size:13px;font-weight:650}
+.controls button,.exit {font-size:22px}
+.controls output {margin-inline:7px;font:12px var(--mono)}
+#rotate-help {gap:8px}
+.key-hint,.controls:focus-within .drag-hint {display:none}
+.controls:focus-within .key-hint {display:inline}
+.scene-dock {position:absolute;left:0;bottom:17px;gap:8px}
+.scene-name {font-size:12px;font-weight:700}
+.landscapes button {position:relative;border:none;background:none}
+.landscapes button:before {content:"";border-radius:50%;width:19px;height:19px;background:linear-gradient(150deg,#a2f6df,#006a64 55%,#042d32)}
+.landscapes button:nth-child(2):before {background:linear-gradient(140deg,#ffe6bb,#ce8329 55%,#793510)}
+.landscapes button:nth-child(3):before {background:linear-gradient(140deg,#fbf9ff,#a8b1d0 55%,#484c65)}
+.landscapes button[aria-pressed=true]:before {outline:1px solid;outline-offset:4px}
+.landscapes svg {position:absolute;inset:2px;fill:none;stroke:var(--lagoon);stroke-width:2;stroke-dasharray:1;rotate:-90deg}
+:is(.motion-toggle,.controls button,.expand,.cycle-toggle,.exit):hover {background:white;box-shadow:0 4px 15px #12332f18}
+#viewer {
+  width:100vw;height:100dvh;max-width:none;max-height:none;border:0;
+  color:var(--ink);background:radial-gradient(ellipse at center,#d2ece3,var(--paper));
+  padding:20px;
+}
+body:has(#viewer[open]) {overflow:hidden}
+#viewer[open] {display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr auto;align-items:center}
+.viewer-bar,.stage {grid-column:1/-1}
+.viewer-bar {justify-content:space-between}
+.stage .model {width:min(90vw,calc(100dvh - 205px));margin:auto}
+.spin,.finishes button {border:1px solid #26464133;background:transparent;color:inherit;border-radius:24px;min-height:44px;padding:0 16px;gap:8px}
+.spin {justify-self:start}
+.finishes {gap:6px}
+#viewer [aria-pressed=true] {color:white;background:var(--lagoon)}
+#viewer .finishes button[aria-pressed=false] {background:white}
+@media(max-width:1150px){
+  :root {--width:92%}
+  .top-nav {font-size:13px;gap:15px}
+  .intro h1 {font-size:7.6vw}
+  .intro .actions a {padding:0 20px;gap:12px}
+}
+@media(max-width:960px){
+  :root {--head:72px}
+  .top-nav {display:none}
+  .menu-btn {display:block}
+  .brand-card {width:100%}
+  .wordmark {font-size:22px;flex:1}
+  .motion-toggle {position:static}
+  .hero {padding-block:44px 72px}
+  .intro p {font-size:16px}
+  .intro .actions a {padding:0 15px;min-height:48px;font-size:14px}
+  .scene-dock {bottom:12px}
+}
+@media(max-width:720px){
+  :root {--width:89%;--head:68px}
+  .hero {display:flex;flex-direction:column;padding:36px 0 14px}
+  .intro {width:100%}
+  .intro h1 {font-size:min(14vw,84px);margin:20px 0 16px;line-height:1.02}
+  .intro p {margin-bottom:22px;line-height:1.55;max-width:28em}
+  .label {font-size:10px}
+  .exhibit {width:min(100%,420px);margin-top:12px}
+  .scene-dock {position:static;margin-top:8px}
+  .expand {right:0;top:10px}
+  .intro .actions {gap:9px}
+  .controls {gap:5px;font-size:12px}
+  .mark {width:34px;height:34px}
+  .wordmark {font-size:20px}
+  .brand-card {gap:6px}
+  #viewer {padding:12px;grid-template-columns:100%;grid-template-rows:auto 1fr auto auto;justify-items:center;row-gap:6px}
+  #viewer .spin {justify-self:center}
+  .viewer-bar {width:100%}
+  .stage .model {width:min(90vw,max(150px,calc(100dvh - 270px)))}
+}
+@media(max-width:370px){
+  .intro .actions a {font-size:13px;padding:0 11px;gap:6px}
+  .controls output {display:none}
+  .wordmark {font-size:18px}
+}
+.motion-off *,.motion-off *:before,.motion-off *:after {animation:none!important;transition:none!important}
+@media(min-width:961px) {
+  .intro {padding-bottom:50px}
+  .intro h1 span {display:block}
+}
+@media(min-width:721px) and (max-width:960px) {
+  .intro h1 {font-size:7.1vw}
+}
+@media(max-width:360px) {
+  .intro .actions {gap:6px}
+  .intro h1 {font-size:13.7vw}
+}
+@media(prefers-reduced-motion:reduce) {
+  * {scroll-behavior:auto!important}
+}
+.motion-off :is(.step,.card,.talk,.btn,.up-btn,.app-option):hover {transform:none!important}

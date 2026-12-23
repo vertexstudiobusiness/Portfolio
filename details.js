@@ -136,7 +136,7 @@ all(".foot-row nav a").forEach((link, i) => {
     item.append(label);
     track.append(item);
   }
-  track.style.setProperty("--art", "url(compact/" + artwork[i] + ".webp)");
+  track.style.setProperty("--art", "url(compact/" + artwork[i % artwork.length] + ".webp)");
   band.append(track);
   link.append(band);
   link.addEventListener("pointerenter", (e) => {

@@ -13,7 +13,7 @@
   background: var(--deep);
 }
 #unixark-pricing #ecommerce-plans {
-  background: #f3f7fc;
+  background: #f5f6ee;
 }
 #unixark-pricing :is(.up-wrap, #ecommerce-plans .wrap) {
   max-width: 1230px;
@@ -224,11 +224,10 @@
 #unixark-pricing .up-meal {
   border-radius: 20px;
   border: 1px solid #cffff63b;
-  background: linear-gradient(120deg, #c1fffa1c, #ffffff06);
+  background: linear-gradient(135deg,#204b46,#123c38);
   box-shadow:
     inset 0 1px #ffffff2b,
     0 12px 24px #01121933;
-  backdrop-filter: blur(14px);
 }
 #unixark-pricing .up-meal:hover {
   background: #11505d;
@@ -539,4 +538,22 @@
 }
 #app-plans .cost-guide {
   color: var(--mint);
+}
+/* Keep comparison baselines still. Change the rim, never the text position. */
+#unixark-pricing :is(.up-card,.up-plan,.up-service,.up-meal,#ecommerce-plans article):is(:hover,:focus-within) {
+  transform:none;
+  border-color:#549f91;
+}
+#unixark-pricing :is(.up-plan--featured,#ecommerce-plans .card:nth-child(2)) {
+  background:radial-gradient(ellipse at 100% 0%,#174d46,transparent 50%),var(--deep);
+}
+#unixark-pricing #up-maintenance {
+  background:radial-gradient(ellipse at 90% 100%,#156358,transparent 46%),var(--deep);
+}
+#unixark-pricing .up-service:not(.custom) .up-ico {
+  background:linear-gradient(140deg,#f6fffb,#bce5d9);
+  box-shadow:inset 0 1px 0 white,0 3px 6px #08453417;
+}
+#unixark-pricing :is(.up-service,.up-meal) h3 a:focus-visible:after {
+  outline:3px solid #c58b31;outline-offset:-4px;
 }

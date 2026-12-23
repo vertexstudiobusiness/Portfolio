@@ -134,59 +134,37 @@
 }
 </script>
 <title>Web Design &amp; App Development in India | Vertex Studio</title>
-<link rel="preload" as="image" href="dusk.webp">
+<link rel="preload" as="image" href="compact/glass.webp">
 <link rel="preload" as="font" href="manrope.woff2" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="sections.css">
 <link rel="stylesheet" href="studio.css">
 <link rel="stylesheet" href="motion.css">
 <link rel="stylesheet" href="experience.css">
 <link rel="stylesheet" href="pricing.css">
-<link rel="stylesheet" href="entrance.css">
 <link rel="stylesheet" href="details.css">
 <script type="module" src="details.js"></script>
 <link rel="stylesheet" href="apps.css">
 <link rel="stylesheet" href="glass.css">
-<script defer src="vendor/gsap-3.15.1.min.js"></script>
 <script defer src="site.js"></script>
 <script type="module" src="projects.js"></script>
-<link rel="modulepreload" href="entrance.js">
-<link rel="modulepreload" href="passage.js">
 <script type="module" src="motion.js"></script>
 <script type="module" src="sculpture.js"></script>
+<noscript><style>
+  #faq .answer {grid-template-rows:1fr}
+  .menu-btn,.exhibit .expand,.motion-toggle {display:none}
+  .head-wrap {position:static}
+  .top-nav {display:flex;flex-wrap:wrap;gap:12px}
+  .site-head {height:auto;flex-direction:column;padding:12px 0}
+</style></noscript>
 </head>
 <body>
-  <div id="entrance" hidden>
-    <canvas class="passage" aria-hidden="true"></canvas>
-    <div class="seal" aria-hidden="true">
-      <img src="logo.svg" alt="">
-      <span>Vertex Studio</span>
-    </div>
-    <button type="button">Skip intro <span aria-hidden="true">→</span></button>
-  </div>
-  <script>
-    // Show the first frame before deferred modules load. Fail open on slow connections.
-    (() => {
-      const portal = document.getElementById("entrance");
-      if (location.hash || scrollY || document.hidden || navigator.connection?.saveData ||
-          matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      try {
-        if (sessionStorage.getItem("vertex-entered") || localStorage.getItem("vertex-reduce-motion") === "yes") return;
-      } catch {}
-      portal.classList.add("primed");
-      const cancel = () => portal.classList.remove("primed");
-      for (const type of ["pointerdown", "keydown", "scroll"]) {
-        window.addEventListener(type, cancel, { once: true, passive: true });
-      }
-      setTimeout(cancel, 1500);
-    })();
-  </script>
   <a class="skip" href="#hero-h">Skip to content</a>
       <header class="head-wrap">
         <div class="site-head">
           <div class="brand-card">
             <img class="mark" src="logo.svg" width="44" height="44" alt="">
             <a class="wordmark" href=".">Vertex Studio</a>
-            <button type="button" class="motion-toggle" hidden aria-label="Reduce motion and pause automatic scene changes" aria-pressed="false" title="Reduce motion">
+            <button type="button" class="motion-toggle" hidden aria-label="Reduce motion" aria-pressed="false" title="Reduce motion">
               <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7">
                 <path d="M7 4.5v11m6-11v11" stroke-width="2.6"/><path d="M6 4l10 6-10 6z" stroke-linejoin="round"/>
               </svg>
@@ -200,6 +178,7 @@
             <a href="#ecommerce-plans">Stores</a>
             <a href="#apps">Apps</a>
             <a href="#templates">Templates</a>
+            <a href="#faq">FAQ</a>
           <a class="talk" href="#contact">Get a quote <span aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 17 17 3M4 3h13v13"/></svg></span></a>
           </nav>
         </div>
@@ -214,6 +193,7 @@
             <a href="#ecommerce-plans">Online stores</a>
             <a href="#apps">Mobile apps</a>
             <a href="#templates">Templates</a>
+            <a href="#faq">FAQs</a>
             <a href="#contact">Get a quote</a>
           </nav>
         </dialog>
@@ -239,12 +219,12 @@
   </dialog>
 
   <main>
-    <div class="opening">
-      <div class="sky" aria-hidden="true"></div>
+    <div class="opening" id="entrance">
+
       <section class="hero" aria-labelledby="hero-h">
         <div class="intro">
           <div class="label"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 0v20M0 10h20M3 3l14 14M3 17 17 3"/></svg> Web &amp; app development</div>
-          <h1 id="hero-h"><span>Websites</span> <span>that win</span> <span><em>trust.</em><svg class="spark" aria-hidden="true" viewBox="0 0 64 64" fill="currentColor"><path d="M32 0C34 23 41 30 64 32 41 34 34 41 32 64 30 41 23 34 0 32 23 30 30 23 32 0Z"/></svg></span></h1>
+          <h1 id="hero-h" tabindex="-1"><span>Websites</span> <span>that win</span> <span><em>trust.</em><svg class="spark" aria-hidden="true" viewBox="0 0 64 64" fill="currentColor"><path d="M32 0C34 23 41 30 64 32 41 34 34 41 32 64 30 41 23 34 0 32 23 30 30 23 32 0Z"/></svg></span></h1>
           <p>We build sites that show your best work and make it easy to book, buy or call. <a href="#up-plans">Websites from <strong>₹6,999</strong></a>.</p>
           <div class="actions">
             <a class="talk" href="#up-plans">See prices <span aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 17 17 3M4 3h13v13"/></svg></span></a>
@@ -253,20 +233,9 @@
         </div>
         <div class="exhibit">
           <div class="model">
-            <svg class="orbit-lines" aria-hidden="true" viewBox="0 0 600 600" fill="none">
-              <g transform="rotate(-24 300 300)">
-                <ellipse cx="300" cy="300" rx="323" ry="126" pathLength="1" stroke="#a9fff0" stroke-opacity=".37" />
-                <ellipse cx="300" cy="300" rx="340" ry="138" pathLength="1" stroke="#b5fff7" stroke-opacity=".14" />
-                <circle cx="629" cy="300" r="3" fill="#ffdc9a"/>
-                <circle cx="-23" cy="300" r="4" fill="#adfff0"/>
-              </g>
-            </svg>
-            <img src="compact/vertex.webp" fetchpriority="high" decoding="async" alt="A floating triangular loop of fluted teal glass" width="960" height="960">
-            <canvas aria-hidden="true"></canvas>
+            <img src="compact/glass.webp" decoding="async" alt="A continuous loop of ribbed jade glass with gold reflections" width="960" height="960">
+            <canvas hidden tabindex="0" role="group" aria-label="Rotate glass sculpture with the arrow keys. Home resets the view."></canvas>
           </div>
-          <button class="replay" hidden type="button" aria-label="Replay intro" title="Replay intro">
-            <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9a7 7 0 1 1 2 6M3 3v6h6"/></svg><span>Replay intro</span>
-          </button>
           <button class="expand" hidden aria-haspopup="dialog" aria-label="Open 3D viewer" title="Open 3D viewer">
             <svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 7V2h5M13 2h5v5M18 13v5h-5M7 18H2v-5"/></svg>
           </button>
@@ -278,10 +247,10 @@
             <button aria-describedby="rotate-help" aria-label="Next sculpture">→</button>
           </div>
         </div>
-        <div class="scene-dock">
-          <span class="scene-name" aria-hidden="true">Jade coast</span>
-          <div class="landscapes" role="group" aria-label="Choose a sculpture and landscape" hidden>
-            <button type="button" aria-pressed="true" aria-label="Vertex, jade coast" title="Jade coast"></button>
+        <div class="scene-dock" hidden>
+          <span class="scene-name" aria-hidden="true">Jade loop</span>
+          <div class="landscapes" role="group" aria-label="Choose a sculpture" hidden>
+            <button type="button" aria-pressed="true" aria-label="Vertex, jade loop" title="Jade loop"></button>
             <button type="button" aria-pressed="false" aria-label="Orbit, amber dunes" title="Amber dunes"></button>
             <button type="button" aria-pressed="false" aria-label="Knot, silver peaks" title="Silver peaks"></button>
           </div>
@@ -291,11 +260,11 @@
             </svg>
           </button>
         </div>
-        <a class="scroll label" href="#portfolio"><span>↓</span> Explore</a>
+
       </section>
     </div>
     <dialog id="viewer" aria-label="3D sculpture viewer">
-      <div class="sky" aria-hidden="true"></div>
+
       <div class="viewer-bar">
         <span class="label" id="art-title"></span>
         <button class="exit" aria-label="Close 3D viewer">×</button>
@@ -326,7 +295,7 @@
 
           <article class="card">
             <a class="card-img" href="https://eraryankumar.vercel.app/" target="_blank" rel="noopener">
-              <img src="portfolio-ark.jpg" width="942" height="592" decoding="async" srcset="compact/ark.webp 540w, portfolio-ark.jpg 942w" sizes="(max-width: 900px) 88vw, (max-width: 1460px) 43vw, 640px" alt="Preview of the UNIXARK Creation portfolio website — dark cinematic 3D scene with a red moon, torii gates and giant ARK lettering, designed and developed by Vertex Studio" loading="lazy" fetchpriority="low">
+              <img loading="lazy" src="portfolio-ark.jpg" width="942" height="592" decoding="async" srcset="compact/ark.webp 540w, portfolio-ark.jpg 942w" sizes="(max-width: 900px) 88vw, (max-width: 1460px) 43vw, 640px" alt="Preview of the UNIXARK Creation portfolio website — dark cinematic 3D scene with a red moon, torii gates and giant ARK lettering, designed and developed by Vertex Studio" loading="lazy" fetchpriority="low">
             </a>
             <div class="card-body">
               <p class="card-category">Web designer / Portfolio</p>
@@ -344,7 +313,7 @@
 
           <article class="card">
             <a class="card-img" href="https://jayprajapati-portfolio.onrender.com/" target="_blank" rel="noopener">
-              <img src="portfolio-living.jpg" width="927" height="592" decoding="async" srcset="compact/living.webp 540w, portfolio-living.jpg 927w" sizes="(max-width: 900px) 88vw, (max-width: 1460px) 43vw, 640px" alt="Preview of Jay Prajapati's 'living world' portfolio website — mossy 3D terrain on a purple night sky with floating glass field-note cards, designed and developed by Vertex Studio" loading="lazy" fetchpriority="low">
+              <img loading="lazy" src="portfolio-living.jpg" width="927" height="592" decoding="async" srcset="compact/living.webp 540w, portfolio-living.jpg 927w" sizes="(max-width: 900px) 88vw, (max-width: 1460px) 43vw, 640px" alt="Preview of Jay Prajapati's 'living world' portfolio website — mossy 3D terrain on a purple night sky with floating glass field-note cards, designed and developed by Vertex Studio" loading="lazy" fetchpriority="low">
             </a>
             <div class="card-body">
               <p class="card-category">Creative developer / Portfolio</p>
@@ -988,12 +957,13 @@
           <p class="sub">A few lines are enough. Tell us who your customers are and what you want them to do. If you liked a template, share its name or link and what you’d change.</p>
 
           <a class="contact-email" href="mailto:vertexstudiobusiness5@gmail.com">Email us your idea</a>
-          <img class="contact-art" loading="lazy" fetchpriority="low" alt="" src="orbit.webp" width="420" height="420">
+          <img class="contact-art" loading="lazy" fetchpriority="low" alt="" src="compact/glass.webp" width="420" height="420">
         </div>
 
         <div class="form-card">
           <h3>Request a quote</h3>
-          <form id="enquiry-form" novalidate>
+          <form id="enquiry-form" action="https://api.web3forms.com/submit" method="post">
+            <input type="hidden" name="access_key" value="157c2951-a1c6-422a-84fa-138c780a131a">
             <div id="brief" hidden>
               <input type="hidden" name="brief" disabled>
               <strong>Your choices</strong>
@@ -1099,6 +1069,7 @@
       <div class="foot-row">
         <span class="foot-brand"><img class="mark" src="logo.svg" width="44" height="44" alt="">Vertex Studio © 2026</span>
         <nav aria-label="Footer">
+          <a href="#portfolio">Work</a>
           <a href="#up-plans">Packages</a>
           <a href="#up-add-ons">Services</a>
           <a href="#up-maintenance">Maintenance</a>
