@@ -69,6 +69,7 @@ function finishInside(el) {
 
 // Keep keyboard and touch destinations immediately usable even mid-animation.
 function settle(event) {
+  if (!(event.target instanceof Element)) return;
   const target = event.target.closest("article,.app-option,.item,.form-card,.panel,.actions,nav,button,a");
   if (target) finishInside(target);
 }
@@ -181,14 +182,14 @@ cue(
   "accent",
 );
 cue(
-  ".tier-choice,.chatbot-offer,.app-option,.steps .step,.up-plan,.up-service,.up-meal,#ecommerce-plans article,#templates .panel,.project-note,.form-card,.estimate",
+  ".tier-choice,.chatbot-offer,.app-option,.steps .step,.up-service,.up-meal,#templates .panel,.project-note,.form-card,.estimate",
   "panel",
 );
 cue(".well img,.contact-art,.up-ico,.step-number", "turn");
-cue(".up-price,.price", "price");
+cue(".samples a,.tier-art,.tier-choice img", "sample");
 cue(".up-price-rule", "rule");
 cue(
-  ".preferences > :is(label,fieldset,select), .price-index a,.up-features li,.template-steps li,.field,#faq .item",
+  ".preferences > :is(label,fieldset,select), .price-index a,.template-steps li,.field,#faq .item",
   "row",
 );
 
@@ -288,15 +289,15 @@ const observer =
                 100,
               );
               break;
-            case "price":
+            case "sample":
               play(
                 el,
                 [
-                  { opacity: 0.25, translate: "0 20px" },
-                  { opacity: 1, translate: "0 0" },
+                  { opacity: .35, translate: "0 32px", rotate: "y " + side * 32 + "deg", scale: .83 },
+                  { opacity: 1, translate: "0 0", rotate: "y 0deg", scale: 1 },
                 ],
-                1270,
-                135,
+                1720,
+                delay,
               );
               break;
             case "rule":

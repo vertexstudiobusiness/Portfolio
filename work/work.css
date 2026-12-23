@@ -1,13 +1,13 @@
 h1 em {
-  color: #83ffe4;
-  font-style: normal;
+  color: #00665e;
+  font: italic 1.12em "Instrument Serif", Georgia, serif;
 }
 article {
   width: min(88%, 1100px);
   margin: auto;
   padding: clamp(40px, 6vw, 84px) 0;
   border: 0;
-  border-top: 1px solid #ffffff36;
+  border-top: 1px solid #00534c30;
   background: transparent;
   box-shadow: none;
   border-radius: 0;
@@ -23,17 +23,17 @@ figure img {
   width: 100%;
   height: auto;
   border-radius: 18px;
-  border: 1px solid #ffffff36;
-  box-shadow: 0 24px 55px #0005;
+  border: 1px solid #00534c30;
+  box-shadow: 0 24px 55px #023c4033;
 }
 figcaption {
   margin-top: 16px;
   font-size: 14px;
-  color: #ffd192;
+  color: #855522;
 }
 article p {
   margin-bottom: 1em;
-  color: #d4e7e8;
+  color: #314f50;
 }
 @media (min-width: 940px) {
   article {
@@ -45,5 +45,10 @@ article p {
   #living-world figure {
     grid-column: 2;
     grid-row: 1;
+  }
+}
+@media (prefers-reduced-motion:no-preference) {
+  @supports (animation-timeline:view()) {
+    figure {animation:arrive linear both;animation-timeline:view();animation-range:entry 0% entry 92%}
   }
 }

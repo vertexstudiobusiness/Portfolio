@@ -150,6 +150,7 @@
 }
 </script>
 <link rel="preload" as="image" href="dusk.webp" fetchpriority="high">
+<link rel="preload" as="font" href="instrument-italic.woff2" type="font/woff2" crossorigin>
 <link rel="preload" as="font" href="manrope.woff2" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="sections.css">
 <link rel="stylesheet" href="studio.css">
@@ -161,11 +162,11 @@
 <script type="module" src="details.js"></script>
 <link rel="stylesheet" href="apps.css">
 <link rel="stylesheet" href="glass.css">
+<link rel="stylesheet" href="atelier.css">
 <script defer src="vendor/gsap-3.15.1.min.js"></script>
 <script defer src="site.js"></script>
 <script type="module" src="projects.js"></script>
 <link rel="modulepreload" href="entrance.js">
-<link rel="modulepreload" href="passage.js">
 <script type="module" src="motion.js"></script>
 <script type="module" src="sculpture.js"></script>
 </head>
@@ -178,23 +179,6 @@
     </div>
     <button type="button">Skip intro <span aria-hidden="true">→</span></button>
   </div>
-  <script>
-    // Show the first frame before deferred modules load. Fail open on slow connections.
-    (() => {
-      const portal = document.getElementById("entrance");
-      if (location.hash || scrollY || document.hidden || navigator.connection?.saveData ||
-          matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      try {
-        if (sessionStorage.getItem("vertex-entered") || localStorage.getItem("vertex-reduce-motion") === "yes") return;
-      } catch {}
-      portal.classList.add("primed");
-      const cancel = () => portal.classList.remove("primed");
-      for (const type of ["pointerdown", "keydown", "scroll"]) {
-        window.addEventListener(type, cancel, { once: true, passive: true });
-      }
-      setTimeout(cancel, 1500);
-    })();
-  </script>
   <a class="skip" href="#hero-h">Skip to content</a>
       <header class="head-wrap">
         <div class="site-head">
@@ -229,6 +213,7 @@
             <a href="#ecommerce-plans">Online stores</a>
             <a href="#apps">Mobile apps</a>
             <a href="#templates">Templates</a>
+            <a href="#faq">FAQs</a>
             <a href="#contact">Get a quote</a>
           </nav>
         </dialog>
@@ -259,15 +244,16 @@
       <section class="hero" aria-labelledby="hero-h">
         <div class="intro">
           <div class="label"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 0v20M0 10h20M3 3l14 14M3 17 17 3"/></svg> Web &amp; app development</div>
-          <h1 id="hero-h"><span>Websites</span> <span>that win</span> <span><em>trust.</em><svg class="spark" aria-hidden="true" viewBox="0 0 64 64" fill="currentColor"><path d="M32 0C34 23 41 30 64 32 41 34 34 41 32 64 30 41 23 34 0 32 23 30 30 23 32 0Z"/></svg></span></h1>
+          <h1 id="hero-h"><span>Websites</span> <span>that feel</span> <span><em>human.</em><svg class="spark" aria-hidden="true" viewBox="0 0 64 64" fill="currentColor"><path d="M32 0C34 23 41 30 64 32 41 34 34 41 32 64 30 41 23 34 0 32 23 30 30 23 32 0Z"/></svg></span></h1>
           <p>Vertex Studio builds websites, online stores and mobile apps for businesses in India. <a href="#up-plans">Websites from <strong>₹6,999</strong></a>.</p>
           <div class="actions">
-            <a class="talk" href="#up-plans">See prices <span aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 17 17 3M4 3h13v13"/></svg></span></a>
-            <a class="work" href="#portfolio">Our work <span aria-hidden="true">↓</span></a>
+            <a class="talk" href="#up-plans">View pricing <span aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 17 17 3M4 3h13v13"/></svg></span></a>
+            <a class="work" href="#portfolio">Explore work <span aria-hidden="true">↓</span></a>
           </div>
         </div>
         <div class="exhibit">
           <div class="model">
+            <div class="orrery" aria-hidden="true"><i></i><i></i><i></i></div>
             <svg class="orbit-lines" aria-hidden="true" viewBox="0 0 600 600" fill="none">
               <g transform="rotate(-24 300 300)">
                 <ellipse cx="300" cy="300" rx="323" ry="126" pathLength="1" stroke="#a9fff0" stroke-opacity=".37" />
@@ -279,8 +265,8 @@
             <img src="compact/vertex.webp" fetchpriority="high" decoding="async" alt="A floating triangular loop of fluted teal glass" width="960" height="960">
             <canvas aria-hidden="true"></canvas>
           </div>
-          <button class="replay" hidden type="button" aria-label="Replay intro" title="Replay intro">
-            <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9a7 7 0 1 1 2 6M3 3v6h6"/></svg><span>Replay intro</span>
+          <button class="replay" hidden type="button" aria-label="Play studio intro" title="Play studio intro">
+            <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9a7 7 0 1 1 2 6M3 3v6h6"/></svg><span>Play studio intro</span>
           </button>
           <button class="expand" hidden aria-haspopup="dialog" aria-label="Open 3D viewer" title="Open 3D viewer">
             <svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 7V2h5M13 2h5v5M18 13v5h-5M7 18H2v-5"/></svg>
@@ -332,7 +318,7 @@
       <div class="wrap">
         <header class="up-head">
           <p class="eyebrow">Built by Vertex Studio</p>
-          <h2 id="portfolio-h">Website design <em>portfolio.</em></h2>
+          <h2 id="portfolio-h">Selected <em>work.</em></h2>
           <p class="sub">Explore two 3D portfolios and the choices behind each design. <a class="cost-guide" href="/work/">Read the project stories →</a></p>
         </header>
 
@@ -400,14 +386,14 @@
 
     <section class="connect" aria-labelledby="connect-h">
       <div class="wrap">
-        <h2 id="connect-h">What would make you call?</h2>
+        <h2 id="connect-h">What would make you <em>call?</em></h2>
         <p>Imagine a customer comparing two businesses on a phone. One says it does great work. The other shows a project like theirs, explains the price and makes it easy to ask a question. That’s the website we build with you.</p>
       </div>
     </section>
     <section class="steps" id="about" aria-labelledby="steps-h">
       <div class="wrap">
         <p class="eyebrow">Working with Vertex Studio</p>
-        <h2 id="steps-h">From first call to launch.</h2>
+        <h2 id="steps-h">From first call to <em>launch.</em></h2>
         <div class="step-grid">
           <article class="step">
             <div class="well">01<img src="compact/loop.webp" loading="lazy" fetchpriority="low" width="136" height="136" alt=""></div>
@@ -471,7 +457,7 @@
       <div class="up-wrap">
         <header class="up-head">
           <p class="up-plan-name">Website development in India</p>
-          <h2 id="up-plans-h">What will your website cost?</h2>
+          <h2 id="up-plans-h">Website <em>packages.</em></h2>
           <p class="up-sub">Start with the pages you need. Compare design options and support below. Domain and hosting cost extra. <a class="cost-guide" href="/website-development-cost-india/">Plan your first year’s website costs →</a></p>
         </header>
 
@@ -482,6 +468,7 @@
           <a href="#app-plans">App prices</a>
           <a href="#ecommerce-plans">Online stores</a>
         </nav>
+        <button class="compare-mode" type="button" aria-pressed="false" hidden>Show key features only</button>
         <div class="up-plan-grid">
 
           <!-- PACKAGE 1 — NORMAL -->
@@ -491,16 +478,16 @@
             <p class="up-price"><span class="up-cur">₹</span><span class="up-amount">6,999</span></p>
             <hr class="up-price-rule">
             <ul class="up-features">
-              <li>Up to 3 pages</li>
-              <li>Modern, responsive layout</li>
+              <li class="essential">Up to 3 pages</li>
+              <li class="essential">Modern, responsive layout</li>
               <li>Designed for phones, tablets and computers</li>
               <li>A form for new enquiries</li>
               <li>WhatsApp messaging</li>
               <li>Your location on Google Maps</li>
               <li>Basic on-page SEO</li>
               <li>Links to your social profiles</li>
-              <li>1 round of design changes</li>
-              <li>7 days of bug fixes after launch</li>
+              <li class="essential">1 round of design changes</li>
+              <li class="essential">7 days of bug fixes after launch</li>
             </ul>
             <div class="up-cta">
               <a class="up-btn up-btn--ghost" href="#enquiry-form" data-service="Normal Package (₹6,999)">Ask about Normal</a>
@@ -515,8 +502,8 @@
             <p class="up-price"><span class="up-cur">₹</span><span class="up-amount">9,999</span></p>
             <hr class="up-price-rule">
             <ul class="up-features">
-              <li>Up to 5 pages</li>
-              <li>Custom design for your brand</li>
+              <li class="essential">Up to 5 pages</li>
+              <li class="essential">Custom design for your brand</li>
               <li>Layouts that adapt to each screen</li>
               <li>WhatsApp messaging</li>
               <li>Contact and enquiry forms</li>
@@ -525,8 +512,8 @@
               <li>Connected social profiles</li>
               <li>Subtle animation and interactions</li>
               <li>Page speed optimisation</li>
-              <li>2 rounds of design changes</li>
-              <li>14 days of bug fixes after launch</li>
+              <li class="essential">2 rounds of design changes</li>
+              <li class="essential">14 days of bug fixes after launch</li>
             </ul>
             <div class="up-cta">
               <a class="up-btn up-btn--primary" href="#enquiry-form" data-service="Standard Package (₹9,999)">Ask about Standard</a>
@@ -540,8 +527,8 @@
             <p class="up-price"><span class="up-cur">₹</span><span class="up-amount">12,999</span></p>
             <hr class="up-price-rule">
             <ul class="up-features">
-              <li>Up to 8 pages</li>
-              <li>Custom page layouts and user journeys</li>
+              <li class="essential">Up to 8 pages</li>
+              <li class="essential">Custom page layouts and user journeys</li>
               <li>Layouts that adapt to each screen</li>
               <li>Premium motion and interactions</li>
               <li>WhatsApp messaging</li>
@@ -550,8 +537,8 @@
               <li>Visitor insights with Google Analytics</li>
               <li>Page speed optimisation</li>
               <li>Connected social profiles</li>
-              <li>2 rounds of design changes</li>
-              <li>30 days of bug fixes after launch</li>
+              <li class="essential">2 rounds of design changes</li>
+              <li class="essential">30 days of bug fixes after launch</li>
             </ul>
             <div class="up-cta">
               <a class="up-btn up-btn--ghost" href="#enquiry-form" data-service="Advance Package (₹12,999)">Ask about Advance</a>
@@ -567,7 +554,7 @@
       <div class="up-wrap">
         <header class="up-head">
           <p class="up-plan-name">Already have a website?</p>
-          <h2 id="up-add-ons-h">Improve your website.</h2>
+          <h2 id="up-add-ons-h">Website <em>services.</em></h2>
           <p class="up-sub">Choose the change that matters most, from a clearer checkout to pages people can find in search.</p>
         </header>
 
@@ -627,7 +614,7 @@
     <section id="ai-services" aria-labelledby="ai-title">
       <div class="up-wrap">
         <p class="eyebrow">AI services</p>
-        <h2 id="ai-title">AI workflow development</h2>
+        <h2 id="ai-title">AI workflow <em>development.</em></h2>
         <p class="tier-note">Still copying enquiries into a spreadsheet? Tell us where the information comes from and where it needs to go. We’ll help you plan the automation. <a class="cost-guide" href="/ai-automation-cost-india/">Compare chatbot and workflow costs →</a></p>
         <div class="tier-choices">
             <a class="tier-choice" href="#enquiry-form" data-service="AI Workflow — Standard (₹7,999)" aria-label="Enquire about AI Workflow — Standard, ₹7,999">
@@ -668,7 +655,7 @@
       <div class="up-wrap">
         <header class="up-head">
           <p class="up-plan-name">After launch</p>
-          <h2 id="up-maint-h">Monthly website care</h2>
+          <h2 id="up-maint-h">Monthly website <em>care.</em></h2>
           <p class="up-sub">Keep prices, photos and services current. Choose a care plan for ongoing updates, backups and security monitoring. <a class="cost-guide" href="/website-maintenance-cost-india/">Compare monthly and annual maintenance costs →</a></p>
         </header>
 
@@ -703,7 +690,7 @@
       <div class="wrap">
         <header class="up-head">
           <p class="eyebrow">E-commerce development</p>
-          <h2 id="ecom-h">Open your online store.</h2>
+          <h2 id="ecom-h">Online <em>stores.</em></h2>
           <p class="sub">Start with your product count. Then decide how you’ll take payments, manage orders and bring customers back. <a class="cost-guide" href="/ecommerce-website-cost-india/">See what affects the cost of a store →</a></p>
         </header>
 
@@ -834,7 +821,7 @@
     <section id="app-services" aria-labelledby="services-title">
       <div class="app-scope">
         <p class="eyebrow">Building your app</p>
-        <h2 id="services-title">Where should we start?</h2>
+        <h2 id="services-title">App development <em>services.</em></h2>
         <fieldset>
           <legend>Pick any services you’d like to discuss. We’ll include them in your enquiry.</legend>
           <div class="app-options">
@@ -898,7 +885,7 @@
         <div class="panel">
           <div>
             <p class="eyebrow">Website templates</p>
-            <h2 id="templates-h">Which one feels like you?</h2>
+            <h2 id="templates-h">Explore our <em>templates.</em></h2>
             <p class="sub">Picture your products, your colours and your story in a layout you already like. We’ll adapt it to your business.</p>
             <div class="actions">
               <a class="gallery-link" href="https://vertexstudio-templates.onrender.com/" target="_blank" rel="noopener noreferrer">Browse designs <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 17 17 3M4 3h13v13"/></svg></a>
@@ -910,6 +897,24 @@
             <li><span class="step-number" aria-hidden="true">02</span><div><span class="step-title">Make it yours</span><p class="step-copy">Send the template link with the colours, content and features you want to change.</p></div></li>
           </ol>
         </div>
+        <div class="samples">
+          <a href="https://vertexstudio-templates.onrender.com/the-haven/" target="_blank" rel="noopener noreferrer">
+            <img loading="lazy" decoding="async" width="960" height="675" src="compact/the-haven.webp" alt="">
+            <small>Hotel</small><strong>The Haven <span aria-hidden="true">↗</span></strong>
+          </a>
+          <a href="https://vertexstudio-templates.onrender.com/maison-sucre/" target="_blank" rel="noopener noreferrer">
+            <img loading="lazy" decoding="async" width="960" height="675" src="compact/maison-sucre.webp" alt="">
+            <small>Café</small><strong>Maison Sucré <span aria-hidden="true">↗</span></strong>
+          </a>
+          <a href="https://vertexstudio-templates.onrender.com/elan-studio/" target="_blank" rel="noopener noreferrer">
+            <img loading="lazy" decoding="async" width="960" height="675" src="compact/elan-studio.webp" alt="">
+            <small>Clothing</small><strong>ÉLAN Studio <span aria-hidden="true">↗</span></strong>
+          </a>
+          <a href="https://vertexstudio-templates.onrender.com/the-grand-table/" target="_blank" rel="noopener noreferrer">
+            <img loading="lazy" decoding="async" width="960" height="675" src="compact/the-grand-table.webp" alt="">
+            <small>Restaurant</small><strong>The Grand Table <span aria-hidden="true">↗</span></strong>
+          </a>
+        </div>
       </div>
     </section>
 
@@ -918,7 +923,7 @@
       <div class="wrap">
         <header class="up-head">
           <p class="eyebrow">Frequently asked questions</p>
-          <h2 id="faq-h">How it works</h2>
+          <h2 id="faq-h">Common <em>questions.</em></h2>
           <p class="sub">Check the timeline, payment terms and what happens after launch.</p>
         </header>
 
@@ -1005,7 +1010,7 @@
       <div class="wrap">
         <div class="info">
           <p class="eyebrow">Talk to Vertex Studio</p>
-          <h2 id="contact-h">What would you like to build?</h2>
+          <h2 id="contact-h">What shall we <em>build?</em></h2>
           <p class="sub">A few lines are enough. Tell us who your customers are and what you want them to do. If you liked a template, share its name or link and what you’d change.</p>
 
           <a class="contact-email" href="mailto:vertexstudiobusiness5@gmail.com">Email us your idea</a>
@@ -1015,6 +1020,7 @@
         <div class="form-card">
           <h3>Request a quote</h3>
           <form id="enquiry-form" novalidate>
+            <p id="selection" role="status" hidden></p>
             <div id="brief" hidden>
               <input type="hidden" name="brief" disabled>
               <strong>Your choices</strong>
@@ -1041,8 +1047,8 @@
 
             <div class="field">
               <label for="f-phone">Phone or WhatsApp number <span class="req">*</span></label>
-              <input type="tel" id="f-phone" autocomplete="tel" name="phone" required placeholder="e.g. +91 98765 43210">
-              <div class="error-msg">Add a number where we can reach you.</div>
+              <input type="tel" id="f-phone" autocomplete="tel" maxlength="30" name="phone" required placeholder="e.g. +91 98765 43210">
+              <div class="error-msg">Enter a phone number with 7 to 15 digits.</div>
             </div>
 
             <div class="field">

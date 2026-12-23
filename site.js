@@ -71,6 +71,7 @@ document.querySelectorAll("[data-service]").forEach((link) => {
     const valid =
       Boolean(value) &&
       field.validity.valid &&
+      (field.type !== "tel" || (/^\+?[\d ().-]+$/.test(value) && /^\d{7,15}$/.test(value.replace(/\D/g, "")))) &&
       (field.type !== "email" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value));
     field.setAttribute("aria-invalid", String(!valid));
     return valid;
@@ -129,9 +130,10 @@ document.querySelectorAll("[data-service]").forEach((link) => {
       form.dispatchEvent(new Event("enquirysent"));
       successMsg.classList.add("show");
       successMsg.focus();
-    } catch (err) {
-      console.error("[enquiry-form] Submission error:", err);
+    } catch {
       errorMsg.hidden = false;
+      errorMsg.tabIndex = -1;
+      errorMsg.focus();
     } finally {
       submitBtn.disabled = false;
       submitBtn.textContent = originalText;

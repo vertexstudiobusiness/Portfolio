@@ -1,9 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="none">
   <title>Vertex Studio</title>
-  <circle cx="32" cy="32" r="31" fill="#031b24"/>
-  <path d="M60 28a28.3 28.3 0 1 1-13-20" stroke="#70ffe2" stroke-width="4.5" stroke-linecap="round"/>
-  <path d="M12 21h13l13 21-6 11z" fill="#fff8e9"/>
-  <path d="M25 21l13 21-6 11-6-10 6-10z" fill="#24b4a0"/>
-  <path d="M26 43 46 10h14L32 53z" fill="#70ffe2"/>
-  <path d="M46 10h14L37 28z" fill="#ffcf7c"/>
+  <defs>
+    <linearGradient id="jade" x2=".78" y2="1">
+      <stop stop-color="#12948b"/><stop offset=".57" stop-color="#00524f"/><stop offset="1" stop-color="#002d36"/>
+    </linearGradient>
+    <linearGradient id="fold" x2=".2" y2="1">
+      <stop stop-color="#fffbea"/><stop offset="1" stop-color="#56d7c6"/>
+    </linearGradient>
+  </defs>
+  <circle cx="40" cy="40" r="39" fill="url(#jade)"/>
+  <circle cx="40" cy="40" r="36" stroke="#ffe3a5" stroke-opacity=".6"/>
+  <path d="M13 24h15q4 0 6 5l12 23-7 12z" fill="url(#fold)"/>
+  <path d="m28 47 15-20q3-5 9-5h14L43 62q-4 7-8 0z" fill="#fffbee"/>
+  <path d="m28 47 11 17-5-25z" fill="#0e887d"/>
+  <path d="M47 11q1 9 10 10-9 1-10 10-1-9-10-10 9-1 10-10" fill="#ffca65"/>
 </svg>

@@ -13,10 +13,6 @@
 #entrance.open button {
   visibility: hidden;
 }
-#entrance.primed {
-  display: block;
-  background: #031820;
-}
 .passage {
   width: 100%;
   height: 100%;

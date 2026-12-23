@@ -1,4 +1,3 @@
-import { passage } from "./passage.js";
 // A single moving camera rig. Only the rig, doors and badge are animated.
 export function setupEntrance(revealHero) {
   const portal = document.querySelector("#entrance");
@@ -7,7 +6,6 @@ export function setupEntrance(revealHero) {
   const rig = portal.querySelector(".passage");
   const emblem = portal.querySelector(".seal img");
   const brand = document.querySelector(".brand-card .mark");
-  const key = "vertex-entered";
   let film, safety, revealed;
   let supported = true;
 
@@ -40,7 +38,7 @@ export function setupEntrance(revealHero) {
     reveal(false);
   }
 
-  function play() {
+  async function play() {
     if (!available() || !portal.hidden) return;
     revealed = false;
     portal.hidden = false;
@@ -48,6 +46,8 @@ export function setupEntrance(revealHero) {
     safety = setTimeout(finish, 3700);
     const gsap = window.gsap;
     try {
+      const { passage } = await import("./passage.js");
+      if (portal.hidden) return;
       const draw = passage(rig);
       if (!draw) {
         supported = false;
@@ -116,12 +116,6 @@ export function setupEntrance(revealHero) {
     finish();
   });
   replay.hidden = !available();
-  const ready = portal.classList.contains("primed");
-  portal.classList.remove("primed");
-  if (ready && !replay.hidden && !scrollY && !location.hash) {
-    try {
-      sessionStorage.setItem(key, "yes");
-    } catch {}
-    play();
-  } else if (document.documentElement.classList.contains("in-motion")) revealHero();
+  // The walk-through is optional. The page itself opens directly on the work.
+  if (document.documentElement.classList.contains("in-motion")) revealHero();
 }
