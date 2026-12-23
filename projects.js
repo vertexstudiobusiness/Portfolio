@@ -119,7 +119,7 @@ function initPlanner() {
     const jump = document.createElement("a");
     jump.href = "#planner";
     jump.className = "plan-jump";
-    jump.textContent = i ? "Find my store package ↑" : "Find my website package ↑";
+    jump.textContent = i ? "Find my store plan ↑" : "Find my website plan ↑";
     jump.onclick = () => {
       planner.querySelectorAll("[name=kind]")[i].checked = true;
       update();
@@ -128,7 +128,7 @@ function initPlanner() {
   }
   const cta = $(".intro .talk");
   cta.href = "#planner";
-  cta.firstChild.nodeValue = "Plan a project ";
+  cta.firstChild.nodeValue = "Find my plan ";
 }
 initPlanner();
 
@@ -138,40 +138,40 @@ const notes = {
     [
       43,
       76,
-      "Type as architecture",
-      "The ARK lettering sits between the foreground grass and the gate. The name becomes part of the landscape.",
+      "A name you can walk into",
+      "Look between the grass and the gate. The letters ARK stand inside the scene, giving the designer’s name a place in the world he creates.",
     ],
     [
       81,
       24,
-      "A second light source",
-      "The red moon picks up the colour of the lanterns and separates the roofline from the sky.",
+      "Why the roofline stands out",
+      "The moon echoes the red lanterns. Against that glow, the dark outline of the gate is easy to pick out.",
     ],
     [
       20,
       27,
-      "Chapter navigation",
-      "A small chapter label shows where you are in the story. The top menu offers a shortcut to the work, process and contact sections.",
+      "Read or skip ahead",
+      "The chapter label keeps your place. If you came to hire the designer, the menu takes you straight to his work, process or contact details.",
     ],
   ],
   "portfolio-living.jpg": [
     [
       58,
       43,
-      "Glass field notes",
-      "Rounded white cards frame close-ups of moss and water. Their pale surfaces keep the text legible over the moving terrain.",
+      "A closer look",
+      "The glass cards bring the moss and water up close. Their pale backgrounds keep the words easy to read as the landscape moves.",
     ],
     [
       35,
       74,
-      "A path through the scene",
-      "The ridge rises from the lower left and leads the eye from the headline towards the floating notes.",
+      "Where your eye goes next",
+      "Follow the ridge from the lower left. Its slope draws your eye from Jay’s headline to the notes floating above it.",
     ],
     [
       62,
       17,
-      "A compact index",
-      "The navigation groups five chapters in a single pill, leaving the rest of the sky open around the headline.",
+      "Five chapters, one menu",
+      "A single row of links leaves room for the opening scene. Visitors can go straight to a project or find Jay’s contact details in one step.",
     ],
   ],
 };
@@ -210,7 +210,7 @@ function initNotes() {
     const points = notes[preview.getAttribute("src")];
     if (!points) continue;
     button.hidden = false;
-    button.setAttribute("aria-label", "Design notes for " + text(card, ".card-title"));
+    button.setAttribute("aria-label", "Inside the design of " + text(card, ".card-title"));
     button.onclick = () => openNotes(card, preview, points);
   }
 }
