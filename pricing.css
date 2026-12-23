@@ -536,6 +536,8 @@
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+#ai-services .cost-guide,
+#up-maintenance .cost-guide,
 #app-plans .cost-guide {
   color: var(--mint);
 }

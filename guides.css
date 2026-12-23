@@ -139,3 +139,27 @@ section .button {
     font-size: 16px;
   }
 }
+
+section table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: clamp(14px, 3vw, 17px);
+  font-variant-numeric: tabular-nums;
+}
+section caption {
+  text-align: left;
+  font-weight: 700;
+  padding-bottom: 12px;
+}
+section :is(th, td) {
+  padding: 12px 3px;
+  text-align: right;
+  border-bottom: 1px solid #16494433;
+}
+section th:first-child {
+  text-align: left;
+}
+section thead {
+  color: #00665e;
+}
