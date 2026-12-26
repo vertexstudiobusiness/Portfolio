@@ -10,9 +10,6 @@ function packages(selector) {
 }
 function initPlanner() {
   const planner = $("#planner");
-  const plans = packages(".up-plan");
-  const stores = packages("#ecommerce-plans .card");
-  const maintenance = packages(".up-meal");
   const care = $("#care");
   const slider = $("#quantity");
   const upgrade = $("#upgrade");
@@ -20,12 +17,27 @@ function initPlanner() {
   const brief = $("#brief");
   const field = brief.querySelector("input");
   const custom = { title: "Custom Project", price: "Request a quote", service: "Custom Project" };
-  const options = [
-    { tiers: plans, name: "Page", count: 3, limits: [3, 5, 8], extra: "Premium animations" },
-    { tiers: stores, name: "Product", count: 25, limits: [25, 100], extra: "Multi-currency support" },
-  ];
-  for (const item of maintenance) care.add(new Option(item.title + " · " + item.price, item.title));
-  let config, chosen, details;
+  let plans, stores, maintenance, options, config, chosen, details;
+
+  function loadCatalog() {
+    plans = packages(".up-plan");
+    stores = packages("#ecommerce-plans .card");
+    maintenance = packages(".up-meal");
+    const prevIdx = care.selectedIndex;
+    const prevCount = options ? options[0].count : 3;
+    const prevStoreCount = options ? options[1].count : 25;
+    const prevUp0 = options ? options[0].upgrade : false;
+    const prevUp1 = options ? options[1].upgrade : false;
+    options = [
+      { tiers: plans, name: "Page", count: prevCount, limits: [3, 5, 8], extra: "Premium animations", upgrade: prevUp0 },
+      { tiers: stores, name: "Product", count: prevStoreCount, limits: [25, 100], extra: "Multi-currency support", upgrade: prevUp1 },
+    ];
+    care.replaceChildren(new Option("No maintenance plan", ""));
+    for (const item of maintenance) care.add(new Option(item.title + " · " + item.price, item.title));
+    if (prevIdx >= 0 && prevIdx < care.options.length) care.selectedIndex = prevIdx;
+    if (config) config = options[Number($("[name=kind]:checked").value === "store")];
+  }
+
   function update() {
     const store = $("[name=kind]:checked").value === "store";
     const next = options[Number(store)];
@@ -71,6 +83,30 @@ function initPlanner() {
     if (image.getAttribute("src") !== src) image.src = src;
     stack.dataset.tier = tier;
   }
+
+  function renderPriceIndexes() {
+    document.querySelectorAll(".price-index").forEach((el) => el.remove());
+    for (const grid of document.querySelectorAll(".up-plan-grid, #ecommerce-plans .grid")) {
+      const links = document.createElement("nav");
+      links.className = "price-index";
+      links.setAttribute(
+        "aria-label",
+        grid.closest("#up-plans") ? "Website plans at a glance" : "Store plans at a glance",
+      );
+      for (const card of grid.children) {
+        const jump = document.createElement("a");
+        jump.href = "#" + card.id;
+        const name = document.createElement("strong");
+        name.textContent = text(card, "h3");
+        const capacity = document.createElement("span");
+        capacity.textContent = text(card, "li");
+        jump.append(name, capacity, text(card, ".up-price,.price"));
+        links.append(jump);
+      }
+      grid.before(links);
+    }
+  }
+
   function attachDetails(summary, editLink) {
     brief.querySelector("p").textContent = summary;
     brief.querySelector("a").href = editLink;
@@ -79,7 +115,9 @@ function initPlanner() {
   }
   const appOptions = $("#app-services fieldset");
   const isAppService = () =>
-    service.value === "App Development" || service.value.startsWith("App Development — ");
+    service.value === "App Development" ||
+    service.value.startsWith("App Development — ") ||
+    /^(MVP|Growth|Enterprise) App \(/.test(service.value);
   function includeAppServices() {
     const selected = Array.from(appOptions.querySelectorAll(":checked"), (input) => input.value);
     if (selected.length) attachDetails(selected.join(" · "), "#app-services");
@@ -113,8 +151,10 @@ function initPlanner() {
     attachDetails(details, "#planner");
   };
   planner.addEventListener("input", update);
+  loadCatalog();
   update();
   planner.hidden = false;
+  renderPriceIndexes();
   for (const [i, section] of ["#up-plans", "#ecommerce-plans"].entries()) {
     const jump = document.createElement("a");
     jump.href = "#planner";
@@ -126,9 +166,52 @@ function initPlanner() {
     };
     $(section + " .up-head").append(jump);
   }
-  const cta = $(".intro .talk");
-  cta.href = "#planner";
-  cta.firstChild.nodeValue = "Find my plan ";
+
+  // INR / SGD / USD currency toggle keeping all cards, planner & mobile index synced.
+  const currencyButtons = Array.from(document.querySelectorAll("[data-currency]"));
+  const currencyNote = $("#currency-note");
+  const noteByCurrency = {
+    INR: "Showing prices in INR (India) · Singapore: SGD 249–349",
+    SGD: "Singapore guide pricing: business sites SGD 249–349",
+    USD: "Showing international guide pricing in USD",
+  };
+  function applyCurrency(code) {
+    const attr = "data-" + code.toLowerCase();
+    for (const el of document.querySelectorAll("[data-inr]")) {
+      const value = el.getAttribute(attr);
+      if (!value) continue;
+      if (value.includes("|")) {
+        const [cur, amt] = value.split("|");
+        const curEl = el.querySelector(".up-cur, .cur");
+        const amtEl = el.querySelector(".up-amount, .amount");
+        if (curEl) curEl.textContent = cur;
+        if (amtEl) amtEl.textContent = amt;
+      } else {
+        el.textContent = value;
+      }
+    }
+    for (const btn of currencyButtons) {
+      btn.setAttribute("aria-pressed", String(btn.dataset.currency === code));
+    }
+    if (currencyNote && noteByCurrency[code]) currencyNote.textContent = noteByCurrency[code];
+    try {
+      localStorage.setItem("vertex-currency", code);
+    } catch {}
+    loadCatalog();
+    update();
+    renderPriceIndexes();
+  }
+  if (currencyButtons.length) {
+    for (const btn of currencyButtons) {
+      btn.addEventListener("click", () => applyCurrency(btn.dataset.currency));
+    }
+    let saved = "INR";
+    try {
+      const stored = localStorage.getItem("vertex-currency");
+      if (stored && ["INR", "SGD", "USD"].includes(stored)) saved = stored;
+    } catch {}
+    if (saved !== "INR") applyCurrency(saved);
+  }
 }
 initPlanner();
 
@@ -215,24 +298,3 @@ function initNotes() {
   }
 }
 initNotes();
-
-// When cards stack, make the three limits and prices visible together.
-for (const grid of document.querySelectorAll(".up-plan-grid, #ecommerce-plans .grid")) {
-  const links = document.createElement("nav");
-  links.className = "price-index";
-  links.setAttribute(
-    "aria-label",
-    grid.closest("#up-plans") ? "Website plans at a glance" : "Store plans at a glance",
-  );
-  for (const card of grid.children) {
-    const jump = document.createElement("a");
-    jump.href = "#" + card.id;
-    const name = document.createElement("strong");
-    name.textContent = text(card, "h3");
-    const capacity = document.createElement("span");
-    capacity.textContent = text(card, "li");
-    jump.append(name, capacity, text(card, ".up-price,.price"));
-    links.append(jump);
-  }
-  grid.before(links);
-}

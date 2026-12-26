@@ -192,25 +192,25 @@
 }
 h1 {
   word-spacing: 0.04em;
-  margin: 28px 0 25px;
-  font-size: clamp(60px, min(7.35vw, 11.5svh), 124px);
+  margin: 24px 0 22px;
+  font-size: clamp(38px, min(4.35vw, 7.6svh), 74px);
   font-weight: 500;
-  line-height: 1.01;
-  letter-spacing: -0.071em;
+  line-height: 1.04;
+  letter-spacing: -0.058em;
 }
 h1 em,
 #portfolio h2 em {
   font:
-    italic 1.12em/0.94 "Times New Roman",
+    italic 1.1em/0.96 "Times New Roman",
     serif;
-  letter-spacing: -0.063em;
+  letter-spacing: -0.05em;
   color: var(--mint);
 }
 .intro p {
-  font-size: clamp(16px, 1.3vw, 21px);
-  line-height: 1.65;
+  font-size: clamp(16px, 1.25vw, 20px);
+  line-height: 1.62;
   color: #c6d8da;
-  max-width: 24em;
+  max-width: 28em;
   margin: 0;
   text-wrap: pretty;
 }
@@ -220,8 +220,27 @@ h1 em,
   white-space: nowrap;
 }
 .intro .actions {
-  gap: 16px;
-  margin-top: 32px;
+  gap: 12px;
+  margin-top: 28px;
+  flex-wrap: wrap;
+}
+.intro .actions .work {
+  font-size: 14px;
+  padding: 0 20px;
+}
+.intro .hero-sublink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 16px;
+  color: #d6f6f2;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.intro .hero-sublink:hover {
+  color: var(--mint);
 }
 .scroll,
 .controls,
@@ -467,8 +486,8 @@ body:has(#viewer[open]) {
     height: 32px;
   }
   h1 {
-    font-size: clamp(44px, 13.8vw, 76px);
-    margin: 20px 0 16px;
+    font-size: clamp(30px, 8.6vw, 48px);
+    margin: 18px 0 14px;
   }
   .intro p {
     font-size: 15px;

@@ -112,6 +112,7 @@
   box-shadow: 0 28px 48px -26px #031f3299;
 }
 #unixark-pricing .up-badge {
+  z-index: 3;
   margin: 0;
   color: var(--deep);
   background: var(--gold);
@@ -542,4 +543,306 @@
 #up-maintenance .cost-guide,
 #app-plans .cost-guide {
   color: var(--mint);
+}
+
+/* Conversion architecture: scarcity, currency toggle, StoryBrand, bonus stack, guarantee. */
+.story-plan {
+  background:
+    radial-gradient(ellipse at 12% 10%, #0b515880, transparent 52%),
+    radial-gradient(ellipse at 92% 90%, #ffcf7c1e, transparent 48%),
+    #031820;
+  color: white;
+  padding: clamp(54px, 6vw, 96px) 5%;
+}
+.story-plan .wrap {
+  max-width: 1230px;
+  margin: auto;
+}
+.story-plan .eyebrow {
+  color: var(--mint);
+}
+.story-plan h2 {
+  font: 600 clamp(30px, 3.8vw, 54px)/1.08 var(--sans);
+  letter-spacing: -0.055em;
+  margin: 12px 0 14px;
+}
+.story-contrast {
+  max-width: 60ch;
+  color: #d6eceb;
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: 1.55;
+  margin: 0 0 34px;
+  padding-left: 16px;
+  border-left: 3px solid var(--gold);
+}
+.story-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 1.8vw, 24px);
+}
+.story-step {
+  border: 1px solid #cffff636;
+  border-radius: 24px;
+  background: var(--reflection), #05202b99;
+  box-shadow: var(--polish);
+  padding: clamp(20px, 2.2vw, 30px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.story-num {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--mint);
+  color: var(--deep);
+  font: 800 15px var(--sans);
+}
+.story-step h3 {
+  font: 700 clamp(18px, 1.5vw, 22px)/1.25 var(--sans);
+  letter-spacing: -0.03em;
+  margin: 4px 0 0;
+  color: white;
+}
+.story-step p {
+  margin: 0;
+  color: #c8e0df;
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+.story-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-top: 30px;
+}
+.story-actions .talk {
+  background: var(--mint);
+  color: var(--night);
+}
+.story-actions .talk:hover {
+  background: white;
+}
+.scorecard-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 50px;
+  padding: 0 22px;
+  border-radius: 40px;
+  font: 700 14.5px var(--sans);
+  text-decoration: none;
+  border: 1px solid #8dffea66;
+  background: #062530b8;
+  color: #ecfffb;
+  transition: background 0.25s, color 0.25s, border-color 0.25s;
+}
+.scorecard-btn:hover {
+  background: #ecfffb;
+  color: var(--ink);
+  border-color: #ecfffb;
+}
+.scorecard-btn--light {
+  border-color: #00665e55;
+  background: #ffffffc7;
+  color: var(--ink);
+}
+.scorecard-btn--light:hover {
+  background: var(--deep);
+  color: white;
+  border-color: var(--deep);
+}
+
+/* Scarcity banner & currency switcher */
+.loss-aversion {
+  margin: 12px 0 0;
+  max-width: 56em;
+  font-size: clamp(15px, 1.15vw, 17px);
+  font-weight: 600;
+  line-height: 1.5;
+  color: #7e2b1d;
+}
+.pricing-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 0 0 28px;
+}
+.scarcity-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: #fff3d6;
+  border: 1px solid #e0a94088;
+  color: #4f3100;
+  font: 700 13.5px/1.35 var(--sans);
+}
+.scarcity-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #c85212;
+  box-shadow: 0 0 0 4px #c8521226;
+  flex: none;
+}
+.currency-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.currency-toggle {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: 999px;
+  background: #08232e10;
+  border: 1px solid #0c493e2e;
+  gap: 2px;
+}
+.currency-toggle button {
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 700 13px var(--sans);
+  padding: 8px 14px;
+  min-height: 36px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.currency-toggle button[aria-pressed="true"] {
+  background: var(--deep);
+  color: white;
+}
+.currency-toggle button:hover:not([aria-pressed="true"]) {
+  background: #08232e14;
+}
+.currency-note {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+
+/* Grand Slam bonus stack & ROI line inside Growth Business card */
+.bonus-stack {
+  margin: 14px 0 6px;
+  padding: 13px 14px;
+  border-radius: 16px;
+  background: #ffffff14;
+  border: 1px solid #70ffe247;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #dff5f2;
+}
+.bonus-total {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--gold);
+}
+.bonus-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 3px;
+  font-size: 12.5px;
+  color: #cce7e4;
+}
+.bonus-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.bonus-list span:last-child {
+  font-weight: 700;
+  color: white;
+  white-space: nowrap;
+}
+.bonus-your-price {
+  margin: 8px 0 0;
+  padding-top: 7px;
+  border-top: 1px solid #ffffff26;
+  font-size: 12.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--mint);
+}
+.roi-line {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: #70ffe21c;
+  color: var(--mint);
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.tier-choice .tier-sub {
+  grid-column: 1 / -1;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #cce4e4;
+  line-height: 1.4;
+}
+.tier-choice strong .up-per {
+  font-size: 0.6em;
+  font-weight: 600;
+  color: #cce4e4;
+  letter-spacing: 0;
+}
+
+/* Risk-reversal guarantee strip under pricing */
+.guarantee-bar {
+  margin-top: 32px;
+  padding: 20px 24px;
+  border-radius: 22px;
+  background: #e6f7f2;
+  border: 1px solid #00665e33;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.guarantee-copy {
+  margin: 0;
+  font: 700 clamp(15px, 1.25vw, 18px)/1.45 var(--sans);
+  color: var(--ink);
+  max-width: 48ch;
+}
+.guarantee-copy span {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink-3);
+  margin-top: 3px;
+}
+
+@media (max-width: 880px) {
+  .story-grid {
+    grid-template-columns: 1fr;
+  }
+  .pricing-controls {
+    align-items: flex-start;
+  }
+  .guarantee-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .guarantee-bar .scorecard-btn {
+    width: 100%;
+  }
 }
